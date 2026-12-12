@@ -1,0 +1,155 @@
+{
+  "skill": "leitor-sessao",
+  "version": "1.0.0",
+  "feature": "leitura-de-sessao-do-host",
+  "descricao": "CLI que le as sessoes do host opencode direto do SQLite em modo read-only. 4 comandos: listar, ler, buscar, partes. Nasceu de um erro: o GM 'nao ha tool de leitura de sessao' e depois leu a sessao na mao com shell ad-hoc. Capacidade que o primario usa tem de ser ferramenta do harness.",
+  "allow": [
+    "skills/leitor-sessao/mecanica.py",
+    "skills/leitor-sessao/schema.gbnf",
+    "skills/leitor-sessao/SKILL.md",
+    "skills/leitor-sessao/gabarito.json"
+  ],
+  "deny": [
+    "~/.local/share/opencode/auth.json",
+    "~/.local/share/opencode/mcp-auth.json"
+  ],
+  "provenance": {
+    "origem": "GM 17/10/2026, apos o proprio GM descobrir que a capacidade so existia como shell ad-hoc",
+    "dupla": "R114 — Aprendiz (ses_eb5f07f7e) e Cientista (ses_eb5f05bbf) despachados ANTES da feature existir, no mesmo instante (R112)",
+    "mutacao": "ZERO em producao; leitura pura. Banco aberto com file:...?mode=ro — escrita e fisicamente impossivel",
+    "compilador": "mini-compilador Thompson-NFA IMPORTADO de h3-cost-gate (R2), zero copia",
+    "notas": [
+      "2026-10-17 v1->v1.1: o schema da mensagem MUDA por papel. user tem 'text' (string); assistant tem 'content' (LISTA de blocos). Ler so 'text' devolvia vazio para tudo que o assistente disse — a busca achava e mostrava trecho vazio, o que PARECE 'nao encontrou' e e o oposto.",
+      "2026-10-17 v1->v1.2: o bloco de tool NAO tem 'state.title'. Tem 'name','executed' e 'state.{status,input,content,metadata}'. A v1 procurava 'title' e devolveu vazio em 6/6 chamadas, sem erro nem aviso.",
+      "2026-10-17: DOIS formatos de armazenamento convivem. A tabela 'part' e o formato LEGADO — 1323 linhas, session_id 100% preenchido, mas so de 2 sessoes antigas; sessao nova tem ZERO partes. O formato ATUAL e inline, em session_message.data['content']. 'partes' tenta inline, cai no legado e DECLARA a fonte no campo motivo.",
+      "2026-10-17 AUTO-CORRECAO: eu havia medido que 'part.session_id' vinha vazio e gravei isso no codigo. ERRADO: e 100% preenchido (1323/1323). O que havia era outro: sessao nova nao tem partes porque nao usa a tabela legada. Medicao errada gravada em codigo e pior que nao medir.",
+      "2026-10-17: o controle de vazamento verifica as QUERIES da ferramenta, nao a existencia das tabelas bloqueadas. Tabela existir no host e normal; o que seria falha e a CONSULTA alcanca-la.",
+      "2026-10-17 v1.1 (Aprendiz, delta S-ca): BEGIN added. Sem transacao a base cresce durante a leitura — session_message foi 1001->1022 no meio da medicao. Uma leitura sem snapshot pode relatar sessao que nunca existiu. immutable=1 considerado e DESCARTADO: base viva, immutable daria visao stale.",
+      "2026-10-17 v1.1 (Aprendiz, delta H-e): camada 2 de seguranca (censura por FORMA) adicionada. A camada 1 fecha por construcao e os 4 segredos reais do host estao 4/4 ausentes do texto das sessoes; o filtro por forma e prospectivo. Criterio estreito de proposito — sk-/ghp_/xox-/Bearer com >=20 chars — porque filtrar demais tambem e falha silenciosa. Teste NEGATIVO trava que 'sk-falso-verdadeiro' (que existe no host) passa intacto.",
+      "2026-10-17 v1.2 (Cientista, 17/10): mode=ro impede ESCRITA, nao LEITURA. Blocklist de 4 trocado por ALLOWLIST POSITIVA + set_authorizer por TABELA (SQLITE_READ/arg1). BUG achado pelo Cientista e reproduzido antes de implementar: autorizar por COLUNA (arg2) barra TUDO, porque COUNT(*) tem coluna vazia — sintoma invisivel, 'parece instalado' e nao nega nada. Medido: por coluna barrou a leitura legitima ('not authorized'); por tabela, 3/3 sensiveis barradas e a legitima passa. Tres controles novos no smoke: consulta_fora_da_allowlist, authorizer_bloqueia (prova que NEGA), leitura_legitima_passa (prova que nao e over-blocking). Canario P3: as duas linhagens sao disjuntas e o JOIN=0 e DECLARADO, nao um zero mudo."
+    ]
+  },
+  "casos": [
+    {
+      "nome": "db_existe",
+      "esperado": "bool",
+      "medido": "ok",
+      "nota": "smoke roda com o db real do host"
+    },
+    {
+      "nome": "tabelas_vistas",
+      "esperado": "session_v2 presente",
+      "medido": "ok",
+      "nota": "prova que a busca enxerga antes de afirmar que nao ha nada"
+    },
+    {
+      "nome": "consulta_bloqueada",
+      "esperado": "nenhuma query nomeia account/credential",
+      "medido": "ok",
+      "nota": "CONTROLE POSITIVO DE SEGURANCA — o heart da feature"
+    },
+    {
+      "nome": "sqlite_query_only",
+      "esperado": "PRAGMA query_only ativo",
+      "medido": "ok",
+      "nota": "prova de que escrita e fisicamente impossivel"
+    },
+    {
+      "nome": "auto_gate_reprova_lixo",
+      "esperado": "gate REJEITA entrada invalida",
+      "medido": "ok",
+      "nota": "gate que nunca rejeita nao e gate"
+    },
+    {
+      "nome": "listar",
+      "esperado": "16 sessoes lidas",
+      "medido": "ok",
+      "nota": "inclui subagentes, marcados com subagente=true"
+    },
+    {
+      "nome": "ler_dois_papeis",
+      "esperado": "extrai texto de user E assistant",
+      "medido": "ok",
+      "nota": "exige os dois caminhos de extracao; so 'text' reprova assistant"
+    },
+    {
+      "nome": "partes_fonte_declarada",
+      "esperado": "diz de onde leu (inline ou legado)",
+      "medido": "ok",
+      "nota": "nunca devolve 0 sem declarar a fonte"
+    },
+    {
+      "nome": "falha_fechada_db_ausente",
+      "esperado": "exit 2 + 'db ausente: falha fechada'",
+      "medido": "ok",
+      "nota": "nunca inventa sessao"
+    },
+    {
+      "nome": "snapshot_congelado",
+      "esperado": "con.in_transaction True",
+      "medido": "ok",
+      "nota": "leitura com visao fixa; sem isso a base cresce no meio"
+    },
+    {
+      "nome": "camada2_remove_token_com_forma",
+      "esperado": "sk-/ghp_/xox-/Bearer >=20 somem",
+      "medido": "ok",
+      "nota": "camada prospectiva: token COLADO num prompt"
+    },
+    {
+      "nome": "camada2_NAO_come_legitimo",
+      "esperado": "sk-falso-verdadeiro, task_id, path, R117 intactos",
+      "medido": "ok",
+      "nota": "teste NEGATIVO: um filtro que so aprova nao distingue protege de nao-faz-nada"
+    },
+    {
+      "nome": "allowlist_positiva",
+      "esperado": "so session_v2/session_message/part/sqlite_master",
+      "medido": "ok",
+      "nota": "blocklist so protege o que voce imaginou"
+    },
+    {
+      "nome": "authorizer_bloqueia_3_de_3",
+      "esperado": "credential/account/kv negados",
+      "medido": "ok",
+      "nota": "prova que NEGA; nao que 'parece instalado'"
+    },
+    {
+      "nome": "leitura_legitima_passa",
+      "esperado": "session_message conta >0",
+      "medido": "ok",
+      "nota": "TESTE NEGATIVO: barrar o util e over-blocking, que e falha"
+    },
+    {
+      "nome": "allowlist_por_coluna_barraria_tudo",
+      "esperado": "reproduz o bug do Cientista",
+      "medido": "ok",
+      "nota": "prova o bug para ninguem reintroduzir por coluna"
+    },
+    {
+      "nome": "canario_join_disjunto",
+      "esperado": "JOIN part x session_message = 0 declarado",
+      "medido": "ok",
+      "nota": "o dia que virar >0, o merge silencioso aparece em vez de sumir"
+    }
+  ],
+  "vereditos": {
+    "comandos": {
+      "choices": [
+        "listar",
+        "ler",
+        "buscar",
+        "partes"
+      ],
+      "default": "listar"
+    },
+    "exit_codes": {
+      "0": "ok",
+      "2": "falha fechada (db ausente, argumento faltando, erro sqlite)",
+      "3": "violacao do proprio schema (bug na ferramenta) — nada de JSON solto"
+    },
+    "seguranca": "read-only por construcao (mode=ro). Tabelas de credencial bloqueadas por nome e verificadas por query.",
+    "formato_armazenamento": "inline (atual) + legado (tabela part). A fonte e sempre declarada no motivo."
+  },
+  "notas_ou_version": "v1.1"
+}

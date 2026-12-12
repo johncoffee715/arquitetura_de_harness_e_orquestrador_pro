@@ -1,0 +1,10 @@
+# schema.gbnf — barreira física do veredito nu-prefilter (R85; fonte: mecanica.py)
+# O hook é determinístico (Python), mas QUALQUER produtor LLM deste contrato
+# fica travado aqui: sem prosa, sem campo extra, sem enum fora da lista.
+root ::= "{" ws "\"veredito\"" ws ":" ws veredito ws "," ws "\"motivo\"" ws ":" ws motivo ws "," ws "\"confidence\"" ws ":" ws number ws "," ws "\"latency_ms\"" ws ":" ws number ws "," ws "\"backend\"" ws ":" ws string ws "," ws "\"jev_url\"" ws ":" ws (string | "null") ws "," ws "\"exit_status\"" ws ":" ws status ws "}"
+veredito ::= "\"aceito_leve\"" | "\"suspeito\""
+motivo ::= "\"resposta_vazia\"" | "\"exit_status_ausente\"" | "\"exit_status_ruim\"" | "\"lixo_tipado\"" | "\"json_invalido\"" | "\"path_nao_existe\"" | "\"claims_sem_path\"" | "\"jev_sem_calibracao\"" | "\"jev_aceito\"" | "\"jev_reprovou\"" | "\"jev_confianca_baixa\"" | "\"offline_fail_closed\"" | "\"entrada_invalida\"" | "\"erro_interno\""
+status ::= "\"ok\"" | "\"failed\""
+string ::= "\"" ([^"\\\x00-\x1f] | "\\" ["\\/bfnrt])* "\""
+number ::= ("0" "." [0-9]+) | ([0-9]+ ("." [0-9]+)?)
+ws ::= [ \t\n]*

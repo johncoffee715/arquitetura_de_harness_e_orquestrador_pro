@@ -1,0 +1,1247 @@
+{
+  "plugins": [
+    {
+      "name": "talamus-preflight",
+      "filename": "talamus-preflight.ts",
+      "type": "ts",
+      "path": "{{HOME}}/.config/opencode/plugin/talamus-preflight.ts",
+      "source": "{{HOME}}/.config/opencode/plugin"
+    },
+    {
+      "name": "tracer",
+      "filename": "tracer.js",
+      "type": "js",
+      "path": "{{HOME}}/.config/opencode/plugin/tracer.js",
+      "source": "{{HOME}}/.config/opencode/plugin"
+    },
+    {
+      "name": "context-bm25",
+      "filename": "context-bm25.ts",
+      "type": "ts",
+      "path": "{{HOME}}/.config/opencode/plugins/context-bm25.ts",
+      "source": "{{HOME}}/.config/opencode/plugins"
+    },
+    {
+      "name": "guard-gap-p5",
+      "filename": "guard-gap-p5.ts",
+      "type": "ts",
+      "path": "{{HOME}}/.config/opencode/plugins/guard-gap-p5.ts",
+      "source": "{{HOME}}/.config/opencode/plugins"
+    },
+    {
+      "name": "pre-compact-gate",
+      "filename": "pre-compact-gate.ts",
+      "type": "ts",
+      "path": "{{HOME}}/.config/opencode/plugins/pre-compact-gate.ts",
+      "source": "{{HOME}}/.config/opencode/plugins"
+    },
+    {
+      "name": "segredo-runtime-guard",
+      "filename": "segredo-runtime-guard.ts",
+      "type": "ts",
+      "path": "{{HOME}}/.config/opencode/plugins/segredo-runtime-guard.ts",
+      "source": "{{HOME}}/.config/opencode/plugins"
+    },
+    {
+      "name": "trajectory-export",
+      "filename": "trajectory-export.ts",
+      "type": "ts",
+      "path": "{{HOME}}/.config/opencode/plugins/trajectory-export.ts",
+      "source": "{{HOME}}/.config/opencode/plugins"
+    }
+  ],
+  "mcp": [
+    {
+      "name": "comfy-cloud",
+      "type": "remote",
+      "enabled": false
+    },
+    {
+      "name": "comfyui-local",
+      "type": "stdio",
+      "enabled": true
+    },
+    {
+      "name": "civitai-site",
+      "type": "remote",
+      "enabled": true
+    },
+    {
+      "name": "civitai-orchestration",
+      "type": "remote",
+      "enabled": true
+    }
+  ],
+  "lsp": [
+    {
+      "name": "rust",
+      "language": "rust",
+      "command": "rust-analyzer",
+      "path": "/usr/lib/rustup/bin/rust-analyzer",
+      "detected": "binary"
+    },
+    {
+      "name": "c/c++",
+      "language": "c/c++",
+      "command": "clangd",
+      "path": "/usr/bin/clangd",
+      "detected": "binary"
+    },
+    {
+      "name": "python",
+      "language": "python",
+      "command": "basedpyright",
+      "path": "{{HOME}}/.local/bin/basedpyright",
+      "detected": "binary"
+    }
+  ],
+  "hooks": {
+    "total": 7,
+    "eventos": {
+      "session.start": [
+        "python3 {{WORKSPACE}}/programas de apoio/opencode/config/opencode/hooks/kronjob-talamus-filter.py",
+        "python3 {{WORKSPACE}}/programas de apoio/opencode/config/opencode/hooks/sdd/sdd-talamus-filter.py",
+        "python3 {{WORKSPACE}}/programas de apoio/opencode/config/opencode/hooks/sync-llm-stack.py",
+        "python3 {{WORKSPACE}}/programas de apoio/opencode/config/opencode/hooks/stack-health-check.py",
+        "python3 {{WORKSPACE}}/programas de apoio/opencode/config/opencode/hooks/inject-regras.py",
+        "python3 {{WORKSPACE}}/programas de apoio/opencode/config/opencode/skills/thrash-guard/thrash_guard.py --hook-session-start"
+      ],
+      "task.finish": [
+        "python3 {{WORKSPACE}}/programas de apoio/opencode/config/opencode/skills/nu-prefilter/tooling/prefilter.py"
+      ]
+    }
+  },
+  "skills": [
+    {
+      "name": "a2a-brainstorm",
+      "description": "Loop A2A (Agent-to-Agent) de refutação INCANSÁVEL com nota retroativa (R40/R34): os LLMs se refutam sem árbitro externo no loop, a nota inicial (piso 0.0000001) alimenta retroativamente cada rodada com deltas homeopáticos (+1..+3 por melhoria real). Papéis: Propositor (Qwen-4B :9088), Refutador (Ternary-8B :9090), Refutador Ágil (Gemma-2-2B :9092), Reflexo (LFM :9086), Ingestor (ingestor :9084). Gemma-2-2B (escalação) só em impasse final. Use para brainstorm de arquitetura/plano/código com amadurecimento progressivo do produto.",
+      "path": "{{HOME}}/.config/opencode/skills/a2a-brainstorm",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "adk-python",
+      "description": "Code-first agent pattern — Agent/Workflow duality, Task API delegation, tool confirmation HITL, eval sets (patterns only).",
+      "path": "{{HOME}}/.config/opencode/skills/adk-python",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "agent-reach",
+      "description": ">-",
+      "path": "{{HOME}}/.config/opencode/skills/agent-reach",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "agentic-awesome-skills",
+      "description": ">-",
+      "path": "{{HOME}}/.config/opencode/skills/agentic-awesome-skills",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "ai-agent-book",
+      "description": ">-",
+      "path": "{{HOME}}/.config/opencode/skills/ai-agent-book",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "andrej-karpathy-skills",
+      "description": "Karpathy's 4 anti-pitfall gates for LLM coding — think before coding, simplicity first, surgical changes, goal-driven execution.",
+      "path": "{{HOME}}/.config/opencode/skills/andrej-karpathy-skills",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "anthropics-skills",
+      "description": ">-",
+      "path": "{{HOME}}/.config/opencode/skills/anthropics-skills",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "aprendiz",
+      "description": "Ciclo de aprendizado por ingesta contínua — transforma 4 fontes (vídeo, ebook/PDF, input do user, A2A) em DELTAS acionáveis com evidência e self obrigatório ([S-ca]/[H-e]/[L-e]/[A-m]). Orquestra (não duplica) bibliotecario/book-to-skill/gari/cientista/hefesto. LLM barato só devolve decisões tipadas (GBNF), nunca prosa. Spec: ideias/2026-09-18-aprendiz-ciclo-aprendizado-ingesta.md. R2/R8/R34/R94.",
+      "path": "{{HOME}}/.config/opencode/skills/aprendiz",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "aprimoro-audio",
+      "description": "RECUSA DE ESCOPO declarada: esta skill NÃO é um gerador de áudio autônomo — é a trilha de um render de vídeo H3. Áudio no H3 é CONDICIONAL ao vídeo: o MESMO unet gera vídeo E áudio no MESMO latent (prova empírica: minimax_h3_r2v_vega.json, VAEDecodeAudio.samples <- SamplerCustomAdvanced:0). A receita devolve a perna de trilha (VAELoader audio_vae_fp32 + VAEDecodeAudio + CreateVideo.audio) como FRAGMENTO acoplado com placeholders obrigatórios; música autônoma/TTS/áudio solo => recusa_escopo com motivo (nós Music3 existem ao vivo mas SEM pesos no inventário). Orçamento R28 herdado do vídeo pai via comfyui-jev importado. Gatilhos: \\\"aprimora áudio\\\", \\\"trilha do vídeo\\\", \\\"gerar música\\\" (=> recusa), \\\"áudio H3\\\", \\\"som autônomo\\\" (=> recusa), \\\"ClipProj\\\", \\\"minimax_h3_audio_vae\\\".",
+      "path": "{{HOME}}/.config/opencode/skills/aprimoro-audio",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "aprimoro-imagem",
+      "description": "Aprimora o output de IMAGEM por pipeline, não por benchmark: receita ComfyUI API-format por CENÁRIO (R61 sampling por papel — retrato editorial, produto, texto na imagem, reprodução do crivo), orçamento R28 de VRAM importado do comfyui-jev (cabe|cabe_com_offload|nao_cabe) e declaração obrigatória da variável isolada (doutrina do crivo — número sem isolamento declarado não é atribuível). Fail-closed total: envelope com campo faltando => veredito negativo, nunca exceção. O modelo PE (prompt enhancer, 9471 MB) fica declarado como SEM consumidor in-graph (nó PromptExpander ausente) — a skill se recusa a fingir prompt expansion no grafo. Gatilhos: \\\"aprimora imagem\\\", \\\"receita por cenário\\\", \\\"crivo A/B imagem\\\", \\\"qual unet qwen-image usar\\\", \\\"cabe cand-A na VRAM\\\", \\\"isolamento de variável imagem\\\", \\\"pipeline imagem melhor\\\".",
+      "path": "{{HOME}}/.config/opencode/skills/aprimoro-imagem",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "aprimoro-video",
+      "description": "Aprimora o output de VÍDEO por pipeline com backbone PROVADO nesta máquina: **Wan 2.2 TI2V 832×480×97 é o CANÔNICO** (euler/simple/20/cfg 6.0/shift 8 + VAEDecodeTiled 256/32/32/8 explícito, 3ª prova do fp16 no boot canônico: 38,84 s/it, 18,03 min, pico 8,10 GB, mp4 655.410 B, frames inspecionados — robô branco articulado coerente). Receita ComfyUI API-format por cenário (R61), orçamento R28 importado do comfyui-jev (cabe|cabe_com_offload|nao_cabe), declaração obrigatória da variável isolada. RECUSAS fail-closed: H3 EM VÍDEO — REABERTO COM CONDIÇÕES (2026-09-30, pipeline microsolder-producao, E1-E5): VIÁVEL via Q4_K_M (MiniMax-H3-Ref2VA-Pruned-Q4_K_M.gguf, 10,76 GB) + geometria ≤608×352-class + ref_image_size controlado — E2 prova-conceito: 512×288→snap 608×352, 2,33s (56f), 20 passos euler/simple cfg 1.0, render success 585s, JUZ VLM :9188 3/3 frames coerentes, perfil novo laplaciano 9,80–11,06 (7–8× o máx 1,99 do beco) e var_blocos 384–407 (25–50× o máx 18,7); o cenário h3_hybrid_i2v segue recusado (recusa_escopo:h3_video_beco_medido: plano Q2_K MORTO n=3 — ruído/lavado/granulado, nenhum deles uma imagem; merge offline 208/208 numericamente correto não salva ⇒ gargalo é a quantização 2 bits de 20B, não o LoRA — e geometria 672×384 = OOM medido com Q4_K_M, 4,95 GiB na FATIA de atenção, VAE fp16 e int8 idênticos ⇒ o VAE não é co-residente no sampling); runtime LoRA sobre GGUF segue morto (nodes.py:44-48/ops.py:186/nodes.py:97, 977s GPU 0%; caminho turbo futuro = port do quantize_row_q4_K_ref no merge-lora-gguf.py); ref_image_size='match' herda a resolução da referência (E5: 1344×768 → i fora da ladder → matriz cheia → OOM; usar '1k' e/ou referência ~0,5–1MP); o antigo 'aritmeticamente impossível' (18,9–19,9 GB) era co-residência mal modelada — o orçamento do sampling é unet + FATIA DE ATENÇÃO, LINEAR em tokens (duração maior ⇒ resolução menor, mesmo budget); Q3_K = CANDIDATO-GEOMETRIA-MAIOR (nunca medido, agora relevante); H3 segue válido também como imagem/áudio acoplado e estudo livre_h3), OOM 4 geometria wan com i INDIVISÍVEL (recusa de grafo: 960×544×97 => i=12750 => matriz cheia 7,27 GiB => 2 OOMs medidos — attention.py:446, ladder 8/16/32/64 cega; 832×480×97 => i=9750%2==0 => fatia 2,12 GiB => SUCCESS), mods FL2VA (modo NATIVO existe — MiniMaxH3ImageToVideo first_frame/last_frame verificados :8189 2026-09-30; recusa = wiring não provado + pesos fora do disco), VAE int8 (rota morta), prompt H3 com linha vazia, backend materializante (OOM 3: i²×heads×bytes 16,6323/15,3218 GiB) e LoRA no-op pós-run (≥1 'lora key not loaded' => veredito lixo). TRÊS GATES PRÉ-RENDER de 2026-09-27 (classes de falha medidas no dia, nenhuma era coberta): boot_sem_args_canonicos (o envelope EXIGE o argv do servidor — /system_stats system.argv, server.py:739; sem as 5 flags canônicas --lowvram/--use-split-cross-attention/--reserve-vram 2,5/--disable-pinned-memory/--disable-async-offload => recusa com QUAIS faltam + o caminho do restart-comfy.sh; sem argv => negativo fail-closed; medido: boot 08:23:45 com async offloading + pinned memory ativos = sem flags, prev2.log:30-31), latent_rank_incompativel (Wan 2.2 TI2V = 5D — wan/model.py:693 'bs, c, t, h, w = x.shape', 'ValueError: not enough values to unpack (expected 5, got 3)' medido 2× com 113,51 s perdidos; latent de áudio = 3D nodes_audio.py:34; de imagem = 4D nodes.py:1273; H3 = par (video 5D + audio 3D) minimax/model.py:605-606; Qwen-Image 2.1 = 4D qwen_image21/model.py:308; Qwen-Image 2512 = 5D qwen_image/model.py:404; nó fora do catálogo ou unet sem rank comprovado => NAO_VERIFICADO => recusa Bow-tie fail-closed) e lora_namespace_nao_casa (quando o envelope traz lora: header-ONLY do safetensors — 8B u64 LE + JSON, técnica provada do merge-lora-gguf.py:123-129, zero tensor carregado; 2160 chaves transformer_blocks.0..59 do Qwen-Image-2512-Lightning × wan/h3 = 0 casadas = no-op total 4× no dia; caso bom turbo H3 624 chaves = 208/208 no Q2_K). Gatilhos: \\\"aprimora vídeo\\\", \\\"receita vídeo por cenário\\\", \\\"Wan 2.2 TI2V\\\", \\\"vídeo canônico\\\", \\\"960×544\\\", \\\"i divisível\\\", \\\"OOM 4\\\", \\\"H3 vídeo\\\", \\\"FL2VA\\\", \\\"isolamento de variável vídeo\\\", \\\"ModelAttentionBackend\\\", \\\"lora key not loaded\\\", \\\"boot sem flags\\\", \\\"argv canônico\\\", \\\"latent rank\\\", \\\"expected 5, got 3\\\", \\\"lora namespace\\\", \\\"header-only LoRA\\\", \\\"beco reaberto\\\", \\\"H3 viável\\\", \\\"608×352\\\", \\\"ref_image_size\\\", \\\"fatia de atenção é o termo do orçamento\\\", \\\"teto geométrico H3\\\", \\\"Q4_K_M H3\\\".",
+      "path": "{{HOME}}/.config/opencode/skills/aprimoro-video",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "archify",
+      "description": ">-",
+      "path": "{{HOME}}/.config/opencode/skills/archify",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "athena",
+      "description": ">-",
+      "path": "{{HOME}}/.config/opencode/skills/athena",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "auditor-config",
+      "description": ">-",
+      "path": "{{HOME}}/.config/opencode/skills/auditor-config",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "awesome-llm-apps",
+      "description": "",
+      "path": "{{HOME}}/.config/opencode/skills/awesome-llm-apps",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "awesome-policy-as-code",
+      "description": "Policy-as-code taxonomy — OPA/Rego, Sentinel, Kyverno/Gatekeeper, IaC scanners (Checkov/Terrascan/KICS), Cloud Custodian.",
+      "path": "{{HOME}}/.config/opencode/skills/awesome-policy-as-code",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "azure-skills",
+      "description": ">-",
+      "path": "{{HOME}}/.config/opencode/skills/azure-skills",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "batch-comfyui",
+      "description": ">",
+      "path": "{{HOME}}/.config/opencode/skills/batch-comfyui",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "better-harness",
+      "description": ">-",
+      "path": "{{HOME}}/.config/opencode/skills/better-harness",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "bibliotecario",
+      "description": "Gerente GERAL do vault Obsidian (nivel usuario, R94): organiza, cataloga, pesquisa, orienta e avalia o acervo. Retrieval: lexical + Qdrant + RWKV7-0.4B (:9084 1M). Ferramentas canonicas em tooling/ (consultar/backfill/watcher/catalogar). Placebo zero-vector flagado ate embedder dedicado (R96: Qwen3-Embedding-0.6B).",
+      "path": "{{HOME}}/.config/opencode/skills/bibliotecario",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "bmad-method",
+      "description": "Right-sized agile AI delivery loop — Clarify/Plan/Build-verify/Learn with durable context and specialized perspectives.",
+      "path": "{{HOME}}/.config/opencode/skills/bmad-method",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "book-to-skill",
+      "description": ">-",
+      "path": "{{HOME}}/.config/opencode/skills/book-to-skill",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "browser-use",
+      "description": "Skill browser-use helenizada R84",
+      "path": "{{HOME}}/.config/opencode/skills/browser-use",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "buzz",
+      "description": "Offline audio transcription — backend Parakeet Redux (ONNX/CPU, 178MB, ~113x mais rapido que Whisper) OU Whisper (CUDA/MPS/Vulkan) quando precisa diarizacao/pontuacao, mais watch-folder, CLI e plugins, punctuation, SRT/VTT export, watch-folder + CLI (patterns only).",
+      "path": "{{HOME}}/.config/opencode/skills/buzz",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "cad-parametrico-freecad",
+      "description": "LLM dirige FreeCAD parametrico via Python API executado em freecadcmd headless — gera peca 3D, valida ambiente, edita por feature tree. Gatilhos: \"peca parametrica freecad\", \"parametric FreeCAD part via python\", \"gerar modelo 3D freecadcmd\".",
+      "path": "{{HOME}}/.config/opencode/skills/cad-parametrico-freecad",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "calibra-quarentena",
+      "description": ">",
+      "path": "{{HOME}}/.config/opencode/skills/calibra-quarentena",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "canary-golden",
+      "description": "Canário DIÁRIO da malha JEV (:9198): probe 1 caso-golden fixo (ga-inj-001, gate de segurança) com timeout curto; queda ⇒ ACIONA o HA automaticamente (jev-adapter :9187, spawn se preciso) em vez de deixar a malha cega; registra latência/veredito/quem-atendeu em JSONL; --audit calcula κ de Cohen vs 30 rótulos manuais (sem rótulos validados ⇒ sem_dados, NUNCA inventa acurácia); --drill prova o takeover com primary morto forçado (drill:true). Gatilhos: 'canário', 'canary', 'probe da malha', 'takeover', 'JEV offline', 'κ de Cohen', 'kappa', 'rótulos manuais', 'audit da malha', 'drill HA', 'queda da malha', 'newsletter semanal JEV'.",
+      "path": "{{HOME}}/.config/opencode/skills/canary-golden",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "cc-harness-iai",
+      "description": ">-",
+      "path": "{{HOME}}/.config/opencode/skills/cc-harness-iai",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "cientista",
+      "description": "Feature Cientista (R106-candidata) — método científico sobre o próprio ecossistema (harness + vault + sessões): estudo observacional (padrões/associações sem intervenção) e experimental (1 variável, sandbox, critério de refutação pré-declarado). Rodada semanal ISO: lê L0 → mecanica.py agrega → micro-inferências → relatório GBNF → gate humano. NUNCA muta produção. R85/R75.",
+      "path": "{{HOME}}/.config/opencode/skills/cientista",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "ck",
+      "description": ">-",
+      "path": "{{HOME}}/.config/opencode/skills/ck",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "claude-mem",
+      "description": "Skill claude-mem helenizada R84",
+      "path": "{{HOME}}/.config/opencode/skills/claude-mem",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "code-review-graph",
+      "description": ">-",
+      "path": "{{HOME}}/.config/opencode/skills/code-review-graph",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "coderabbit",
+      "description": ">-",
+      "path": "{{HOME}}/.config/opencode/skills/coderabbit",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "colibri",
+      "description": ">-",
+      "path": "{{HOME}}/.config/opencode/skills/colibri",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "comfy-truth",
+      "description": ">-",
+      "path": "{{HOME}}/.config/opencode/skills/comfy-truth",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "comfyui-jev",
+      "description": "Orçamento de VRAM ComfyUI determinístico + decisão JEV consultiva em sombra: diz se um workflow cabe (cabe | cabe_com_offload | nao_cabe, R28), quanto de déficit vai para offload de RAM, e qual alavanca puxar primeiro por custo de qualidade por byte poupado (split-cross-attention < frames < resolução passo-16 < prompt < GGUF Q2_K). Modela as QUATRO causas de OOM separadas: ativação de amostragem (linear em width×height×frames, OOM 1), atenção do text encoder (quadrática em tokens², OOM 2), atenção dense do unet MATERIALIZADA (quadrática em i², OOM 3 — só existe se o grafo declarar backend pytorch/sdpa: o override do nó ModelAttentionBackend vence o global, attention.py:217-223 antes de :233; 2 OOMs medidos: 16,6323 e 15,3218 GiB) e atenção FATIADA degenerada (OOM 4 — o attention_split só fatia se i % steps == 0, attention.py:446; a ladder interna 8/16/32/64 é CEGA à divisibilidade: 960×544×97 -> i=12750 -> matriz cheia 7,27 GiB -> 2 OOMs medidos; 832×480×97 -> i=9750 %2==0 -> fatia 2,12 GiB -> SUCCESS; achatar i não basta, TEM que ser divisível). Calibrado nos OOMs reais do H3 e do Wan 2.2 TI2V na Vega Pro VII 16GB. No SAMPLING o termo do orçamento é a FATIA DE ATENÇÃO vs headroom do unet (MEDIDO 2026-09-30, pipeline microsolder-producao, E1-E5: H3 Q4_K_M 672×384×3s = OOM 4,95 GiB na fatia com VAE fp16 E int8_convrot idênticos — o VAE não é co-residente no sampling do híbrido H3; orçamento LINEAR em tokens: geometria × duração, duração maior ⇒ resolução menor no mesmo budget; ref_image_size='match' herda a resolução da referência e estoura a fatia — E5; teto medido do H3 Q4_K_M = 608×352-class, o beco H3-vídeo REABRIU por medição). Fail-closed absoluto: malha morta não muda o veredito e nunca bloqueia render. Gatilhos: \\\"cabe na VRAM\\\", \\\"orçamento de VRAM\\\", \\\"OOM ComfyUI\\\", \\\"déficit de offload\\\", \\\"alavanca de VRAM\\\", \\\"H3 OOM\\\", \\\"ModelAttentionBackend\\\", \\\"attention_override sdpa\\\", \\\"OOM 4\\\", \\\"atenção fatiada\\\", \\\"i divisível\\\", \\\"960×544 Wan\\\", \\\"attn_split degenerado\\\", \\\"co-residência\\\", \\\"encoder coresidente\\\", \\\"VRAMCleanup\\\", \\\"fatia de atenção é o termo do orçamento\\\", \\\"608×352\\\", \\\"ref_image_size\\\", \\\"teto geométrico\\\", \\\"VAE não é co-residente no sampling\\\", \\\"beco H3 reaberto\\\".",
+      "path": "{{HOME}}/.config/opencode/skills/comfyui-jev",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "comfyui-mcp",
+      "description": "Ponte any-LLM ↔ ComfyUI local via MCP (instalar deps, gerar/iterar workflows, rodar, encerrar) — padrões de prompt, inventário de ferramentas e contramedidas para agentes que controlam a ComfyUI. Use quando LLM (local ou nuvem) precisar operar ComfyUI sem click-work. Categoria R75: integracao-mcp. Gatilhos: \"ComfyUI MCP\", \"LLM controla ComfyUI\", \"migração de hardware assistida\".",
+      "path": "{{HOME}}/.config/opencode/skills/comfyui-mcp",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "comfyui-ops",
+      "description": "Operação da ComfyUI como stack — desktop vs portable vs cloud, canais de update (stable/GitHub day-0), assets por GPU (NVIDIA/AMD/Intel), boot modes (fp16_fast RTX3000+), storage split (raiz C: + models/ em outro disco), snapshots/rollback, placement manual de pesos + refresh node definitions. Categoria R75: ops-stack. Use ao instalar/atualizar/migrar ComfyUI ou dimensionar storage de modelos. Gatilhos: \"instalar ComfyUI\", \"atualizar ComfyUI\", \"ComfyUI portátil vs desktop\", \"models em outro disco\".",
+      "path": "{{HOME}}/.config/opencode/skills/comfyui-ops",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "conectoma-vault",
+      "description": "Órgão F do pipeline mente-coletiva-vault — o CÉREBRO SINTÉTICO do próprio comportamento (SPEC-CEREBRO.md): extrai o conectoma real do vault (nós = notas de aprendizados/decisoes/wiki/regras/pipeline; arestas tipadas REFERENCIA 1.0 · SUPERSEDES 1.5 · CONTRADIZ -0.8 inibitória (fontes prontas: sonho do órgão E + frontmatter) · COEVIDENCIA 0.6 (mesmo lote _gm-/_b3-/_b4-/doc- ou mesmo pipeline-dir; grupos >32 = absorção em massa, capados SEM clique) · VALIDA 0.7), roda espalhamento de ativação determinístico (sementes lexicais substring idênticas ao braço grep, bônus nome-de-arquivo ×2, BFS com decaimento 0.5^nível, normalização por fan de Anderson, CONTRADIZ subtrai e nó inibido não propaga, fan-out teto 8, zero LLM, <10s no corpus de 2091 nós) e DEFLAGRA E REFUTA a tese do dono: 20 probes × 3 alvos rotulados por evidência de conteúdo (data/probes.json re-auditável), recall@5 em 3 braços — (a) consultar.py vivo via subprocess, (b) topologia pesos=1, (c) grafo tipado. RESULTADO MEDIDO 2026-10-01 (publicado, honestidade radical): grafo real 2091 nós / 2149 arestas (1821 REF, 268 COEV, 55 VAL, 4 CONTRA = os 4 pares do sonho, 1 SUPERSEDES), recall@5 a=0.500 b=0.483 c=0.467, SPREAD (c−a) = −3.33pp ≤ +10pp ⇒ **TESE REFUTADA** nos números pré-registrados — a topologia venceu 7 probes técnicos (beco h3, plan build, q4_k_m h3, atenção fatiada, supersedes recência, r101, quarteto) mas perdeu para o grep nos probes de palavra-comum (clusters densos de repos absorvidos amplificam ruído no espalhamento) e os pesos tipados custaram 2 probes (inibição CONTRADIZ derruba o próprio alvo quando o contraditório é relevante) — veredito registrado e arquivado conforme SPEC ('o conectoma é ornamento; registrar e arquivar'), com a análise completa no SKILL.md §Resultados. Extrator determinístico: rebuild 2× = byte-idêntico; snapshot cerebro-conectoma/YYYY-MM-DD.json {nodes, edges, sha_por_no, metricas}; telemetria CONECTOMA_* na espinha (órgão A). Gatilhos: 'conectoma', 'conectoma-vault', 'órgão F', 'cérebro do vault', 'grafo do vault', 'spreading activation', 'espalhamento de ativação', 'refutação da tese', 'tese do conectoma', 'recall@5', 'SPREAD c−a', 'grafo tipado', 'arestas tipadas', 'contradiz inibe', 'sonho pares contraditórios', 'coevidência lote', 'supersedes 1.5', 'valida 0.7', 'cerebro-conectoma', 'snapshot do conectoma', 'grafo vs grep', 'topologia melhora o raciocínio', 'a tese morre nos números', 'probes rotulados', 'fan de Anderson', 'nó inibido não propaga', 'TESE_REFUTADA', 'TESE_SUPORTADA'.",
+      "path": "{{HOME}}/.config/opencode/skills/conectoma-vault",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "context-compaction",
+      "description": "Skill context-compaction helenizada R84",
+      "path": "{{HOME}}/.config/opencode/skills/context-compaction",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "context-mode",
+      "description": ">-",
+      "path": "{{HOME}}/.config/opencode/skills/context-mode",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "context-selector",
+      "description": "Context engineering layer: seleciona tools/skills por turno via BM25 + disclosure progressivo — corta tokens e recupera acurácia perdida por tool-overload (sem vector DB). (absorvido de ratel-ai/ratel)",
+      "path": "{{HOME}}/.config/opencode/skills/context-selector",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "context7-skill",
+      "description": "Up-to-date library docs via Context7 REST (no MCP overhead) — resolve library ID, then fetch docs with topic focus.",
+      "path": "{{HOME}}/.config/opencode/skills/context7-skill",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "controlnet-comfyui",
+      "description": ">",
+      "path": "{{HOME}}/.config/opencode/skills/controlnet-comfyui",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "crewai-patterns",
+      "description": "Role-based crew pattern — agent cards (role/goal/backstory), task contracts, sequential/hierarchical processes, event Flows (patterns only, never the framework).",
+      "path": "{{HOME}}/.config/opencode/skills/crewai-patterns",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "crivo-padrao",
+      "description": "Crivo padrão do harness (R83/R84/R97/R98) — bateria 6 métricas via endpoint com template + gramática GBNF + captura prefill/decode/KV. Todo teste de LLM candidato USA esta skill; sem ela o placar não é fidedigno.",
+      "path": "{{HOME}}/.config/opencode/skills/crivo-padrao",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "cruzamento-asr",
+      "description": "Cruzamento ASR↔vault (FORJA #9 + emenda FORJA R1): pós-processador de transcrições que fecha o gap de termos técnicos SEM trocar de backend — Parakeet Redux é 14× tempo real mas perde termo técnico (comfyui=0, vram=0 vs Whisper 11/12, medido; 333+ vídeos ComfyUI na fila; decisão vigente: Whisper canônico + Parakeet índice temporal). A tooling/glossario.py corrige a saída de QUALQUER ASR com um glossário extraído do próprio vault (aprendizados/ + wiki/ + skills/*/SKILL.md, cache JSON com rebuild determinístico por sha256) usando edit-distance CONSERVADORA: só distância ≤ 1 e token-alvo presente no glossário (merge 'comfy ui'→ComfyUI, 'vi ram'→VRAM; normaliza 'lorá'→LoRA; proximidade 'quen'→Qwen), blocklist PT/EN bilingue (627+ chaves, incl. as medidas em pares reais EN e PT) nunca é fonte nem alvo, guard dígito (timestamps/quantidades intocáveis), guard caixa (alvo all-caps exige casamento exato), abstenção fold×acento, LANGUAGE-GATE (V1.2): texto EN ⇒ modo ultra-conservador SEM edit-distance e sem alvo PT/ES; ALLOWLIST TÉCNICA (V1.3): no modo EN, d=1 volta SÓ para alvos casefold-exatos (Liner/Guiner→GLiNER, Grock→Grok, keggle→Kaggle, Comf UI→ComfyUI — run it→RunID/audit/sobe SEGUEM mortos); PASS titles.tsv (V1.3): proper nouns do título DO PRÓPRIO vídeo via op 'titulo' d≤3 ('C Dance'→Seedance — o ASR ouviu 'See dance'; ligação arquivo↔título no campo titulo_fonte; dígitos intocáveis); TERMO_NAO_RESOLVIDO (V1.3): saída tipada GBNF de segmentos suspeitos não-casados (motivo quase_termo/maiusculo_desconhecido/repetido_desconhecido + alvo_sugerido; cap 40) — garble não vira citação anônima downstream (R29); FONTE-LIMPA (V1.2+V1.3): rebuild exclui transcritos/pipeline e purga canonicals lixo canonizados por notas (MUCHO/ImageN/OSes/CKay/confyui/CDance/DPSIC/PSIC/deUA); relatório JSON pydantic com idioma_detectado + modo + termo_nao_resolvido + titulo_fonte; mecanica.py+schema.gbnf em paridade R85 (schema compila no mini-compilador Thompson-NFA da casa). Cada substituição logada antes→depois (stderr + relatório + .diff). CLI standalone: recebe .txt ⇒ emite .corrigido.txt + diff + relatório. Gatilhos: 'parakeet perde termo', 'comfy ui', 'vi ram', 'lorá', 'glossário vault', 'corrigir transcrição', 'pós-processar ASR', 'termo técnico perdido', 'cruzamento asr', 'regressões do corretor', 'regressoes_estimadas', 'language gate', 'transcript EN', 'Liner Guiner Kleiner', 'GLiNER garblado', 'titles.tsv', 'C Dance Seedance', 'proper noun do lote', 'termo_nao_resolvido', 'garble não-casado', 'claim_sem_evidencia ASR', 'glossário envenenado', 'idioma_detectado', 'allowlist técnica EN'.",
+      "path": "{{HOME}}/.config/opencode/skills/cruzamento-asr",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "dashi-ppt-skill",
+      "description": "Browser-editable presentations from visual themes — layout+copy HTML decks with per-page console, export HTML/PDF/PPTX.",
+      "path": "{{HOME}}/.config/opencode/skills/dashi-ppt-skill",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "decisao-continua",
+      "description": "Loop de decisão contínua sobre stream append-only (call transcrita, log, chat): janela deslizante em tokens, coalescing (slide_tokens + debounce_ms), histerese anti-oscilação (θ±δ), decisão tipada consultando a malha JEV :9198, evidência pinada ≤200 chars, decisão=proposta (nunca ação), fail-closed offline. Use para monitorar streams ao vivo com decisões baratas a cada poucos segundos sem acordar LLM denso.",
+      "path": "{{HOME}}/.config/opencode/skills/decisao-continua",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "deepagents",
+      "description": ">-",
+      "path": "{{HOME}}/.config/opencode/skills/deepagents",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "deepspec",
+      "description": "Speculative-decoding draft methodology — DSpark/DFlash/Eagle3 training-eval recipe + acceptance benchmarks (complement to llama-mtp).",
+      "path": "{{HOME}}/.config/opencode/skills/deepspec",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "dev-loop",
+      "description": "Loop de desenvolvimento em 3 níveis com escalonamento automático — N1 ReAct (think/act/observe), N2 Mini Loop spec-driven com TDD obrigatório (red/green/refactor/commit/verify), N3 Human Loop (humano decide). Máquina de estados determinística (mecanica.py, stdlib pura) com counters de auditoria, gates categóricos e circuit breaker anti-hang. Use para estruturar qualquer iteração de dev: tasks pontuais, features com spec, ou decisões que exigem humano.",
+      "path": "{{HOME}}/.config/opencode/skills/dev-loop",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "dokku-deploy",
+      "description": ">-",
+      "path": "{{HOME}}/.config/opencode/skills/dokku-deploy",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "ecc",
+      "description": "Harness-optimization patterns — instincts, research-first dev, memory discipline, AgentShield-style config scanning (patterns only).",
+      "path": "{{HOME}}/.config/opencode/skills/ecc",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "engenharia-de-harness",
+      "description": "Skill engenharia-de-harness helenizada R84",
+      "path": "{{HOME}}/.config/opencode/skills/engenharia-de-harness",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "event-spine",
+      "description": "Espinha de eventos do vault — SNC da mente-coletiva (FORJA órgão A, 2026-09-30): 1 JSONL append-only por dia em cerebro com IA/events/YYYY-MM-DD.jsonl, envelope canônico {ts ISO-8601, origem, tipo, path?, ref?, payload?, run_id?} validado por stdlib estrito + schema.gbnf (compilador importado de h3-cost-gate, R2; emit auto-gateia a própria linha, violação => exit 3 sem escrever). Adapters ROTEIAM as ilhas de log existentes (nu-prefilter, canary-golden, agenda do secretario, thrash-guard) via 'ingest --de' — campos estranhos => payload, registro sem ts => drop+log (invariante 1). Use para: emitir eventos de mudança do vault, ingerir/backfill de ilhas, validar arquivo da espinha, ou quando perguntarem 'onde estão os eventos do vault', 'envelope canônico', 'ilha de log', 'event-spine', 'espinha de eventos', 'ingest de ilha', 'log volátil do nu-prefilter'.",
+      "path": "{{HOME}}/.config/opencode/skills/event-spine",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "extrator-gliner",
+      "description": ">",
+      "path": "{{HOME}}/.config/opencode/skills/extrator-gliner",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "fable-judge",
+      "description": ">-",
+      "path": "{{HOME}}/.config/opencode/skills/fable-judge",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "fable-method",
+      "description": "Think/act/prove loop — classify, define done with named verification, parallel evidence, one decision, surgical edits, observed verify (bounds enforced). Gates v1.3/v1.4 — fit/AUTH/scope/recall/PENDING/twins/artifact + 5 proibições.",
+      "path": "{{HOME}}/.config/opencode/skills/fable-method",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "fine-tune-oraculo",
+      "description": "Fine-tune do oráculo da casa (LLM texto, quarteto R85) — 'Treino na nuvem, prova em casa': dataset local (vault) → QLoRA NA NUVEM (unsloth, Colab T4/vast.ai) → merge → GGUF → crivo R28 LOCAL (llama.cpp Vulkan serve) → promoção porta-modelo. gfx906 (Vega Pro VII 16GB) NÃO TREINA — medição da casa, não opinião (ROCm moderno fora da matriz oficial; 5.x legacy cobre inferência, é como o ComfyUI roda; Vulkan sem caminho LoRA maduro; finetune.cpp experimental; ZLUDA não salva Vega; PyTorch-HIP de treino instável). Tríade de decisão: prompt=comportamento · RAG=dado pontual/volátil · FT=estilo+formato+domínio em volume e repetição. Invariante consolidado×volátil: consolidado TREINA, volátil fica no RAG/bibliotecário. Régua de aceite CONGELADA antes do treino (ft-ruler.py congelar/julgar, hash sha256, fail-closed total) + ensaio smoke-run + T2 poison obrigatório no crivo — modelo 9B fine-tunado que passa T4 mas falha T2 = lixo com diploma. Gatilhos: 'fine-tune do oráculo', 'treinar o oráculo local', 'QLoRA na nuvem', 'régua de aceite congelada', 'golden Q&A', 'congelar golden', 'ft-ruler', 'augmentação sintética', 'consolidado vs volátil', 'RAG ou fine-tune', 'DPO futuro', 'modelo base Qwen'.",
+      "path": "{{HOME}}/.config/opencode/skills/fine-tune-oraculo",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "firecrawl",
+      "description": "Skill firecrawl helenizada R84",
+      "path": "{{HOME}}/.config/opencode/skills/firecrawl",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "fotografo",
+      "description": "Fotógrafo técnico-industrial da Academy — gerar imagem/vídeo de eletrônica, referência visual, DoP, solda/macro, assets Academy. Gatilhos: gerar imagem, gerar vídeo, referência visual, diretor de fotografia, solda macro, asset da Academy.",
+      "path": "{{HOME}}/.config/opencode/skills/fotografo",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "gari",
+      "description": "Feature Gari — faxineiro do harness: ao detectar a pergunta direta do user 'posso reiniciar ou [ainda] existe[m] [alguma] pend[êe]ncia[s]' (variações, referência direta ao requisito R99) → 'Pode reiniciar — zero pendências.', salva/armazena/limpa a sessão entregando pérolas empíricas (quantitativas e qualitativas) à biblioteca com segurança. R74/R77/R85.",
+      "path": "{{HOME}}/.config/opencode/skills/gari",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "gauntlet-loop",
+      "description": "Refatorar Dev Loop → Grafo em Diamante (Gauntlet Loop) com 6 fases, referencia path/SHA, criticador granite :9088, ondas aninhadas",
+      "path": "{{HOME}}/.config/opencode/skills/gauntlet-loop",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "gemini-mcp-tool",
+      "description": ">-",
+      "path": "{{HOME}}/.config/opencode/skills/gemini-mcp-tool",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "gran-mestre",
+      "description": "Doutrina v9.1 do meta-orquestrador: 4 pilares enterprise helenizados ao harness nativo — modelos de orquestração, composição de execução, Task Packet com run-id two-phase e contrato de retorno determinístico com anti-lixo gate + Linha de Defesa 6 camadas (.md/.json/.py/.gbnf), três camadas de estado, policy-as-code, zero-trust inter-agent, lineage causal, MELT nativo, budget zones, snapshot de integridade do harness, gates categóricos (R28/R53), roteamento por categoria R75, preservação de janela R70 e pesquisa multi-idioma R80.",
+      "path": "{{HOME}}/.config/opencode/skills/gran-mestre",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "grok-build",
+      "description": "TUI-agent construction patterns — composition-root binary, workspace (fs/VCS/exec/checkpoints), headless/leader/stdio modes (patterns only).",
+      "path": "{{HOME}}/.config/opencode/skills/grok-build",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "gsd",
+      "description": "Long-horizon context engineering — phased plans, file-based context packets, big-picture retention for autonomous multi-hour runs.",
+      "path": "{{HOME}}/.config/opencode/skills/gsd",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "guarda-cwd",
+      "description": ">-",
+      "path": "{{HOME}}/.config/opencode/skills/guarda-cwd",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "guardrail-llm-fitragem",
+      "description": "Regra global — LLM novos que ainda serão testados e benchmarkados devem permanecer no path fitragem/ e só devem ir ao path principal quando canonizados a stack local definitivamente.",
+      "path": "{{HOME}}/.config/opencode/skills/guardrail-llm-fitragem",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "h3-clipproj-fita",
+      "description": ">",
+      "path": "{{HOME}}/.config/opencode/skills/h3-clipproj-fita",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "h3-cost-gate",
+      "description": ">",
+      "path": "{{HOME}}/.config/opencode/skills/h3-cost-gate",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "hallmark",
+      "description": "Marca o ciclo de desenvolvimento de uma skill pelo quarteto R85/R91 — avalia conceito, gabarito, mecânica e schema contra métricas de clareza, adesão e coerência e devolve resultado estrito; use ao criar, auditar ou certificar uma skill de marcação.",
+      "path": "{{HOME}}/.config/opencode/skills/hallmark",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "harness-doctor",
+      "description": ">",
+      "path": "{{HOME}}/.config/opencode/skills/harness-doctor",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "harness-kronjob-guardrail",
+      "description": "Global guardrail specification for 10-element architecture (1x VRAM, 8x CPU, 1x C-LIB): Tálamos pre-filter via fast CPU slot, Protected Core model hierarchy, Intent routing. Helenizado de HARNESS KRONJOB GLOBAL GUARDRAIL.py (sha256 054754c86bacfcf0f6c595cec297856cfa6933f17ce53559b87202c5ddd5c5bd).",
+      "path": "{{HOME}}/.config/opencode/skills/harness-kronjob-guardrail",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "hefesto",
+      "description": "DISPATCHER do pipeline Hefesto (Ferreiro Criacionista): absorve qualquer artefato externo (zip, repo, binário, framework, agente, doc) e o transforma em recurso nativo global do harness via pipeline DECOMPILAÇÃO → AUTOFAGIA → HELENIZAÇÃO → FORJA, roteando para as skills atômicas hefesto-decompilacao, hefesto-autofagia, hefesto-helenizacao, hefesto-forja (R74/R77). Use ao entregar material externo para absorção ('devora isso', 'heleniza', 'decompila', 'absorve esse framework'), ao criar hooks/plugins/skills/subagents/MCPs/LSPs/features, ou em auditorias adversariais de artefatos de terceiros. Upgrade 2026-08-31: contrato de retorno com anti-lixo gate, verificação de paths reais, alinhamento R75/R80.",
+      "path": "{{HOME}}/.config/opencode/skills/hefesto",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "hefesto-autofagia",
+      "description": "Fase 2 do Hefesto — AUTOFAGIA CULTURAL DE CÓDIGO. Desconstruir o código legado, expurgar anti-padrões, dependências obsoletas e gordura sintática; extrair a proteína lógica (conceitos, invariantes, protocolos, métricas) e descartar o ruído; auditoria adversarial de falhas DO ORIGINAL; catálogo-primeiro R8. Use quando o Hefesto (dispatcher) rotear para a fase de autofagia.",
+      "path": "{{HOME}}/.config/opencode/skills/hefesto-autofagia",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "hefesto-decompilacao",
+      "description": "Fase 1 do Hefesto — DECOMPILAÇÃO & MAPEAMENTO ESTRUTURAL. Leitura profunda de bases de código legadas, dumps ou binários descompilados de grande volume; isola a lógica bruta desmembrando funções opacas em blocos rastreáveis de dependência, com evidência rastreável E-xxx e classificação CONFIRMED..UNKNOWN. Use quando o Hefesto (dispatcher) rotear um artefato para a fase de decompilação.",
+      "path": "{{HOME}}/.config/opencode/skills/hefesto-decompilacao",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "hefesto-forja",
+      "description": "Fase 4 do Hefesto — FORJA DO NOVO SOFTWARE & VALIDAÇÃO (Tool Calling). Empacotar a saída final, validar esquemas estritos de dados (byte-level), estruturar JSONs de configuração do projeto e disparar tool calling para persistir o artefato no filesystem ou no Vault do Obsidian; sanity check definitivo com 100% de conformidade de dados. Use quando o Hefesto (dispatcher) rotear para a fase de forja.",
+      "path": "{{HOME}}/.config/opencode/skills/hefesto-forja",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "hefesto-helenizacao",
+      "description": "Fase 3 do Hefesto — HELENIZAÇÃO COMPLETA DO ECOSSISTEMA. Reconstruir o código purificado traduzindo-o integralmente para a cultura idiomática do ecossistema de destino (tipagem estrita, modularidade nativa, padrões de performance); frontmatter YAML completo, instalação GLOBAL (R2/R44), provenance. Restrição rigorosa anti-linha-preguiçosa (R71). Use quando o Hefesto (dispatcher) rotear para a fase de helenização.",
+      "path": "{{HOME}}/.config/opencode/skills/hefesto-helenizacao",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "hestia",
+      "description": ">-",
+      "path": "{{HOME}}/.config/opencode/skills/hestia",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "i-have-adhd",
+      "description": ">-",
+      "path": "{{HOME}}/.config/opencode/skills/i-have-adhd",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "identity-authz-apl",
+      "description": "ABAC micro-policy pattern — when/then rules with salience, bounded RETE execution, explain and quota (no arbitrary logic).",
+      "path": "{{HOME}}/.config/opencode/skills/identity-authz-apl",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "impeccable",
+      "description": ">-",
+      "path": "{{HOME}}/.config/opencode/skills/impeccable",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "inngest",
+      "description": "Event-driven durable steps — triggers (event/cron/webhook) + step.run auto-retry + waitForEvent/cancelOn + flow control (patterns only).",
+      "path": "{{HOME}}/.config/opencode/skills/inngest",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "inpaint-outpaint",
+      "description": ">",
+      "path": "{{HOME}}/.config/opencode/skills/inpaint-outpaint",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "jev-adapter",
+      "description": "Motor JEV LLM-backed — drop-in do contrato /v1/decisions do :9198 usando um slot llama.cpp comum (grammar GBNF estrito R81/R82 + leitura de logits no ponto de divergência, modo-jev; sem logprobs => verbal honesto). Segundo motor local: HA quando o edgejev cai e A/B no golden (golden_eval.py --jev-url). Use para subir decisão tipada na :9187 ou crivo comparativo entre motores.",
+      "path": "{{HOME}}/.config/opencode/skills/jev-adapter",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "jev-eval",
+      "description": ">",
+      "path": "{{HOME}}/.config/opencode/skills/jev-eval",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "jev-mesh",
+      "description": "Malha JEV (Hefesto MIX 2026-09-23): estatística e probabilidade determinística entre os 8 componentes (bibliotecario, secretario, aprendiz, cientista, watchdog, gran-mestre, gari, roteador-hibrido). Templates validados decidem; em sombra só observam (R103). Use para triagem, urgência, enriquecimento e varredura cognitiva ativa/passiva.",
+      "path": "{{HOME}}/.config/opencode/skills/jev-mesh",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "langfuse",
+      "description": "LLM observability loop — trace (@observe), prompt versioning, datasets+runs, evals (judge/code/human), playground iteration.",
+      "path": "{{HOME}}/.config/opencode/skills/langfuse",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "langgraph-patterns",
+      "description": "Stateful agent graph pattern — state schema + nodes + edges + checkpoint/resume + HITL interrupts + short/long memory (patterns only).",
+      "path": "{{HOME}}/.config/opencode/skills/langgraph-patterns",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "langgraph-redis-patterns",
+      "description": "Checkpoint-store pattern — graph checkpoints on key-value TTL store (concepts only, never the servers).",
+      "path": "{{HOME}}/.config/opencode/skills/langgraph-redis-patterns",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "last30days-skill",
+      "description": ">-",
+      "path": "{{HOME}}/.config/opencode/skills/last30days-skill",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "linha-de-defesa",
+      "description": "Linha de Defesa Multi-Formato 6 camadas blindada com quadriplice (.md + .json + .py + .gbnf) contra alucinações, looping sistêmico e quantização agressiva. Arquitetura sólida com meta-orquestrador.",
+      "path": "{{HOME}}/.config/opencode/skills/linha-de-defesa",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "llama-mtp",
+      "description": ">-",
+      "path": "{{HOME}}/.config/opencode/skills/llama-mtp",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "llama-mtp-concept",
+      "description": ">-",
+      "path": "{{HOME}}/.config/opencode/skills/llama-mtp-concept",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "llm-benchmark",
+      "description": "Protocolo de benchmark de LLMs da casa — persona, métricas (degradation, accuracy, latency, resource_usage), restrições determinísticas e saída JSON estrita; use ao medir ou comparar modelos candidatos antes do crivo R28.",
+      "path": "{{HOME}}/.config/opencode/skills/llm-benchmark",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "llms-harness",
+      "description": ">",
+      "path": "{{HOME}}/.config/opencode/skills/llms-harness",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "log-summarizer",
+      "description": "Sumarizador heurístico DETERMINÍSTICO de logs de ferramentas (pytest, go test, jest, grep, stack traces) — conta erros/warnings/PASSED/FAILED, captura primeiro erro/falha, comprime output verboso em resumo compacto (tail + assinatura + truncamento). ZERO chamada LLM — complementa o RWKV7 cortex para tool output rotineiro. Use para compactar logs de teste antes de injetar no contexto, ou quando precisar de resumo determinístico sem gastar inferência.",
+      "path": "{{HOME}}/.config/opencode/skills/log-summarizer",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "longhorizon-harness",
+      "description": ">-",
+      "path": "{{HOME}}/.config/opencode/skills/longhorizon-harness",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "ltx-25-local-runpod",
+      "description": ">",
+      "path": "{{HOME}}/.config/opencode/skills/ltx-25-local-runpod",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "mattpocock-skills",
+      "description": ">-",
+      "path": "{{HOME}}/.config/opencode/skills/mattpocock-skills",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "mcp-servers",
+      "description": "MCP reference catalog — Everything/Fetch/Filesystem/Git/Memory/Sequential-Thinking/Time + safe client-config contract.",
+      "path": "{{HOME}}/.config/opencode/skills/mcp-servers",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "memory-local",
+      "description": ">-",
+      "path": "{{HOME}}/.config/opencode/skills/memory-local",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "memory-recall",
+      "description": "",
+      "path": "{{HOME}}/.config/opencode/skills/memory-recall",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "modo-autonomo",
+      "description": "Modo de execução autônoma do orquestrador — quando ATIVO, age sem intervenção do usuário (gates auto-aprovados, retry e escalação automáticos), pausando SÓ por conclusão, intervenção do usuário, circuit-breaker ou operação irreversível.",
+      "path": "{{HOME}}/.config/opencode/skills/modo-autonomo",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "modo-jev",
+      "description": ">",
+      "path": "{{HOME}}/.config/opencode/skills/modo-jev",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "needle-pytest-filter",
+      "description": "Filtro cirúrgico de logs pytest para o Needle 2 (janela rígida de 256 tokens) — extrai APENAS Localização (arquivo:linha), Assinatura (tipo de erro) e Delta (expected vs actual), descartando todo o ruído na CPU antes do binário. Determinístico, zero LLM. Use para preparar logs TDD falhos para o Needle 2 (Fase 4), ou qualquer stack trace que precise caber na janela de 256 tokens.",
+      "path": "{{HOME}}/.config/opencode/skills/needle-pytest-filter",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "nu-prefilter",
+      "description": "Triagem pós-task <60ms (FORJA #8, newsletter proposta 8): dado o resultado de um subagent, classifica {aceito_leve, suspeito→juiz_denso} sem acordar o juiz denso para lixo óbvio. Gates determinísticos R29 (resposta vazia, exit_status ausente/ruim, lixo tipado, JSON inválido, path de artefato inexistente, claims sem path verificável) + chamada primária ao slot JEV (probe :9198 fallback :9187, timeout 800ms, cliente canônico jev-mesh); JEV offline ⇒ fail-closed 'suspeito' — NUNCA aprova cego. Use ao registrar o hook pós-task no opencode.jsonc, ao triar results de subagentes, como gate anti-lixo R29 de evidência, ou quando perguntarem 'este result pode ser aceito sem juiz denso?'.",
+      "path": "{{HOME}}/.config/opencode/skills/nu-prefilter",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "oh-my-openagent",
+      "description": "Multi-model harness patterns — category-routed models, hash-anchored edits, skill-embedded MCPs, Team Mode crews (patterns only).",
+      "path": "{{HOME}}/.config/opencode/skills/oh-my-openagent",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "oh-my-opencode-slim",
+      "description": ">-",
+      "path": "{{HOME}}/.config/opencode/skills/oh-my-opencode-slim",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "omniroute",
+      "description": ">-",
+      "path": "{{HOME}}/.config/opencode/skills/omniroute",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "onp-spec-driven",
+      "description": ">-",
+      "path": "{{HOME}}/.config/opencode/skills/onp-spec-driven",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "open-design",
+      "description": "Agent-driven design artifacts — prototypes/decks/dashboards/images/video as real files (HTML/PDF/PPTX/MP4) via BYOK CLIs + DeepSeek Harness.",
+      "path": "{{HOME}}/.config/opencode/skills/open-design",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "openagentscontrol",
+      "description": "Plan-first agent framework pattern — approval-gated execution with automatic testing, review and validation (multi-language).",
+      "path": "{{HOME}}/.config/opencode/skills/openagentscontrol",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "openai-agents-python",
+      "description": "Handoff-first multi-agent pattern — agents-as-tools, guardrails in/out, sessions auto-history, built-in tracing (patterns only).",
+      "path": "{{HOME}}/.config/opencode/skills/openai-agents-python",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "openship",
+      "description": ">-",
+      "path": "{{HOME}}/.config/opencode/skills/openship",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "openspec",
+      "description": "Fluid spec-driven loop for AI coding — explore/propose/apply/archive change folders + cross-repo Stores (brownfield-first).",
+      "path": "{{HOME}}/.config/opencode/skills/openspec",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "openwork-mcp",
+      "description": ">-",
+      "path": "{{HOME}}/.config/opencode/skills/openwork-mcp",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "orca",
+      "description": ">-",
+      "path": "{{HOME}}/.config/opencode/skills/orca",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "orcamento-llamacpp",
+      "description": "Orçamento de VRAM/RAM determinístico para slots de TEXTO llama.cpp — o espelho do comfyui-jev (que orça DIFUSÃO): diz se um candidato GGUF cabe (cabe | cabe_com_offload | cabe_margem_estreita | nao_cabe, R28), qual a classe de slot (reflexo | throughput | dense) e qual alavanca puxar primeiro. Aritmética OFFLINE stdlib pura, zero LLM no veredito: GGUF local => header REAL lido sem carregar 1 tensor (técnica merge-lora-gguf.py:123-129 — só prólogo+metadados; bytes exatos = data section; tabela ggml validada contra 3 GGUFs reais, drift <= 0,13%); senão spec {params_B, quant, ctx, kv_quant, mtp} com tabela bytes/param documentada (IQ3_XXS 3,0625 bpw CONFIRMADO no manifesto_llm.json 09/04). KV = 2 x kv_layers x n_embd_kv x ctx x bytes_kv — híbrida Gated DeltaNet (Qwen3.6/3.8) só paga KV nas camadas full-attention (kv_layers = ceil(block_count/full_attention_interval), lido do header quando existe). Termos: pesos + KV + MTP (alavanca de fit com perda de decode, D7) + overhead (ESTIMATIVA calibrada: 900 MB fecha o board peak medido 12,31 GB do 27B IQ3XXS @32k/Q4/MTP3 em <0,2%). Doutrinas medidas embutidas: veredito no BOARD (não no delta, D6); KV Q4 default (Q8 = +2% score por +13% VRAM, D3); margem < 2048 MB = estreita (R60-v3: teoria KV+pesos sem margem de compute = OOM escondido; compute buffers DINÂMICOS estouram headroom); RAM gate com headroom (D5: modelo+KV na RAM ANTES de subir o job, sem headroom é thrash); oversize/estreita NUNCA é slot System-1 (D4: TTFT ~45s; prefill 86K ~9min medido na casa no 27B IQ2_XXS) => classe throughput; densa residente grande com folga = dense (fused). Fail-closed: entrada incompleta => exit 2 nomeando campo; a PRÓPRIA saída é validada contra schema.gbnf (exit 3, nada de JSON solto). Gatilhos: \\\"cabe na VRAM o LLM\\\", \\\"orçamento de slot llama.cpp\\\", \\\"fit de 27B\\\", \\\"orçamento textual\\\", \\\"KV cache Q4\\\", \\\"board peak\\\", \\\"MTP alavanca de fit\\\", \\\"oversize não é reflexo\\\", \\\"TTFT 45s\\\", \\\"classe de slot\\\", \\\"cabe_margem_estreita\\\", \\\"llama_budget\\\", \\\"gguf header pesos\\\", \\\"KV = 2 x layers x ctx\\\", \\\"quant menor não é mais rápido\\\", \\\"IQ3_XXS 3.0625\\\", \\\"prefill 9min\\\", \\\"Vega 16GB slot\\\".",
+      "path": "{{HOME}}/.config/opencode/skills/orcamento-llamacpp",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "otel-semconv-genai",
+      "description": "GenAI semantic conventions — span/attribute standards for LLM telemetry (model, tokens, cost, authz) aligned to the harness MELT.",
+      "path": "{{HOME}}/.config/opencode/skills/otel-semconv-genai",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "pgvector-patterns",
+      "description": "Vector-similarity pattern for relational stores — distance operators + HNSW/IVFFlat index choice (concepts only, never the extension).",
+      "path": "{{HOME}}/.config/opencode/skills/pgvector-patterns",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "pi",
+      "description": ">-",
+      "path": "{{HOME}}/.config/opencode/skills/pi",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "ponte-delta-skill",
+      "description": "Ponte delta-recorrente→skill (FORJA fecha delta 3 do doc-hermes-agent, 2026-10-01): motor determinístico stdlib que varre a fila pending_review/ (R90) + aprendizados/ recentes, normaliza títulos (regex remove data YYYY-MM-DD → pontuação → lower), agrupa por assinatura com distância simétrica de tokens ≤3 + sobreposição ≥1, e quando um padrão atinge recurrence-threshold=2 dispara candidato a skill. Linter advisory 'lessons not logs' (incident_log_shape, references_sprawl, corpo_grande, sem_gatilho_operacional, cronica_com_datas) + user-gate/write_approval: propor gera proposal folder+template em pending_review/ponte-delta/, aplicar é DUMMY que delega a humano/hefesto-forja e NUNCA grava em skills/. Saída 1 linha JSON auto-gateada contra schema.gbnf (compilador importado de h3-cost-gate, R2; violação → exit 3). Use ao: 'delta apareceu de novo', 'recorrência vira skill', 'fecha o learning loop experiência→delta→skill', 'candidato a skill a partir dos aprendizados', 'lessons not logs', 'ponte-delta', 'recurrence-threshold', 'proposal folder de skill', 'delta-recorrente→hefesto-forja'.",
+      "path": "{{HOME}}/.config/opencode/skills/ponte-delta-skill",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "porta-engine",
+      "description": "Onboarding staged de engines de inferência binários de tool-calling (ex: Needle 2/3 da Cactus) no stack local — download pinado com sha256, telemetria OFF obrigatório (privacy-first), validação de geração .cact, smoke em porta descartável, bench t/s comparativo contra baseline e promoção de manifesto só após crivo. Caso canônico: promoção Needle 2 (:8097/:9091) → Needle 3 (COMPÕE a família, nunca substituição às cegas). Use ao adicionar qualquer engine LLM binário novo ao harness antes de acoplá-lo a :8097/:9091 ou ao start-stack.",
+      "path": "{{HOME}}/.config/opencode/skills/porta-engine",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "porta-modelo",
+      "description": ">",
+      "path": "{{HOME}}/.config/opencode/skills/porta-modelo",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "postgres-patterns",
+      "description": "Relational durability concepts — MVCC, WAL, constraints as contracts (concepts only, never the DB).",
+      "path": "{{HOME}}/.config/opencode/skills/postgres-patterns",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "prd-ticket-acceptance-mapper",
+      "description": ">",
+      "path": "{{HOME}}/.config/opencode/skills/prd-ticket-acceptance-mapper",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "pre-compact-gate",
+      "description": "Gate pre-compactacao: classifica cada bloco do contexto (manter|preservar-blocos-chave|descartar) por regra deterministica com limiar 50 no codigo e log JSONL bloco-a-bloco — sem LLM no gate, sem resumo cego. Upgrade 2026-10-01 (Hermes): micro-compaction amortizada com cursor por scan de marker + occupancy_pct, cooldown anti-reativacao 60s/300s/900s, phase-1 prune de tool payload, assimetria fonte (user nunca compactado) — cada feature atras de flag propria, inerte por padrao. (delta 2026-09-30-cjev-compactacao-classificada)",
+      "path": "{{HOME}}/.config/opencode/skills/pre-compact-gate",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "precision-dial",
+      "description": "Órgão D do pipeline mente-coletiva-vault — dial de precisão: 'a mente fica mais precisa a cada ciclo' virou SÉRIE MEDIDA (sem teatro). Agrega as séries REAIS já vivas do harness por semana ISO — canary (taxa de veredito correto), crivo (placar por bateria), κ de Cohen (rótulos validados), regressão ASR (reg_est), abstinência calibra-quarentena (gate golden-121), fila F6 (carga, não vota) — responde 'mais preciso que a semana passada?' FUNDADO só nas séries com dados (eixo sem dados = sem_dados, NUNCA inventa), e EMITE vault/precision/YYYY-Www.md + .json como L0-oficial do cientista-weekly (R106). Zero LLM, stdlib pura, read-only nas fontes, determinístico (rodada dupla = bytes idênticos), auto-gate schema.gbnf (violação => exit 3). Gatilhos: 'mais preciso que a semana passada', 'dial de precisão', 'órgão D', 'precision-dial', 'série de precisão', 'painel temporal', 'mente coletiva dial', 'tendência canary', 'κ canary série', 'taxa de regressão ASR', 'abstinência calibra série', 'L0 do cientista', 'vault/precision'.",
+      "path": "{{HOME}}/.config/opencode/skills/precision-dial",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "prime-agent",
+      "description": ">-",
+      "path": "{{HOME}}/.config/opencode/skills/prime-agent",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "prompt-h3",
+      "description": ">",
+      "path": "{{HOME}}/.config/opencode/skills/prompt-h3",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "pxpipe",
+      "description": "Proxy local que reduz tokens de entrada do Claude Code renderizando contexto volumoso como imagens PNG. Economia de 59-70% em tokens de entrada.",
+      "path": "{{HOME}}/.config/opencode/skills/pxpipe",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "qwen-image-2.1",
+      "description": ">",
+      "path": "{{HOME}}/.config/opencode/skills/qwen-image-2.1",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "react-bits",
+      "description": ">-",
+      "path": "{{HOME}}/.config/opencode/skills/react-bits",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "recursive-llm",
+      "description": ">-",
+      "path": "{{HOME}}/.config/opencode/skills/recursive-llm",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "redis-patterns",
+      "description": "In-memory cache concepts — structures per use, TTL discipline, pub/sub events (concepts only, never the server).",
+      "path": "{{HOME}}/.config/opencode/skills/redis-patterns",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "roteador-hibrido",
+      "description": "Roteador Híbrido L0/L0.5 — coexistência RWKV7-0.4B (L0.5 Córtex Cognitivo: classificação semântica com GBNF, ingestão de logs longos 1M sem perda) + Needle 2 (L0 Syntactic Enforcer: payload JSON estrito 100% schema). Entrada do usuário → RWKV7 classifica intenção → comando operacional vai direto ao Needle (zero GPU) ou raciocínio complexo acorda LLMs densos (F1/F2). Use como camada de entrada do harness (Fase 0) e para parsing TDD de logs longos (Fase 4).",
+      "path": "{{HOME}}/.config/opencode/skills/roteador-hibrido",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "ruflo",
+      "description": "Agent meta-harness patterns — swarms, vector memory (HNSW), self-learning loops, federation with zero-trust (nativo-primeiro: só padrões).",
+      "path": "{{HOME}}/.config/opencode/skills/ruflo",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "ruview",
+      "description": ">-",
+      "path": "{{HOME}}/.config/opencode/skills/ruview",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "scheduler-admission",
+      "description": "Admissão FIFO com backfill protegido (epoch/donor proofs), cost-model de transferência/prefill e resolução de sampling em camadas — padrões absorvidos do NInfer para agendar trabalho sob capacidade fixa. Use ao dimensionar filas, decidir backfill sem starvation, precificar restore-vs-recompute ou resolver defaults de sampling.",
+      "path": "{{HOME}}/.config/opencode/skills/scheduler-admission",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "sdd",
+      "description": "Speculative Data Distillation — Córtex Sensorial Primário (Filtro Talâmico) operando >100 t/s em CPU com contexto massivo, especulando e condensando fluxos do usuário, nuvem e A2A em tempo real, sofrendo mutações autônomas via SubAgente Hefesto.",
+      "path": "{{HOME}}/.config/opencode/skills/sdd",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "secretario",
+      "description": "Secretário executivo do bibliotecário no vault Obsidian: triagem semântica de intents via Qwen3-Embedding-0.6B (:9094 canônico), registro vetorial real 1024-d (Qdrant bibliotecario_1024), agenda/gatilhos, correspondência por templates e governança HITL. Execução de ações estruturais determinística local (Needle2 :9091 = acelerador quando online); leitura profunda escala ao bibliotecário (RWKV7 :9084). Use para organizar, agendar, registrar, redigir ou despachar trabalho no vault.",
+      "path": "{{HOME}}/.config/opencode/skills/secretario",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "security-audit-multiphase",
+      "description": "Auditoria de segurança multi-fase com coverage-ledger determinístico, vereditos estritos (confirmed|needs_validation|rejected) com campos proibidos por veredito, validação adversarial por subagentes frescos e validadores fail-closed. Use para auditoria completa de codebase, pen-test source-first, revisão de vulnerabilidades com cobertura contável.",
+      "path": "{{HOME}}/.config/opencode/skills/security-audit-multiphase",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "security-methodology",
+      "description": ">-",
+      "path": "{{HOME}}/.config/opencode/skills/security-methodology",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "segredo-runtime-guard",
+      "description": ">-",
+      "path": "{{HOME}}/.config/opencode/skills/segredo-runtime-guard",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "sentinel-guard-security",
+      "description": "Guardrails de acesso hardened: autenticação/autorização sem SQL injection, segredos fora do código, token revogável. Substitui o padrão SentinelGuard (cópia literal do original é insegura).",
+      "path": "{{HOME}}/.config/opencode/skills/sentinel-guard-security",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "sentinel-micro-classifier",
+      "description": "Skill for creating a micro-classifier for Wave1-micro 0.1B model that outputs sentiment classification (positive/negative/neutral)",
+      "path": "{{HOME}}/.config/opencode/skills/sentinel-micro-classifier",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "sentinel-micro-extractor",
+      "description": "Micro-extrator 0.1B com quarteto R84 — extrai código numérico de texto sujo via GBNF regex [0-9]{5}",
+      "path": "{{HOME}}/.config/opencode/skills/sentinel-micro-extractor",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "sentry-mcp",
+      "description": ">-",
+      "path": "{{HOME}}/.config/opencode/skills/sentry-mcp",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "skill-curadoria",
+      "description": ">",
+      "path": "{{HOME}}/.config/opencode/skills/skill-curadoria",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "snn-conectoma",
+      "description": "Recurso nativo do harness para simulação SNN user-space do conectoma Drosophila MaleCNS v1.0 (166K neurônios, 312M sinapses). Contém (a) spec do parser CSR (Compressed Sparse Row) para o grafo de adjacência do conectoma, (b) esqueleto do event-loop SNN (Min-Heap O(log n) / Timing Wheel), (c) HMI de macro-regiões (MB/CX/PPL101). Use ao trabalhar com SNN, conectoma, simulação de spikes ou parsing de grafos esparsos de grande volume.",
+      "path": "{{HOME}}/.config/opencode/skills/snn-conectoma",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "sono-cognitivo",
+      "description": "Órgão E do pipeline mente-coletiva-vault — cognição INERTE: o sono cognitivo trabalha quando ninguém vê (default-mode network do vault). Idle-gate fail-closed (processos opencode via /proc/comm, carga CPU, fila ComfyUI :8189 — morto ⇒ livre, thrash via /proc/vmstat; dado ausente ⇒ NÃO-ocioso, o sono espera; sai em <5s). Ciclo --ciclo com budget duro (default 20min, nice 19, 1 thread, 0 GPU, checkpoint por etapa): replay (vault-reactor --once) → mineração da espinha do dia (freq origem/tipo) → proposta de links para notas órfãs (0 backlinks, máx 10, justificativa 1 linha, pending_review/sono-links-*.md) → promoção inbox→delta R108 (fonte citada, fila-promocao.jsonl com dedupe) → sync (llms-harness build em /tmp; drift de sha ⇒ evento SYNC_ESPELHO, rebuild é humano) → dial (precision-dial) → relatório pending_review/sono-*.md. Sonho estruturado (--sonho): pares contraditórios da semana por marcadores (recusa/beco/morto vs reaberto/vivo), máx 5 pares, quotes ≤20 palavras com paths reais, NUNCA conclui — apresenta ao humano (caso canon: H3 beco 27/09 morto × 30/09 reaberto). Mutação produtiva = ZERO: só escreve em pending_review/, aprendizados/inbox/, events/ e estado privado; JAMAIS edita nota de conteúdo. Gatilhos: 'sono cognitivo', 'casa ociosa', 'idle gate', 'sono-cognitivo', 'ciclo de sono', 'consolidação noturna', 'órgão E', 'mente coletiva sono', 'notas órfãs', 'backlinks zero', 'sonho estruturado', 'contradição de notas', 'beco morto vs reaberto', 'promoção inbox', 'SYNC_ESPELHO', 'SLEEP_CICLO', 'replay hipocampal', 'budget de sono', 'nice 19', 'gate ocioso', 'fail-closed o sono espera'.",
+      "path": "{{HOME}}/.config/opencode/skills/sono-cognitivo",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "spec-kit",
+      "description": ">-",
+      "path": "{{HOME}}/.config/opencode/skills/spec-kit",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "superpowers",
+      "description": "Mandatory skill-check dev loop — brainstorm→worktree→plan(decision-records)→execução subagent-driven OU native-inline→TDD→review→finish, Review Focus ≤5, diagnosing post-mortem path:line.",
+      "path": "{{HOME}}/.config/opencode/skills/superpowers",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "tech-leads-club-agent-skills",
+      "description": "Validated skill registry pattern — scan-before-publish, integrity via lockfiles, progressive-disclosure MCP catalog, audited installs.",
+      "path": "{{HOME}}/.config/opencode/skills/tech-leads-club-agent-skills",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "template-miner",
+      "description": ">-",
+      "path": "{{HOME}}/.config/opencode/skills/template-miner",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "temporal",
+      "description": "Durable-execution triad — Workflows resilientes + Activities + Workers, crash→resume exato, dev server local (patterns only).",
+      "path": "{{HOME}}/.config/opencode/skills/temporal",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "temporal-agent-harness",
+      "description": "Durable agent harness pattern — agents as workflows (resume mid-turn), approval policy engine, Code Mode, callback tools, typed composable agents (patterns only).",
+      "path": "{{HOME}}/.config/opencode/skills/temporal-agent-harness",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "testsprite",
+      "description": "Agent test-verification loop — verify/onboard skills + plan.schema.json contract for AI-tested code (patterns only).",
+      "path": "{{HOME}}/.config/opencode/skills/testsprite",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "thrash-guard",
+      "description": "Watcher de ABORTO <10min em swap-thrash (FORJA #4): monitora taxa swap-in/out (vmstat), %mem do processo-alvo e tempo desde o início do swap intenso; no perfil execute manda SIGTERM SOMENTE em processo com THRASH_GUARD_TAG=1 no environ (fail-closed por identidade); perfil audit (default) NUNCA mata, só reporta; toda decisão é linha causal JSONL validada (pydantic+GBNF). Use ao rodar jobs pesados em RAM limitada (llama.cpp offload, 35B CPU), ao detectar 'LLM lento' com swap ativo, antes de renders ComfyUI, ou como hook de sessão. Gatilhos: 'swap thrash', 'aborta antes do crash', 'llama lento swap', 'THRASH_GUARD_TAG', 'watcher de memória', 'vigia de swap', 'aborto 10min'.",
+      "path": "{{HOME}}/.config/opencode/skills/thrash-guard",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "treinar-lora",
+      "description": ">",
+      "path": "{{HOME}}/.config/opencode/skills/treinar-lora",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "unlazy",
+      "description": "Disciplina de conclusao para trabalho substancial de agentes: ledger de gates escritos ANTES da execucao, checks aprovados e executaveis, re-verificacao independente e relatorio so com evidencia. Use em tasks longas/multi-partes, trabalho que voltou pela metade, builds/auditorias exaustivas, folhas paralelas, ou triggers /unlazy, 'tree N', 'gates', 'nao pare ate terminar'. Helenizado de Leonxlnx/unlazy (MIT) - motor zero-dependencia Node 16+ preservado byte-a-byte; adaptacao OpenCode (R77 triplice, R75 categoria, R28 gates categoricos).",
+      "path": "{{HOME}}/.config/opencode/skills/unlazy",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "unsloth-zoo",
+      "description": ">-",
+      "path": "{{HOME}}/.config/opencode/skills/unsloth-zoo",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "vault-io-lock",
+      "description": ">",
+      "path": "{{HOME}}/.config/opencode/skills/vault-io-lock",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "vault-reactor",
+      "description": "Loop reativo do vault (órgão C da mente coletiva, FORJA 2026-09-30): consome a espinha de eventos (órgão A, events/YYYY-MM-DD.jsonl) com checkpoint persistido que NUNCA reprocessa, classifica cada evento via RWKV7 :9084 (GBNF curto, fallback heurística documentada), JEV :9198 decide a rota (ignorar | delta_aprendiz | catalogar_bibliotecario | medir_cientista) e o executor age — resultado volta como evento-resultado na espinha (loop fechado auditável). FAIL-CLOSED: JEV offline ⇒ evento FICA na fila (nunca drop) + alerta. Urgência límbica: FALHA_CRITICA ⇒ prioridade imediata. Integra agenda.py (due vira evento, duck-typed) e delega a escrita da espinha ao órgão B quando vivo. Gatilhos: 'vault-reactor', 'loop reativo', 'órgão C', 'plasticidade por evento', 'rota JEV por evento', 'fail-closed fila preserva', 'FALHA_CRITICA prioridade', 'urgência límbica', 'agenda due vira evento', 'reactor_resultado', 'fila preserva 100%', 'checkpoint não reprocessa', 'mente coletiva reactor', 'delta inbox R108', 'catalogar por evento', 'medir cientista contador'.",
+      "path": "{{HOME}}/.config/opencode/skills/vault-reactor",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "vepforge",
+      "description": ">",
+      "path": "{{HOME}}/.config/opencode/skills/vepforge",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "vercel-agent-skills",
+      "description": ">-",
+      "path": "{{HOME}}/.config/opencode/skills/vercel-agent-skills",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "video-local",
+      "description": ">",
+      "path": "{{HOME}}/.config/opencode/skills/video-local",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "visao-guardrail",
+      "description": "Gate visual pré-entrega — inspeciona UI/imagem/frame via VLM edge :9188 e emite veredito PASS/FAIL em JSON estrito GBNF.",
+      "path": "{{HOME}}/.config/opencode/skills/visao-guardrail",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "wigolo",
+      "description": "Local-first web intelligence over MCP — search/fetch/crawl/extract/research with $0/query, no API keys, evidence with byte-pinned citations.",
+      "path": "{{HOME}}/.config/opencode/skills/wigolo",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "world-model-optimizer",
+      "description": ">-",
+      "path": "{{HOME}}/.config/opencode/skills/world-model-optimizer",
+      "source": "{{HOME}}/.config/opencode/skills"
+    },
+    {
+      "name": "worldmonitor",
+      "description": ">-",
+      "path": "{{HOME}}/.config/opencode/skills/worldmonitor",
+      "source": "{{HOME}}/.config/opencode/skills"
+    }
+  ],
+  "subagents": [
+    {
+      "name": "bibliotecario",
+      "path": "{{HOME}}/.config/opencode/agent/bibliotecario.md",
+      "source": "{{HOME}}/.config/opencode/agent"
+    },
+    {
+      "name": "cortex-sensorial",
+      "path": "{{HOME}}/.config/opencode/agent/cortex-sensorial.md",
+      "source": "{{HOME}}/.config/opencode/agent"
+    },
+    {
+      "name": "executor-f4",
+      "path": "{{HOME}}/.config/opencode/agent/executor-f4.md",
+      "source": "{{HOME}}/.config/opencode/agent"
+    },
+    {
+      "name": "explorador-tool",
+      "path": "{{HOME}}/.config/opencode/agent/explorador-tool.md",
+      "source": "{{HOME}}/.config/opencode/agent"
+    },
+    {
+      "name": "explore",
+      "path": "{{HOME}}/.config/opencode/agent/explore.md",
+      "source": "{{HOME}}/.config/opencode/agent"
+    },
+    {
+      "name": "general",
+      "path": "{{HOME}}/.config/opencode/agent/general.md",
+      "source": "{{HOME}}/.config/opencode/agent"
+    },
+    {
+      "name": "gran-mestre",
+      "path": "{{HOME}}/.config/opencode/agent/gran-mestre.md",
+      "source": "{{HOME}}/.config/opencode/agent"
+    },
+    {
+      "name": "hefesto",
+      "path": "{{HOME}}/.config/opencode/agent/hefesto.md",
+      "source": "{{HOME}}/.config/opencode/agent"
+    },
+    {
+      "name": "juiz-limbico",
+      "path": "{{HOME}}/.config/opencode/agent/juiz-limbico.md",
+      "source": "{{HOME}}/.config/opencode/agent"
+    },
+    {
+      "name": "planejador-f23",
+      "path": "{{HOME}}/.config/opencode/agent/planejador-f23.md",
+      "source": "{{HOME}}/.config/opencode/agent"
+    },
+    {
+      "name": "prosa-f2",
+      "path": "{{HOME}}/.config/opencode/agent/prosa-f2.md",
+      "source": "{{HOME}}/.config/opencode/agent"
+    },
+    {
+      "name": "reflexo-r42",
+      "path": "{{HOME}}/.config/opencode/agent/reflexo-r42.md",
+      "source": "{{HOME}}/.config/opencode/agent"
+    },
+    {
+      "name": "refutador-limbico",
+      "path": "{{HOME}}/.config/opencode/agent/refutador-limbico.md",
+      "source": "{{HOME}}/.config/opencode/agent"
+    },
+    {
+      "name": "sentinel-guard",
+      "path": "{{HOME}}/.config/opencode/agent/sentinel-guard.md",
+      "source": "{{HOME}}/.config/opencode/agent"
+    },
+    {
+      "name": "sdd-executor",
+      "path": "{{HOME}}/.config/opencode/agent/sdd/sdd-executor.md",
+      "source": "{{HOME}}/.config/opencode/agent"
+    }
+  ],
+  "_fontes": {
+    "plugins": "dir-scan:{{HOME}}/.config/opencode/plugin|{{HOME}}/.config/opencode/plugins",
+    "mcp": "opencode.jsonc:{{HOME}}/.config/opencode/opencode.jsonc",
+    "lsp": "opencode.jsonc+lsp.json+shutil.which[rust-analyzer|clangd|basedpyright]",
+    "hooks": "opencode.jsonc:{{HOME}}/.config/opencode/opencode.jsonc",
+    "skills": "dir-scan:{{HOME}}/.config/opencode/skills|{{WORKSPACE}}/programas de apoio/opencode/config/opencode/skills",
+    "subagents": "dir-scan:{{HOME}}/.config/opencode/agent|{{WORKSPACE}}/programas de apoio/opencode/config/opencode/agent"
+  },
+  "gerado_em": "2026-10-01T22:39:49.258113+00:00",
+  "timestamp": "2026-10-01T22:39:49.258113+00:00"
+}

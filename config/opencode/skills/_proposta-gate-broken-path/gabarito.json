@@ -1,0 +1,116 @@
+{
+  "skill": "gate-broken-path",
+  "version": "0.1.0-proposta",
+  "estado": "proposta_nao_promovida (R114: aguardando veredito da dupla aprendiz+cientista)",
+  "feature": "Gate de broken path em scripts executaveis no preflight: extrai paths absolutos da casa referenciados em scripts boot-criticos, verifica existencia no disco e emite veredito tipado antes do run",
+  "descricao": "PROPOSTA (nao promovida). O bug real (commit 354575fd33, 17/10/2026): 8 diretorios movidos de 'modelos LLM/filtragem/' para a raiz 'modelos LLM/' deixaram 2 start-stack.sh executaveis com NEEDLE3_SH apontando para path inexistente - o stack subia DEGRADADO no modo silencioso (elif [ -x $NEEDLE3_SH ] cai no JEV alternativo sem alarme). Nenhum componente da casa detecta isso: harness-doctor audita lista FIXA de paths canonicos R102 (nao le CONTEUDO de script); plugins guard-gap-p5/autonomo-write-guard sao politica de seguranca (nao liveness); hook stack-health-check.py RELANCA start-stack.sh sem validar paths. Este gate: extracao de paths da base (aspas com espaco ok, $VAR resolvido por atribuicoes do proprio script em <=8 rodadas, ${VAR:-x} => nao_verificavel honesto), classificacao vivo|quebrado|orfao_conhecido|nao_verificavel, fora-da-base = fora_do_escopo (mata FP de paths runtime /tmp /proc), allowlist de orfaos historicos com fonte (NUNCA bloqueia sessao), caps de custo (arquivos/refs/budget_ms => cobertura parcial honesta), perfis audit|preflight no padrao thrash-guard, saida 1 JSON auto-gateado contra schema.gbnf pelo compilador IMPORTADO de h3-cost-gate (R2).",
+  "allow": {
+    "tools": ["read", "glob", "grep", "shell", "edit", "write"],
+    "paths": [
+      "skills/_proposta-gate-broken-path/**",
+      "/tmp/opencode/gbp-*"
+    ],
+    "apis": [],
+    "formats": ["json (envelope GBNF-tipado em stdout, 1 linha, ASCII puro)"],
+    "sampling": "sem LLM - stdlib pura, veredito deterministico (JEV consultivo-so-em-sombra e opcao de integracao POS-promocao, fail-open: medido 17/10 HTTP 500)"
+  },
+  "deny": {
+    "tools": ["browser", "webfetch"],
+    "paths": ["**/.env", "**/*.key", "**/*.pem", "cerebro com IA/raw/**"],
+    "mutacoes": [
+      "qualquer arquivo FORA de skills/_proposta-gate-broken-path/ - o gate e READ-ONLY nos alvos (start-stack.sh, state/*): le, jamais escreve",
+      "hooks/, plugins/, skills/harness-doctor/ - integracao so POS-veredito da dupla"
+    ]
+  },
+  "alvos_canonicos": [
+    {
+      "path": "{{WORKSPACE}}/programas de apoio/opencode/scripts/start-stack.sh",
+      "papel": "boot do stack local (relancado a cada session pelo hook stack-health-check.py)",
+      "fonte": "bug real commit 354575fd33 (L192 NEEDLE3_SH pendurado p/ filtragem/)"
+    },
+    {
+      "path": "{{WORKSPACE}}/projetos/features feitas/ecossistema-stack/scripts/start-stack.sh",
+      "papel": "boot do stack (variante ecossistema)",
+      "fonte": "mesmo commit 354575fd33 (L199)"
+    }
+  ],
+  "raiz_escopo": "{{WORKSPACE}}",
+  "orfaos_conhecidos": {
+    "{{WORKSPACE}}/modelos LLM/filtragem/MiMo-V2.6-Distill-Qwen-9B-IQ2_M.gguf": {
+      "motivo": "candidato de crivo 13/out que NUNCA existiu em disco (MORTO em filtragem/ E na raiz modelos LLM/, medido 17/10/2026); referenciado por state/fitragem-crivo/driver.py:13 (versionado) e state/crivo-violetto/chain.py:13 (conteudo embutido, nao-versionado)",
+      "data": "2026-10-17",
+      "autorizado_por": "packet GM 2026-10-17; REVISAVEL pela dupla - allowlist e silencio DOCUMENTADO, nunca normalizacao automatica"
+    },
+    "{{WORKSPACE}}/modelos LLM/filtragem/QwenGram-0.8B-Q4_K_M.gguf": {
+      "motivo": "idem MiMo: candidato 13/out jamais materializado (MORTO nas duas localizacoes, medido 17/10/2026); driver.py:14 e chain.py:14",
+      "data": "2026-10-17",
+      "autorizado_por": "packet GM 2026-10-17; REVISAVEL pela dupla"
+    }
+  },
+  "caps_custo": {
+    "max_arquivos": 64,
+    "max_refs_por_arquivo": 512,
+    "budget_ms": 10000
+  },
+  "casos_canonicos": [
+    {
+      "id": "C1",
+      "caso": "replica do bug real em fixture /tmp (NEEDLE3_SH p/ filtragem/engines/... morto)",
+      "esperado": "perfil preflight: veredito FAIL, quebrados[0] com arquivo+linha+path exatos, exit 1; perfil audit: veredito FAIL, exit 0"
+    },
+    {
+      "id": "C2",
+      "caso": "fixture com path vivo + orfao allowlistado + path criado pelo proprio mkdir",
+      "esperado": "veredito PASS_COM_ALERTAS, orfaos[1] com status orfao_conhecido, nao_verificaveis[1] criado_em_runtime, exit 0 - orfao NUNCA bloqueia"
+    },
+    {
+      "id": "C3",
+      "caso": "alvo inexistente",
+      "esperado": "exit 2 nomeando o alvo (fail-closed de entrada)"
+    },
+    {
+      "id": "C4",
+      "caso": "baseline registra fixture; fixture ganha path morto NOVO; roda de novo",
+      "esperado": "status quebrado_novo (baseline=ok); arquivo alterado => baseline=stale e status quebrado (sem claim novo/preexistente)"
+    }
+  ],
+  "provenance": {
+    "bug_origem": {
+      "fonte": "git 354575fd33 'refix final: 2 start-stack.sh executaveis apontavam p/ path ja movido' (-NEEDLE3_SH=...modelos LLM/filtragem/engines/needle-3.0.1/servir-9099.sh +...modelos LLM/engines/...)"
+    },
+    "gap_doctor": {
+      "fonte": "skills/harness-doctor/mecanica.py L70-76 (PATHS_CANONICOS lista FIXA de 5 dirs; checar_paths L206-208 so exists())",
+      "citacao": "doctor audita paths CANONICOS declarados; NAO le conteudo de scripts em busca de referencias penduradas - o bug da movimentacao de filtragem/ e invisivel a ele"
+    },
+    "gap_plugins_hooks": {
+      "fonte": "plugins/guard-gap-p5.ts L79-116 (politica destrutivo/write-path), plugins/autonomo-write-guard.ts (escopo de escrita), hooks/stack-health-check.py (RELANCA start-stack.sh no session.start)",
+      "citacao": "nenhum valida liveness de paths referenciados; o hook ainda PROPAGA o script quebrado a cada sessao"
+    },
+    "degradacao_silenciosa": {
+      "fonte": "programas de apoio/opencode/scripts/start-stack.sh L195 'elif [ -x \"$NEEDLE3_SH\" ]'",
+      "citacao": "path morto => elif cai no JEV alternativo sem alarme: o stack sobe degradado em silencio - por isso gate de PREFLIGHT, nao pos-fato"
+    },
+    "falsos_positivos_pre_existentes": {
+      "fonte": "medicao 17/10/2026: state/fitragem-crivo/driver.py:13-14 e state/crivo-violetto/chain.py:13-14 (paths MORTOS nas 2 localizacoes); state/cogs/prototipagem.py:10 aponta fila-fitragem.json que EXISTE (vivo - substring grep daria alarme falso)",
+      "citacao": "detector por substring (grep 'filtragem/') tem FP (prototipagem.py vivo) e FN-por-allowlist (orfaos); existencia do path COMPLETO e a unica medida correta"
+    },
+    "anti_padrao_alarme_permanente": {
+      "fonte": "harness-doctor run 17/10/2026: veredito FAIL, 145/179 skills nao-ignitas (gbnf de skills absorvidas nao casa com o compilador da casa)",
+      "citacao": "alarme que nunca sai do vermelho e alarme que ninguem le - este gate deve dar PASS na arvore sadia e FAIL so em quebra real e nova"
+    },
+    "padrao_staging": {
+      "fonte": "skills/_template-feature/ (dir com _ prefix, sem SKILL.md, nao ignita) e cerebro com IA/pending_review/prototipos-2026-W41/PROTOCARDS.md L3 ('cada card vira skill SO via pending_review')",
+      "citacao": "casa ja tem convencao de proposta-nao-promovida; este scaffold segue a mesma"
+    }
+  },
+  "promocao": {
+    "destravado_por": "veredito da dupla (aprendiz+cientista) sobre os deltas metabolizados desta feature (R114) - outputs esperados em cerebro com IA/aprendizados/ (deltas) e cerebro com IA/pending_review/",
+    "passos": [
+      "1. dupla entrega deltas + veredito (path citado no README)",
+      "2. incorporar deltas no mecanica.py/gabarito.json (mutacao so aqui dentro)",
+      "3. rename _proposta-gate-broken-path -> gate-broken-path + conceito.md -> SKILL.md (tirar campo estado:proposta) = IGNICAO R91",
+      "4. decidir integracao (ver proposta-*.md sec.5: start-stack.sh preflight | import no harness-doctor | hook session.start) - decisao da dupla+GM",
+      "5. emitir evento event-spine (payload pronto no proposta-*.md) + nota supra-sumo R115"
+    ]
+  }
+}

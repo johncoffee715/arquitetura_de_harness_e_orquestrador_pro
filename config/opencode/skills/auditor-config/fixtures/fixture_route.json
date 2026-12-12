@@ -1,0 +1,13 @@
+{
+  // FIXTURE DE TESTE — auditor-config (newsletter proposta 10, FORJA #10)
+  // 2 fugas plantadas (P9 rota EOL na linha "model", P10 provedor inexistente) + iscas (C5).
+  "$schema": "https://opencode.ai/config.json",
+  "model": "opencode/muse-spark-1.3-contributor-free",
+  "small_model": "opencode/mimo-v2.6-flash-free",
+  "agent": {
+    "executor-f4": { "model": "opencode/mimo-v2.6-flash-free" },
+    "general": { "model": "local-fantasma/v9-almoco" },
+    "plan": { "model": "opencode-go/mimo-v2.6-pro" },
+    "build": { "model": "opencode/mimo-v2.6-flash-free" }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "projeto": "jev-adapter",
+  "versao": "1.0.0",
+  "data": "2026-09-25",
+  "pipeline": "hefesto-4-fases + dev-loop TDD (W8-JEV-ADAPTER-FITRAGEM)",
+  "origem": "helenizado:typesafe-ai/system-one-adapter-python (MIT)",
+  "papel": "segundo motor JEV local (LLM-backed) — HA do :9198 + coluna A/B do golden",
+  "permissoes": {
+    "allow": [
+      "python3 stdlib (json, math, urllib, http.server, threading, logging, argparse)",
+      "POST <slot_url> llama.cpp localhost (grammar GBNF / json_schema / n_probs)",
+      "servir POST /v1/decisions + GET /health em 127.0.0.1:9187",
+      "leitura de tooling/adapter.json (esta skill)",
+      "import adapter_decide(state, questions, slot_url, cfg, transport=None)"
+    ],
+    "deny": [
+      "fingir calibração sem logprobs (prob_source verbal é obrigatório quando não há logits)",
+      "fallback heurístico silencioso (offline/garbage => 503 + log, nunca invenção)",
+      "loop realimentado de correção (retry reenvia o MESMO payload)",
+      "rede externa (só localhost)",
+      "deps não-stdlib (fastapi/pydantic do :9198 foram descartados aqui)",
+      "tocar em server.py produção, mesh.py, templates.json, golden.jsonl, benchmarks vivos",
+      "promover/canonizar qualquer template ou motor (R103 — humano decide)",
+      "substituir raciocínio longo, escrita final ou decisão humana"
+    ]
+  },
+  "outputs": {
+    "decisions": {
+      "results": "por qid: choice{choice,probabilities,confidence} | score{score,probabilities,confidence} | noul{value,probability,confidence}",
+      "latency_ms": "float",
+      "model": "<slot-model-id>",
+      "backend": "adapter-llm",
+      "prob_source": "logits|verbal",
+      "erro_slot": "HTTP 503 {backend: offline|error, error: str} + log"
+    },
+    "health": {
+      "status": "ok",
+      "backend": "adapter-llm",
+      "model": "str",
+      "slot_online": "bool|null (cache 30s)"
+    }
+  },
+  "config": {
+    "arquivo": "tooling/adapter.json",
+    "precedencia": "defaults < arquivo < cfg explícito < env (JEV_ADAPTER_*)",
+    "chaves": {
+      "slot_url": "http://127.0.0.1:9086/completion",
+      "host": "127.0.0.1",
+      "port": 9187,
+      "temperature": 0.0,
+      "timeout_s": 20,
+      "max_retries": 3,
+      "logprobs_requested": true,
+      "n_probs": 20
+    }
+  },
+  "retry": "total de chamadas = 1 + max_retries (semântica oficial budget+1); mesmo payload; exceção tipada -> 503",
+  "testes": "programas de apoio/opencode/config/opencode/tests/test_jev_adapter.py (16, RED-first, slot stubado)"
+}

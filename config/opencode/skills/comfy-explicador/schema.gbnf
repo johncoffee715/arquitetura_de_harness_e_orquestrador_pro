@@ -1,0 +1,24 @@
+# comfy-explicador — envelope de saida (dialeto GBNF llama.cpp, compilador R2: h3-cost-gate)
+# Quarteto R85: mecanica.py valida a PROPRIA saida (1 linha JSON, ASCII puro) contra
+# root antes de imprimir — violacao => exit 3, nada de JSON solto no consumidor.
+# Proveniencia S-ca: video youtube/RarmR8C9mr8 + delta aprendizados/2026-10-02_yt-RarmR8C9mr8.md
+root ::= "{" ws "\"veredito\"" ws ":" ws veredito "," ws "\"comfyui\"" ws ":" ws comfyui "," ws "\"workflow\"" ws ":" ws workflow "," ws "\"nos\"" ws ":" ws nos "," ws "\"gargalos\"" ws ":" ws gargalos "," ws "\"nao_verificados\"" ws ":" ws int "," ws "\"motivo\"" ws ":" ws string ws "}" ws
+veredito ::= "\"OK\"" | "\"COM_NAO_VERIFICADOS\"" | "\"REJEITADO\""
+comfyui ::= "{" ws "\"url\"" ws ":" ws string "," ws "\"estado\"" ws ":" ws estado "," ws "\"ms\"" ws ":" ws num-null "," ws "\"n_nodes_oi\"" ws ":" ws int-null ws "}"
+estado ::= "\"VIVA\"" | "\"UNREACHABLE\""
+workflow ::= "{" ws "\"path\"" ws ":" ws string "," ws "\"formato\"" ws ":" ws formato "," ws "\"n_nos\"" ws ":" ws int ws "}"
+formato ::= "\"api\"" | "\"ui\"" | "\"nao_reconhecido\""
+nos ::= "[" ws "]" | "[" ws no (ws "," ws no)* ws "]"
+no ::= "{" ws "\"id\"" ws ":" ws string "," ws "\"classe\"" ws ":" ws string "," ws "\"papel\"" ws ":" ws string "," ws "\"entradas_ligadas\"" ws ":" ws strs "," ws "\"estado\"" ws ":" ws estado-no "," ws "\"nota\"" ws ":" ws string ws "}"
+estado-no ::= "\"VERIFICADO\"" | "\"NAO_VERIFICADO\""
+gargalos ::= "[" ws "]" | "[" ws gargalo (ws "," ws gargalo)* ws "]"
+gargalo ::= "{" ws "\"classe\"" ws ":" ws string "," ws "\"alvo\"" ws ":" ws string "," ws "\"sinal\"" ws ":" ws string "," ws "\"alavanca\"" ws ":" ws string ws "}"
+strs ::= "[" ws "]" | "[" ws string (ws "," ws string)* ws "]"
+string ::= "\"" chars "\""
+chars ::= ( [^"\\\x00-\x1F] | "\\" esc )*
+esc ::= ["\\/bfnrt]
+num-null ::= number | "null"
+int-null ::= int | "null"
+int ::= "-"? [0-9]+
+number ::= "-"? [0-9]+ ("." [0-9]+)?
+ws ::= [ \t\n]*

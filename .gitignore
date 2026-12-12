@@ -1,0 +1,25 @@
+# credenciais / segredos — NUNCA versionar
+auth.json
+.env
+.env.*
+*.pem
+*.key
+opencode.jsonc
+cli.json
+service.json
+
+# estado / runtime / logs
+state/
+logs/
+*.log
+*.pid
+node_modules/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# pesos / binários grandes
+modelos/
+*.gguf
+*.npz
+*.cact

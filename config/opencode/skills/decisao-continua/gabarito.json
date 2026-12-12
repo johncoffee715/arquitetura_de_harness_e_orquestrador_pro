@@ -1,0 +1,98 @@
+{
+  "feature": "decisao-continua",
+  "versao": "1.0.0",
+  "data": "2026-09-25",
+  "pipeline": "hefesto-r14",
+  "descricao": "Loop de decisao continua sobre stream append-only: janela deslizante em tokens, coalescing (slide_tokens + debounce_ms), histerese anti-oscilacao (theta +/- delta), decisao tipada consultando a malha JEV :9198, evidencia pinada <=200 chars, decisao=proposta (nunca acao), fail-closed offline. Motor deterministico, stdlib pura.",
+  "fontes": [
+    "https://www.youtube.com/watch?v=lxrbByIiRg8",
+    "https://aiidelist.com/blog/what-is-laya-mlx",
+    "https://huggingface.co/convaiinnovations",
+    "https://www.bilibili.com/video/BV1CZe86yEst",
+    "https://medium.com/data-science-in-your-pocket/laya-bye-bye-typescript-jev-ai-bdefd25149e0"
+  ],
+  "permissoes": {
+    "allow": [
+      "python3 stdlib (argparse, datetime, json, os, sys, time, urllib)",
+      "POST consultivo a malha JEV :9198 (JEV_MESH_URL) com questions do template",
+      "injecao de funcao consultar e clock para testes deterministicos offline",
+      "leitura de stream linha a linha (FILE via --stream ou stdin)",
+      "emissao de eventos JSONL no stdout e snapshot de auditoria no stderr",
+      "templates em sombra (R103): consultar e registrar, sem decidir pela casa"
+    ],
+    "deny": [
+      "executar acao a partir da decisao - decisao=proposta, sempre (acao: propor)",
+      "inventar decisao quando a malha esta offline (fail-closed: offline_skips++)",
+      "chamar LLM denso no lugar da malha para decisao de milissegundos",
+      "reset de contadores para postergar coalescing/histerese",
+      "confiar em probabilidade como permissao de acao irreversivel",
+      "acessar :9198 alem de POSTs normais de consulta",
+      "promover template de sombra a validado (R103: promocao e humana)",
+      "decidir sem evidencia pinada no evento"
+    ]
+  },
+  "parametros": {
+    "window_tokens": {
+      "default": 1200,
+      "regra": "> 0; tamanho da janela deslizante"
+    },
+    "slide_tokens": {
+      "default": 300,
+      "regra": "> 0; tokens novos minimos p/ disparo"
+    },
+    "debounce_ms": {
+      "default": 1500,
+      "regra": ">= 0; janela temporal entre consultas"
+    },
+    "hysteresis": {
+      "default": 0.05,
+      "regra": "em (0,1); banda morta theta +/- delta"
+    },
+    "templates": {
+      "default": [
+        "watchdog.urgency"
+      ],
+      "regra": "nao-vazio; cada item precisa de template/questions/threshold em [0,1]"
+    },
+    "jev_url": {
+      "default": "http://127.0.0.1:9198/v1/decisions",
+      "regra": "override por env JEV_MESH_URL"
+    }
+  },
+  "evento": {
+    "campos": [
+      "seq",
+      "ts",
+      "template",
+      "decisao",
+      "prob",
+      "evidencia_trecho",
+      "acao"
+    ],
+    "seq": "int monotono a partir de 1",
+    "ts": "ISO wall-clock (fora do contrato de idempotencia)",
+    "evidencia_trecho": "<=200 chars, fim da janela",
+    "acao": "sempre 'propor' - o motor nunca executa"
+  },
+  "counters": [
+    "feed_calls",
+    "malha_calls",
+    "transicoes",
+    "suppressed_debounce",
+    "suppressed_histerese",
+    "offline_skips"
+  ],
+  "snapshot": {
+    "campos": [
+      "skill",
+      "counters",
+      "estados",
+      "eventos",
+      "exit_status"
+    ],
+    "skill": "decisao-continua",
+    "estados": "template -> neutro|proposto",
+    "exit_status": "ok (sanidade fechada) | failed (invariante quebrada)"
+  },
+  "selftest": "bateria 100% offline: stubs injetados + url morta (fail-closed real); nunca toca a malha em producao"
+}

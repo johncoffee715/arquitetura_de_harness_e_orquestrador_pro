@@ -1,0 +1,120 @@
+{
+ "skill": "prd-ticket-acceptance-mapper",
+ "version": "1.0.0",
+ "feature": "Matriz deterministica ticket<->criterio de aceitacao do PRD: parse regex de marcadores fixos (AC-n, T-n), monta JSON tabular e verifica cobertura (todo criterio tem ticket; todo ticket tem criterio). Alimenta planejador-f23 (F2/F3).",
+ "descricao": "Skill de PARSING deterministico, NAO LLM (FORJA hefesto-mix 2026-09-30, gap c-meth). mecanica.py (stdlib pura) extrai criterios AC-n e tickets T-n do PRD markdown via regex, vincula ticket->criterios por co-ocorrencia na linha, emite matriz JSON tabular e verifica cobertura: criterio_sem_ticket[] + ticket_sem_criterio[]. Exit 0 cobertura total; exit 2 invariante quebrado (inclui PRD sem marcadores: 'sem marcadores nomenclatura fixa', fail-closed); exit 3 JSON invalido (self-check).",
+ "allow": {
+  "tools": [
+   "read",
+   "shell",
+   "write"
+  ],
+  "paths": [
+   "skills/prd-ticket-acceptance-mapper/**",
+   "/tmp/opencode/ptam-*"
+  ],
+  "apis": [],
+  "formats": [
+   "markdown (PRD de entrada, marcadores AC-n e T-n)",
+   "json (matriz tabular em stdout)"
+  ],
+  "sampling": "sem LLM - stdlib pura, veredito deterministico"
+ },
+ "deny": {
+  "tools": [
+   "browser",
+   "webfetch"
+  ],
+  "paths": [
+   "**/.env",
+   "**/*.key",
+   "**/*.pem",
+   "cerebro com IA/raw/**"
+  ],
+  "mutacoes": [
+   "qualquer arquivo FORA de skills/prd-ticket-acceptance-mapper/"
+  ],
+  "comportamentos": [
+   "inferir mapeamento ticket<->criterio sem marcador textual (adivinhacao semantica)",
+   "aceitar PRD sem marcadores como 'cobertura total' (fail-closed: sem marcadores => exit 2)",
+   "dependencia externa (pip, rede, LLM) no parsing"
+  ]
+ },
+ "provenance": {
+  "gap": {
+   "fonte": "/tmp/opencode/hefesto-mix-2026-09-30/deltas/c-meth.json gap_proposals[0]",
+   "citacao": "Catalogo TEM onp-spec-driven/spec-kit/openspec/bmad-method, mas NENHUM cobre a matriz ticket<->criterio-de-aceite como artefato obrigatorio nem o gate de granularidade 1-ticket-1-PR com re-quebra de PR fora da fatia."
+  },
+  "delta_ticket_criterio_map": {
+   "id": "2026-09-30-cmeth-ticket-criterio-map",
+   "fonte": "/tmp/opencode/hefesto-mix-2026-09-30/alpdj8zvtnE/alpdj8zvtnE.txt [436.64-446.64]",
+   "citacao": "cada ticket consegue mapear para um criterio de aceite especifico, validando sempre de olho no PRD",
+   "principio": "Cada ticket mapeia para um criterio de aceite especifico do PRD, permitindo validar o codigo sempre de olho no que se queria desenvolver e paralelizar tickets independentes."
+  },
+  "delta_ticket_pr_isolado": {
+   "id": "2026-09-30-cmeth-ticket-pr-isolado",
+   "fonte": "/tmp/opencode/hefesto-mix-2026-09-30/alpdj8zvtnE/alpdj8zvtnE.txt [347.08-367.08]",
+   "citacao": "um ticket gera um pull request, esse aqui nao gostei refaz essa parte e aprovo",
+   "principio": "PRD da origem a tickets, cada ticket gera um pull request isolado: revisao e refazer-aprovar acontecem por fatia, nunca num bloco de 127 arquivos."
+  },
+  "delta_prd_4_secoes": {
+   "id": "2026-09-30-cmeth-prd-4-secoes",
+   "fonte": "/tmp/opencode/hefesto-mix-2026-09-30/alpdj8zvtnE/alpdj8zvtnE.txt [279.56-313.48]",
+   "citacao": "os criterios de aceite ou acceptance criteria, um conjunto de checkbox de coisas que precisam ser verdade",
+   "principio": "PRD em 4 secoes fixas: problema, solucao (user stories), constraints inegociaveis, criterios de aceite em checkbox."
+  },
+  "delta_prd_enxuto": {
+   "id": "2026-09-30-cmeth-prd-enxuto-humano",
+   "principio": "PRD simples, pequeno e human-friendly: marcadores fixos AC-n/T-n mantem o PRD legivel em uma leitura."
+  },
+  "delta_regua_sdd": {
+   "id": "2026-09-30-cmeth-regua-quando-sdd",
+   "principio": "Gate de entrada por risco: tarefa de alto risco exige PRD+tickets; a matriz e o artefato que prova a quebra em fatias prompt-resolviveis."
+  }
+ },
+ "casos": [
+  {
+   "id": "smoke-cobertura-total",
+   "descricao": "Fixture embutida (--smoke): 3 criterios x 3 tickets totalmente mapeados => OK, exit 0",
+   "entrada": {
+    "comando": "mecanica.py --smoke"
+   },
+   "esperado": {
+    "veredito": "OK",
+    "exit_code": 0,
+    "criterio_sem_ticket": [],
+    "ticket_sem_criterio": []
+   }
+  },
+  {
+   "id": "gap-criterio-orfao",
+   "descricao": "PRD com AC-3 sem nenhum ticket => GAP exit 2, criterio_sem_ticket=['AC-3']",
+   "entrada": {
+    "fixture": "PRD fake com T-1->AC-1, T-2->AC-2, AC-3 orfao"
+   },
+   "esperado": {
+    "veredito": "GAP",
+    "exit_code": 2,
+    "criterio_sem_ticket_contem": [
+     "AC-3"
+    ]
+   }
+  },
+  {
+   "id": "sem-marcadores-fail-closed",
+   "descricao": "PRD prosa pura sem AC-n nem T-n => GAP exit 2 motivo 'sem marcadores nomenclatura fixa' (nunca matriz inventada)",
+   "entrada": {
+    "fixture": "PRD fake em prosa livre, zero marcadores"
+   },
+   "esperado": {
+    "veredito": "GAP",
+    "exit_code": 2,
+    "motivo_contem": "sem marcadores nomenclatura fixa"
+   }
+  }
+ ],
+ "vereditos": {
+  "OK": "cobertura total - 1-ticket-1-PR liberado p/ planejador-f23 (exit 0)",
+  "GAP": "invariante quebrado (criterio orfao | ticket sem criterio | sem marcadores) - re-quebra antes de executar (exit 2)"
+ }
+}

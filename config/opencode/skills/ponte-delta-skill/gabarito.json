@@ -1,0 +1,92 @@
+{
+  "feature": "ponte-delta-skill",
+  "version": "1.0.0",
+  "descricao": "Ponte delta-recorrente→skill (fecha o delta 3 do doc-hermes-agent): motor determinístico stdlib que varre pending_review/ (R90) + aprendizados/ recentes, normaliza títulos (regex: data YYYY-MM-DD → pontuação → lower), agrupa por assinatura com distância simétrica de tokens ≤3 + sobreposição ≥1, dispara candidato quando ocorrencias >= recurrence-threshold (2), roda o linter advisory 'lessons not logs' e gera proposal folder+template sob user-gate/write_approval — aplicar é DUMMY delegando a humano/hefesto-forja, NUNCA grava em skills/.",
+  "mecanismo": {
+    "subcomandos": ["varrer (conta recorrencias)", "propor (proposal folder + template)", "aplicar (dummy, delega)", "smoke (fixture /tmp)"],
+    "fontes": ["cerebro com IA/pending_review/*.md (fila R90, sem filtro de data)", "cerebro com IA/aprendizados/*.md (janela --dias, default 60; sem data => mtime)"],
+    "assinatura": "normalizar(titulo) = remove YYYY-MM-DD, pontuacao/_ vira espaco, lower, colapsa; match = len(a ^ b) <= 3 E intersecao >= 1 token (union-find single-link, deterministico)",
+    "linter_advisory": ["incident_log_shape (>=3 PR#/issue#/commit)", "references_sprawl (>60 arquivos)", "corpo_grande (>24000 chars)", "sem_gatilho_operacional", "cronica_com_datas (>=5 datas)"],
+    "gate": "propor escreve so em proposal folder; aplicar exige aprovado_por/aprovado_em em proposta.json (senao exit 2 gate_humano_pendente) e imprime apenas a ordem de delegacao"
+  },
+  "allow": {
+    "tools": ["read", "glob", "grep", "shell", "write"],
+    "paths": [
+      "skills/ponte-delta-skill/**",
+      "cerebro com IA/pending_review/*.md (READ-ONLY fonte)",
+      "cerebro com IA/pending_review/ponte-delta/<slug>/** (UNICA escrita fora da pasta: proposal folders)",
+      "cerebro com IA/aprendizados/*.md (READ-ONLY fonte)",
+      "/tmp/opencode/ponte-delta-* (fixtures do smoke)",
+      "/tmp/opencode/pds-* (saidas de evidencia com --saida)",
+      "skills/h3-cost-gate/mecanica.py (importlib, R2 — compilador GBNF unico global)"
+    ],
+    "apis": [],
+    "formats": ["json (stdout 1 linha, auto-gateada contra schema.gbnf)", "markdown (PROPOSTA.md template)", "md com frontmatter (fontes)"],
+    "sampling": "sem LLM - stdlib pura, contagem/diff deterministica, veredito reproduzivel"
+  },
+  "deny": {
+    "tools": ["browser", "webfetch", "edit"],
+    "paths": [
+      "skills/*/ (qualquer skill — NENHUMA gravacao nem edicao fora de skills/ponte-delta-skill/)",
+      "**/.env",
+      "**/*.key",
+      "**/*.pem"
+    ],
+    "mutacoes": [
+      "criar/alterar skill direto em skills/ (so hefesto-forja com write_approval humano)",
+      "reescrever as fontes pending_review/*.md e aprendizados/*.md (READ-ONLY)",
+      "editar outras skills ou o opencode.jsonc (packet PROIBE)",
+      "bloquear ou deixar de emitir por linter (advisory: avisa, nunca bloqueia)",
+      "imprimir JSON fora do schema.gbnf (exit 3, nada solto)"
+    ]
+  },
+  "exits": {
+    "0": "ok (varrer com candidatos tambem e 0; propor gerada/ja_existia; aplicar delegado; smoke verde)",
+    "1": "assert do smoke falhou (motivo assert:<nome> na stdout tipada)",
+    "2": "uso/fonte ausente, assinatura nao encontrada, proposta ausente/invalida, gate_humano_pendente",
+    "3": "violacao do proprio schema.gbnf ou compilador R2 indisponivel (fail-closed, nada na stdout)"
+  },
+  "provenance": {
+    "gap": "cerebro com IA/aprendizados/2026-09-30_doc-hermes-agent.md DELTA 3: 'a casa faz experiencia->delta->prosa... Falta a ponte... GAP: pipeline interno delta-recorrente→skill'",
+    "mecanica_hermes": "/tmp/opencode/hefesto-mix-leva2/hermes-deep.json delta 2026-10-01-hermes-auto-criacao-de-skill-mecanica: 3 gatilhos (workflow repetido / dead-end resolvido / correcao do dono) + linter lessons-not-logs (incident-log-shape, references-sprawl, oversized-body) + skills.write_approval; 'recorrência de delta (2ª ocorrência) entra como 4º gatilho, já que o Hermes não tem esse detector'",
+    "fila_canonica": "{{HOME}}/.config/opencode/skills/bibliotecario/tooling/propor.py (pending_review, slug, fingerprint, status pendente_gate — proposal folder segue o mesmo contrato)",
+    "reuse_r2": "skills/h3-cost-gate/mecanica.py::compilar_grammar (importlib por arquivo, sem copia) — toda stdout auto-gateada contra schema.gbnf"
+  },
+  "casos": [
+    {
+      "id": "fixture-duplicada-1-candidato",
+      "descricao": "ACEITE: fixture pending_review com 2 entradas de titulo normalizado identico + 1 distinta + aprendizado antigo de 120d com a MESMA assinatura",
+      "entrada": "--dias 60 na fixture do smoke",
+      "esperado": "exit 0; exatamente 1 candidato; assinatura 'crivo painel duplo'; ocorrencias 2; total_analisados 4 (o antigo filtrado); proposal folder gerada"
+    },
+    {
+      "id": "regex-normalizacao",
+      "descricao": "ACEITE: normalizacao do titulo",
+      "entrada": "'Crivo painel duplo — 2026-09-30'",
+      "esperado": "remove YYYY-MM-DD, pontuacao vira espaco, lower => 'crivo painel duplo'"
+    },
+    {
+      "id": "smoke-exit-0",
+      "descricao": "ACEITE: python3 mecanica.py smoke",
+      "entrada": "fixture em /tmp/opencode",
+      "esperado": "exit 0, motivo smoke_ok:26_asserts_verdes"
+    },
+    {
+      "id": "gate-humano-antes-de-aplicar",
+      "descricao": "write_approval: aplicar sem aprovado_por",
+      "entrada": "proposta.json com aprovado_por null",
+      "esperado": "exit 2, motivo gate_humano_pendente; com aprovado_por preenchido => exit 0 dummy_delegado e skills/ jamais criado"
+    },
+    {
+      "id": "barreira-gbnf",
+      "descricao": "saida fora da gramatica",
+      "entrada": "objeto com campo desconhecido",
+      "esperado": "exit 3, nada impresso na stdout (campo_desconhecido:<nome>)"
+    }
+  ],
+  "limites": [
+    "falso positivo de token curto compartilhado (medido: FAN48618 D x FUSB302 D, sobreposicao {d}) — gate humano filtra",
+    "aprendizados sem data entram por mtime (fail-open de leitura, contagem estrita)",
+    "pares EN/PT do mesmo video casam por igualdade de titulo — recorrencia real, humano decide 1 skill ou 2"
+  ]
+}

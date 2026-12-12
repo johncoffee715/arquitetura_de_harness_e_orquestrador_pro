@@ -1,0 +1,127 @@
+{
+ "skill": "skill-curadoria",
+ "version": "1.0.0",
+ "feature": "Tracking de uso de skill + curadoria de ciclo de vida: sidecar .usage.json (view/use/patch) por skill, transicao deterministica active -> stale(14d) -> arquivo(30d), pin/unpin, carencia p/ use_count==0, ledger de transicoes, NUNCA auto-delete (arquivar = marca proposta-archive.md)",
+ "descricao": "FORJA hefesto-mix 2026-10-01 (delta 2026-10-01-hermes-ciclo-vida-skill-usage-tracking): NENHUMA skill da casa rastreia USO de skill - calibra-quarentena mede acuracia empirica de DECISAO por template (golden-121) e harness-doctor audita integridade do quarteto/portas/paths (R91); objetos diferentes, refutado como fold, e gap NOVO. Stdlib pura, saida 1 linha JSON com exit_status como PRIMEIRA chave, auto-gateada contra schema.gbnf (compilador IMPORTADO de h3-cost-gate, R2) - violacao => exit 3. Escrita: skills/<skill>/.usage.json atomica tmp+rename, round-trip <= 30000 bytes (trunca historico preservando contadores/estado/pinned). Testes em FIXTURE /tmp, skills reais intactas.",
+ "allow": {
+  "tools": [
+   "read",
+   "grep",
+   "glob",
+   "shell",
+   "write"
+  ],
+  "paths": [
+   "skills/skill-curadoria/**",
+   "skills/<skill-alvo>/.usage.json",
+   "skills/<skill-alvo>/proposta-archive.md",
+   "/tmp/opencode/sc-*",
+   "/tmp/sc-*"
+  ],
+  "apis": [
+   "importlib: skills/h3-cost-gate/mecanica.py::compilar_grammar (R2 recurso unico global, sem copia)"
+  ],
+  "formats": [
+   "json (1 linha, exit_status 1a chave, envelope GBNF-tipado)",
+   "jsonl (ledger de transicoes append-only)",
+   "md (proposta-archive.md - marca, nunca delete)"
+  ],
+  "sampling": "sem LLM - stdlib pura, transicao deterministica por data (agora e argumento, relogio proprio so no default)"
+ },
+ "deny": {
+  "tools": [
+   "browser",
+   "webfetch"
+  ],
+  "paths": [
+   "**/.env",
+   "**/*.key",
+   "**/*.pem",
+   "cerebro com IA/raw/**"
+  ],
+  "mutacoes": [
+   "apagar QUALQUER skill dir ou conteudo de skill - arquivar MARCA proposta-archive.md; remocao e decisao humana (auto-delete proibido)",
+   "escrever .usage.json em skill cujo dir nao exista (skill inexistente => failed, nada escrito)",
+   "escrever fora do dir-alvo (tmp+rename fica no MESMO dir do alvo) e fora de skills/skill-curadoria/ (ledger proprio)"
+  ]
+ },
+ "provenance": {
+  "gap": {
+   "fonte": "/tmp/opencode/hefesto-mix-leva2/hermes-deep.json gap_proposals[tipo=nova_skill, alvo=skill-curadoria]",
+   "citacao": "NENHUMA skill do catálogo rastreia uso de skill: calibra-quarentena mede acuracia empirica de DECISAO por template (golden-121), harness-doctor audita integridade do quarteto/portas/paths (R91), bibliotecario cataloga conteudo, R8 diz 'catalogo primeiro' como doutrina - nenhum tem view_count/use_count/patch_count, transicao stale/arquivo, pin, ou ledger de mutacao com rollback. O GM suspeitou de fold na calibra-quarentena; factualmente os objetos sao diferentes (decision accuracy vs skill usage) - e gap NOVO."
+  },
+  "delta": {
+   "id": "2026-10-01-hermes-ciclo-vida-skill-usage-tracking",
+   "fonte": "https://hermes-agent.nousresearch.com/docs/user-guide/features/curator (doc-web, MIT)",
+   "citacao": "It tracks how often each skill is viewed, used, and patched, moves long-unused skills through `active -> stale -> archived` states"
+  },
+  "mecanica_hermes": {
+   "sidecar": "use_count, view_count, patch_count, last_used_at, state, pinned, archived_at",
+   "fase1": "deterministica SEM LLM: stale apos 14d sem uso, archived apos 30d; pinned e skills referenciadas por cron sao puladas; use_count==0 tem floor de carencia (ausencia de evidencia nao e prova de descartabilidade)",
+   "nunca_auto_delete": "pior caso = .archive/ recuperavel; ledger JSONL append-only com before/after por mutacao",
+   "aplicacao_na_casa": "ledger = skills/skill-curadoria/ledger.jsonl (append-only); 'archived' vira MARCA proposta-archive.md no dir da skill (humano remove); pass de inatividade pode rodar 'auditoria' no ciclo do sono-cognitivo"
+  },
+  "limiares": {
+   "stale_dias": 14,
+   "arquivo_dias": 30,
+   "limite_uso_bytes": 30000,
+   "fonte": "hermes-deep.json docs[2].mine.resposta + delta ...ciclo-vida-skill-usage-tracking.mecanica_capturada[1]; 30k = criterio de integridade do task packet (round-trip do .usage.json)"
+  },
+  "reuse_r2": {
+   "compilador_gbnf": "skills/h3-cost-gate/mecanica.py::compilar_grammar (importlib por arquivo, sem copia)"
+  },
+  "nao_e_fold": [
+   "calibra-quarentena: mede acuracia de DECISAO por template (golden-121), nao uso de skill",
+   "harness-doctor: audita integridade (quarteto/portas/paths/versao), nao conta view/use/patch"
+  ]
+ },
+ "casos": [
+  {
+   "id": "registrar-listar-15d-stale",
+   "descricao": "CASO EXATO do aceite: 2 events 'use' 15 dias atras numa fixture /tmp => listar mostra use=2 e alpha em stale[] (15 >= 14)",
+   "entrada": {
+    "fixture": "/tmp fixture: skill alpha com SKILL.md",
+    "comandos": "registrar use alpha --em <hoje-15d> x2; listar"
+   },
+   "esperado": {
+    "exit_status": "ok",
+    "alpha_use": 2,
+    "stale_contem": "alpha",
+    "alpha_state": "stale"
+   }
+  },
+  {
+   "id": "pin-nunca-stale",
+   "descricao": "CASO EXATO do aceite: 2 skills com 2 uses 35 dias atras + pin => NAO stale, NAO arquivo; saem em pinned[]",
+   "entrada": {
+    "fixture": "skills beta e gamma com uso velho",
+    "comandos": "registrar use beta/gamma --em <hoje-35d> x2; pin beta; pin gamma; auditoria"
+   },
+   "esperado": {
+    "pinned_contem": ["beta", "gamma"],
+    "stale_nao_contem": ["beta", "gamma"],
+    "arquivo_nao_contem": ["beta", "gamma"]
+   }
+  },
+  {
+   "id": "arquivar-marca-nunca-delete",
+   "descricao": "arquivar MARKA proposta-archive.md (dir da skill intacto: SKILL.md + .usage.json presentes); arquivar em skill pinned => exit_status failed",
+   "entrada": {
+    "fixture": "epsilon 35d sem pin; beta pinned",
+    "comandos": "arquivar epsilon; arquivar beta"
+   },
+   "esperado": {
+    "proposta_existe": "epsilon/proposta-archive.md",
+    "skill_dir_intacto": true,
+    "beta_exit_status": "failed",
+    "beta_sem_marca": true
+   }
+  }
+ ],
+ "vereditos": {
+  "ok": "comando executado, sidecar/ledger coerentes (exit 0)",
+  "failed": "regra violada: skill inexistente, sidecar corrompido, integridade 30k, pinned recusa arquivar (exit 1, nada escrito)",
+  "uso": "argv invalido / skills-dir inexistente / data invalida (exit 2)",
+  "schema": "saida fora do schema.gbnf - bug proprio, JSON suprimido (exit 3)"
+ }
+}

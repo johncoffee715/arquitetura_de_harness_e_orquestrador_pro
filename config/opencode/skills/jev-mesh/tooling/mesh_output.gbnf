@@ -1,0 +1,8 @@
+# mesh_output.gbnf — barreira física do contrato mesh (R85; fonte: gabarito.json)
+root ::= "{" ws "\"template\"" ws ":" ws string ws "," ws "\"status\"" ws ":" ws ("\"validado\"" | "\"sombra\"") ws "," ws "\"results\"" ws ":" ws value ws "," ws "\"latency_ms\"" ws ":" ws number ws "," ws "\"backend\"" ws ":" ws string ws "," ws "\"decisao\"" ws ":" ws value ws "," ws "\"exit_status\"" ws ":" ws ("\"ok\"" | "\"failed\"") ws "}"
+ws ::= ([ \t\n])*
+string ::= "\"" ([^"\\] | "\\" ["\\/bfnrt])* "\""
+number ::= "-"? ([0-9]+ ("." [0-9]+)?)
+value ::= "null" | "true" | "false" | string | number | object | array
+object ::= "{" (ws string ws ":" ws value (ws "," ws string ws ":" ws value)*)? ws "}"
+array ::= "[" (ws value (ws "," ws value)*)? ws "]"

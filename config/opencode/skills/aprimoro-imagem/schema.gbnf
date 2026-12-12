@@ -1,0 +1,17 @@
+# aprimoro-imagem — envelope de decisão (barreira física R85/R81/R82)
+# A gramática trava a ENTRADA DE DECISÃO, não a imagem: só sai o que o
+# contrato gabarito.json permite entrar. Ordem canônica = ordem do contrato.
+# Fail-closed é do motor (mecanica.py validar_envelope): campo faltando no
+# envelope que CHEGAR aqui fora da regra é evento impossível; se chegar por
+# outra via, o motor força veredito negativo — nunca exceção.
+root        ::= "{" ws "\"veredito\"" ws ":" ws veredito ws "," ws "\"prompt_expandido\"" ws ":" ws str ws "," ws "\"sampler\"" ws ":" ws sampler ws "," ws "\"scheduler\"" ws ":" ws scheduler ws "," ws "\"steps\"" ws ":" ws steps ws "," ws "\"isolados\"" ws ":" ws isolados ws "," ws "\"motivo\"" ws ":" ws str ws "}" ws
+veredito    ::= "\"cabe\"" | "\"cabe_com_offload\"" | "\"nao_cabe\""
+sampler     ::= "\"euler\"" | "\"euler_cfg_pp\"" | "\"euler_ancestral\"" | "\"euler_ancestral_cfg_pp\"" | "\"heun\"" | "\"heunpp2\"" | "\"exp_heun_2_x0\"" | "\"exp_heun_2_x0_sde\"" | "\"dpm_2\"" | "\"dpm_2_ancestral\""
+scheduler   ::= "\"simple\"" | "\"sgm_uniform\"" | "\"karras\"" | "\"exponential\"" | "\"ddim_uniform\"" | "\"beta\"" | "\"normal\"" | "\"linear_quadratic\"" | "\"kl_optimal\""
+steps       ::= digit+
+digit       ::= [0-9]
+isolados    ::= "[" ws (str (ws "," ws str)*)? ws "]"
+str         ::= "\"" strchar* "\""
+strchar     ::= [^"\\] | "\\" esc
+esc         ::= [\\"nrt]
+ws          ::= [ \t\n\r]*

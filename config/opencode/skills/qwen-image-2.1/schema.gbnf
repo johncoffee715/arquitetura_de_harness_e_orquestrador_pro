@@ -1,0 +1,10 @@
+root ::= decision
+decision ::= "{" ws "\"op\":" ws op "," ws "\"dit_kernel\":" ws dit "," ws "\"steps\":" ws steps "," ws "\"refs_ok\":" ws refs "," ws "\"custom_size\":" ws boolv "," ws "\"prompt_expanded\":" ws boolv "," ws "\"verdict\":" ws verdict "}" ws
+
+op ::= "\"t2i\"" | "\"edit\"" | "\"remove_bg\"" | "\"ficha_personagem\""
+dit ::= "\"bf16\"" | "\"int8_blocked\""
+steps ::= "\"4_lora\"" | "\"8_lora\"" | "\"25\"" | "\"40\"" | "\"50\""
+refs ::= "\"none\"" | "\"ok_720p\"" | "\"viola_4k\""
+boolv ::= "\"true\"" | "\"false\""
+verdict ::= "\"render\"" | "\"render_lora8\"" | "\"block_kernel_bug\"" | "\"block_ref_4k\"" | "\"block_prompt_simple\""
+ws ::= [ \t\n]*

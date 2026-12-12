@@ -1,0 +1,42 @@
+{
+  "versao": "2026-09-30",
+  "forja": "R6 - decisoes/2026-09-30-forja-ranking-do-dia.md #6",
+  "manifest_diff": {
+    "_fonte": "cerebro com IA/aprendizados/2026-09-30_gm-vWGhX3aeFcg.md DELTA 3 (FreeToken: ft-checkpoint nao copiou chat_template/tokenizers; 5 arquivos resgatados na mao do repo HF)",
+    "aplica_a": "conversoes GGUF (fitragem/), merges LoRA (merge-lora-gguf.py), checkpoints proprios - dispara ANTES do estagio 3 (smoke tiny)",
+    "chat_template_nome_canonico": "chat_template.jinja",
+    "chat_template_equivalentes": ["chat_template.jinja", "chat_template.json"],
+    "familia_obrigatoria_output": ["config.json", "tokenizer_config.json"],
+    "familia_tokenizer_alternativas": [["tokenizer.json", "tokenizer.model"]],
+    "familia_condicional_fonte": ["vocab.json", "merges.txt", "special_tokens_map.json", "added_tokens.json", "preprocessor_config.json", "generation_config.json"],
+    "modos_de_falha": [
+      "modo 1 (erro duro): 'cannot use chat template functions because tokenizer.chat_template is not set' - falha imediata no apply_chat_template",
+      "modo 2 (prompt vazio): 'stream failed, prompt must contain at least one token' - template copiado mas familia tokenizer incompleta devolve prompt vazio DEPOIS do modelo subir",
+      "modo 3 (gibberish silencioso): vocab/merges descartados - o modelo roda 'com sucesso' e responde lixo, ZERO erro (a falha mais cara)"
+    ]
+  },
+  "pin_dependencia": {
+    "_fonte": "cerebro com IA/aprendizados/2026-09-30_b4-_TqziCObVAk.md DELTA 3 (TeleOCR)",
+    "evidencia": "Use Transformers version 4.57.1. The newest version breaks the model's custom code.",
+    "regra": "modelo com custom code (trust_remote_code) registra pin EXATO no baseline (estagio 6); constraint vaga (>=, ^, ~, *, ==) = FAIL; versao do ambiente != pin = RE_PROVA_OBRIGATORIA (estagios 3+5 re-rodam antes de qualquer render real)"
+  },
+  "pairing_clip_unet": {
+    "_fonte": "cerebro com IA/aprendizados/2026-09-30_b3-5qnaVPrfqd4.md D7 + skills/qwen-image-2.1/SKILL.md L71-74",
+    "pares_conhecidos": [
+      {"clip_padrao": "qwen3vl", "unet_padrao": "qwen_image_2.1", "status": "VALIDADO_CASA", "fonte": "qwen-image-2.1 SKILL.md L73 (encoder real = qwen3vl_*) + inventario vivo 2026-09-30: text_encoders/qwen3vl_4b_fp8_scaled.safetensors x diffusion_models/qwen_image_2.1_bf16.safetensors (render validado em runtime na Vega)"},
+      {"clip_padrao": "qwen3_4b", "unet_padrao": "z_image", "status": "VALIDADO_TERCEIRO", "fonte": "b3-5qnaVPrfqd4 D4/D7: Z-Image Turbo (Apache 2.0, 6B) exige encoder Qwen3-4B - candidato porta-modelo, NAO promovido"}
+    ],
+    "pares_vedados": [
+      {"clip_padrao": "qwen_image_2.1_pe", "unet_padrao": "qwen_image_2.1", "modalidade": "SILENCIOSO", "fonte": "qwen-image-2.1 SKILL.md L71-74: pe_* e PROMPT ENHANCER (LLM de texto, node TextGenerate); no CLIPLoader => encoding invalido => ruido RGB puro SEM erro nenhum"},
+      {"clip_padrao": "qwen3vl_8b", "unet_padrao": "z_image", "modalidade": "TARDIO", "fonte": "b3-5qnaVPrfqd4 D7: 8B no Z-Image => 'the K sampler node will simply return an error' - carrega, grafo sobe, explode SO no sampling (render inteiro perdido)"}
+    ],
+    "regra": "casamento por substring casefold SEM normalizar -/_ (candidato da fitragem com dashes NAO herda veredito do par validado com underscores); par fora de conhecidos+vedados => NAO_VERIFICADO => recusa pre-render fail-closed (padrao boot_sem_args_canonicos); catalogo cresce no estagio 7 (promocao) com evidencia de render"
+  },
+  "paths_upscale": {
+    "_fonte": "cerebro com IA/aprendizados/2026-09-30_doc-comfy-upscale-lora.md DELTA 5 (doc oficial ComfyUI tutorials/basic/upscale, page7)",
+    "pasta": "upscale_models",
+    "fonte_modelos": "OpenModelDB (openmodeldb.info) - fonte NOVA, nao e HF nem CivitAI",
+    "formato": ".pth",
+    "evidencia_casa": "extra_model_paths.yaml ja mapeia upscale_models ({{HOME}}/pesos confyui/upscale_models) - pasta VAZIA em 2026-09-30: nunca listada no estagio Paths, nenhum modelo de upscale onboarded"
+  }
+}

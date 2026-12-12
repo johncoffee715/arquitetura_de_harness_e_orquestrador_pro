@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "silver.frontmatter",
+  "description": "Contrato do frontmatter das propostas do Protocolo Silver (two-phase commit do vault curado). Hefesto wave-1 2026-09-28. Quarteto R85: .md/.py/.json (este arquivo); .gbnf N/A — tool deterministica nao parseia LLM.",
+  "type": "object",
+  "required": ["id", "ts_created", "target", "operacao", "source", "content_hash", "status"],
+  "additionalProperties": true,
+  "properties": {
+    "id": {"type": "string", "pattern": "^[0-9a-f]{8}$", "description": "sha256(target|content_hash|ts_created)[:8]"},
+    "ts_created": {"type": "string", "description": "ISO-8601 com microssegundos"},
+    "target": {"type": "string", "description": "caminho RELATIVO ao vault; absoluto ou com '..' e rejeitado (fail-closed)"},
+    "operacao": {"enum": ["criar", "atualizar", "remover"]},
+    "source": {"type": "string", "description": "fonte do job: ex. 'gari:job-42'"},
+    "content_hash": {"type": "string", "pattern": "^[0-9a-f]{64}$", "description": "sha256 do conteudo proposto; remover = sha256('')"},
+    "status": {"enum": ["pendente", "aprovada", "rejeitada", "adiada", "aplicada"]},
+    "decision": {"enum": ["aprovar", "rejeitar", "adiar", "aprovar-conflito"]},
+    "contested": {"type": "boolean", "description": "true quando aplicar detectou target existente em 'atualizar' — exige segunda decisao (aprovar-conflito)"},
+    "ts_decided": {"type": "string"},
+    "ts_applied": {"type": "string"},
+    "human_feedback": {"type": "string"},
+    "links": {"type": "array", "items": {"type": "string"}},
+    "open_questions": {"type": "array", "items": {"type": "string"}}
+  }
+}

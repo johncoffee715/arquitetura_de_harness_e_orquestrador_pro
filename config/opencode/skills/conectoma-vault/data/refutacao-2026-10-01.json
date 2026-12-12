@@ -1,0 +1,193 @@
+{
+ "exit_status": "ok",
+ "skill": "conectoma-vault",
+ "modo": "refutar",
+ "run_id": "5839565ae226",
+ "data": "2026-10-01",
+ "grafo": {
+  "n_nos": 2091,
+  "n_arestas": 2149,
+  "por_tipo": {
+   "REFERENCIA": 1821,
+   "SUPERSEDES": 1,
+   "CONTRADIZ": 4,
+   "COEVIDENCIA": 268,
+   "VALIDA": 55
+  },
+  "n_pares_unicos": 2006,
+  "componentes": 1145,
+  "densidade": 0.000918,
+  "nos_isolados": 1079,
+  "grupos_coevidencia": 5,
+  "grupos_capados": 1
+ },
+ "snapshot_path": "em_memoria",
+ "rebuild_byte_identico": false,
+ "duracao_s": 81.36,
+ "query": {
+  "texto": "",
+  "termos": [],
+  "n_sementes": 0,
+  "modo_motor": "",
+  "tempo_ms": 0,
+  "ranking": []
+ },
+ "refutacao": {
+  "n_probes": 20,
+  "recall_lexical": 0.5,
+  "recall_topologia": 0.4833,
+  "recall_tipado": 0.4667,
+  "spread_pp": -3.33,
+  "limiar_pp": 10.0,
+  "erros_baseline": 0,
+  "veredito_tese": "TESE_REFUTADA",
+  "por_probe": [
+   {
+    "probe": "beco h3",
+    "alvos": 3,
+    "r_lexical": 0.3333,
+    "r_topologia": 0.6667,
+    "r_tipado": 0.6667
+   },
+   {
+    "probe": "thrash 35b",
+    "alvos": 3,
+    "r_lexical": 0.6667,
+    "r_topologia": 0.6667,
+    "r_tipado": 0.6667
+   },
+   {
+    "probe": "plan build",
+    "alvos": 3,
+    "r_lexical": 0.0,
+    "r_topologia": 0.3333,
+    "r_tipado": 0.3333
+   },
+   {
+    "probe": "glossário regrediu",
+    "alvos": 3,
+    "r_lexical": 1.0,
+    "r_topologia": 1.0,
+    "r_tipado": 0.6667
+   },
+   {
+    "probe": "watcher lock",
+    "alvos": 3,
+    "r_lexical": 0.3333,
+    "r_topologia": 0.0,
+    "r_tipado": 0.0
+   },
+   {
+    "probe": "crivo golden 121",
+    "alvos": 3,
+    "r_lexical": 0.6667,
+    "r_topologia": 0.3333,
+    "r_tipado": 0.3333
+   },
+   {
+    "probe": "saving caveman",
+    "alvos": 3,
+    "r_lexical": 0.3333,
+    "r_topologia": 0.0,
+    "r_tipado": 0.0
+   },
+   {
+    "probe": "harness doctor",
+    "alvos": 3,
+    "r_lexical": 0.6667,
+    "r_topologia": 0.0,
+    "r_tipado": 0.0
+   },
+   {
+    "probe": "q4_k_m h3",
+    "alvos": 3,
+    "r_lexical": 0.0,
+    "r_topologia": 0.3333,
+    "r_tipado": 0.3333
+   },
+   {
+    "probe": "atenção fatiada divisível",
+    "alvos": 3,
+    "r_lexical": 0.6667,
+    "r_topologia": 0.6667,
+    "r_tipado": 1.0
+   },
+   {
+    "probe": "gates pré-sampler lora",
+    "alvos": 3,
+    "r_lexical": 0.3333,
+    "r_topologia": 0.6667,
+    "r_tipado": 0.3333
+   },
+   {
+    "probe": "canônico wan ti2v",
+    "alvos": 3,
+    "r_lexical": 0.6667,
+    "r_topologia": 0.3333,
+    "r_tipado": 0.3333
+   },
+   {
+    "probe": "medir mudar restart",
+    "alvos": 3,
+    "r_lexical": 0.3333,
+    "r_topologia": 0.3333,
+    "r_tipado": 0.3333
+   },
+   {
+    "probe": "r101 synclinks regras",
+    "alvos": 3,
+    "r_lexical": 0.3333,
+    "r_topologia": 0.6667,
+    "r_tipado": 0.6667
+   },
+   {
+    "probe": "supersedes recência",
+    "alvos": 3,
+    "r_lexical": 0.6667,
+    "r_topologia": 1.0,
+    "r_tipado": 1.0
+   },
+   {
+    "probe": "kv q4 mtp orçamento",
+    "alvos": 3,
+    "r_lexical": 0.6667,
+    "r_topologia": 0.3333,
+    "r_tipado": 0.3333
+   },
+   {
+    "probe": "colab fine-tuning render",
+    "alvos": 3,
+    "r_lexical": 0.6667,
+    "r_topologia": 0.6667,
+    "r_tipado": 0.6667
+   },
+   {
+    "probe": "z-image turbo fotorreal",
+    "alvos": 3,
+    "r_lexical": 1.0,
+    "r_topologia": 0.6667,
+    "r_tipado": 0.6667
+   },
+   {
+    "probe": "quarteto gbnf r85",
+    "alvos": 3,
+    "r_lexical": 0.0,
+    "r_topologia": 0.3333,
+    "r_tipado": 0.3333
+   },
+   {
+    "probe": "mente coletiva vault",
+    "alvos": 3,
+    "r_lexical": 0.6667,
+    "r_topologia": 0.6667,
+    "r_tipado": 0.6667
+   }
+  ]
+ },
+ "telemetria": {
+  "evento": "CONECTOMA_REFUTACAO",
+  "rota": "event_spine",
+  "aviso": ""
+ },
+ "motivo": "experimento da tese: recall@5 a=0.500 b=0.483 c=0.467 spread=-3.33pp veredito=TESE_REFUTADA"
+}

@@ -1,0 +1,22 @@
+# gate-broken-path — envelope da varredura de path quebrado (dialeto GBNF do llama.cpp)
+# Quarteto R85: toda saida de mecanica.py DEVE casar 100% com `root`
+# (self-check fail-closed no CLI; saida fora da gramatica => exit 3).
+# Compilado pelo mini-compilador Thompson-NFA IMPORTADO de h3-cost-gate (R2).
+# Strings: serializacao IDENTICA a impressao (ensure_ascii=False), logo acento
+# literal e OK. esc SEM \u porque ensure_ascii=False nunca gera \uXXXX.
+root ::= "{" ws "\"exit_status\"" ws ":" ws status "," ws "\"comando\"" ws ":" ws cmd "," ws "\"modo\"" ws ":" ws modo "," ws "\"teto_segundos\"" ws ":" ws number "," ws "\"duracao_ms\"" ws ":" ws number "," ws "\"scan_truncado\"" ws ":" ws boolean "," ws "\"arvores_cobertas\"" ws ":" ws number "," ws "\"controle_positivo\"" ws ":" ws ctrl "," ws "\"resumo\"" ws ":" ws resumo "," ws "\"pendencias\"" ws ":" ws pend-array "," ws "\"motivo\"" ws ":" ws string ws "}" ws
+status ::= "\"ok\"" | "\"partial\"" | "\"failed\""
+cmd ::= "\"scan\"" | "\"smoke\""
+modo ::= "\"sombra\"" | "\"preflight\""
+boolean ::= "true" | "false"
+number ::= "-"? [0-9]+ ("." [0-9]+)?
+ws ::= [ \t\n]*
+ctrl ::= "{" ws "\"esperados\"" ws ":" ws number "," ws "\"achados\"" ws ":" ws number "," ws "\"ok\"" ws ":" ws boolean ws "}"
+resumo ::= "{" ws "\"refs_extraidas\"" ws ":" ws number "," ws "\"pendentes\"" ws ":" ws number "," ws "\"quebrados\"" ws ":" ws number "," ws "\"órfãos\"" ws ":" ws number "," ws "\"BLOCKER\"" ws ":" ws number "," ws "\"WARN\"" ws ":" ws number "," ws "\"INFO\"" ws ":" ws number ws "}"
+pend-array ::= "[" ws "]" | "[" ws pend (ws "," ws pend)* ws "]"
+pend ::= "{" ws "\"fonte\"" ws ":" ws string "," ws "\"alvo\"" ws ":" ws string "," ws "\"linha\"" ws ":" ws number "," ws "\"estado\"" ws ":" ws estado "," ws "\"severidade\"" ws ":" ws severidade "," ws "\"motivo\"" ws ":" ws string ws "}"
+estado ::= "\"quebrado\"" | "\"órfão\""
+severidade ::= "\"BLOCKER\"" | "\"WARN\"" | "\"INFO\""
+string ::= "\"" chars "\""
+chars ::= ( [^"\\\x00-\x1F] | "\\" esc )*
+esc ::= ["\\/bfnrt]

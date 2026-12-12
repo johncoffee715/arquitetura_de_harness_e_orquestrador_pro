@@ -1,0 +1,23 @@
+# leitor-sessao — envelope da leitura de sessao do host (dialeto GBNF do llama.cpp)
+# Quarteto R85: toda saida de mecanica.py DEVE casar 100% com `root`.
+# Compilado pelo mini-compilador Thompson-NFA IMPORTADO de h3-cost-gate (R2).
+# O auto-gate valida a MESMA string que e impressa (ensure_ascii=False nos dois
+# lados) — gate != saida e teatro, ja custou 3 bugs num dia so.
+root ::= "{" ws "\"exit_status\"" ws ":" ws status "," ws "\"comando\"" ws ":" ws cmd "," ws "\"db\"" ws ":" ws string "," ws "\"db_existe\"" ws ":" ws boolean "," ws "\"sessoes\"" ws ":" ws sess-array "," ws "\"mensagens\"" ws ":" ws msg-array "," ws "\"partes\"" ws ":" ws part "," ws "\"resumo\"" ws ":" ws resumo "," ws "\"truncado\"" ws ":" ws boolean "," ws "\"guard\"" ws ":" ws guard "," ws "\"motivo\"" ws ":" ws string ws "}" ws
+status ::= "\"ok\"" | "\"partial\"" | "\"failed\""
+cmd ::= "\"listar\"" | "\"ler\"" | "\"buscar\"" | "\"partes\"" | "\"smoke\""
+boolean ::= "true" | "false"
+number ::= "-"? [0-9]+ ("." [0-9]+)?
+ws ::= [ \t\n]*
+sess-array ::= "[" ws "]" | "[" ws sess (ws "," ws sess)* ws "]"
+sess ::= "{" ws "\"id\"" ws ":" ws string "," ws "\"titulo\"" ws ":" ws string "," ws "\"mensagens\"" ws ":" ws number "," ws "\"subagente\"" ws ":" ws boolean "," ws "\"atualizada\"" ws ":" ws string ws "}"
+msg-array ::= "[" ws "]" | "[" ws msg (ws "," ws msg)* ws "]"
+msg ::= "{" ws "\"sessao\"" ws ":" ws string "," ws "\"seq\"" ws ":" ws number "," ws "\"tipo\"" ws ":" ws string "," ws "\"quando\"" ws ":" ws string "," ws "\"partes\"" ws ":" ws number "," ws "\"texto\"" ws ":" ws string ws "}"
+part ::= number | "[" ws "]" | "[" ws pitem (ws "," ws pitem)* ws "]"
+pitem ::= "{" ws "\"sessao\"" ws ":" ws string "," ws "\"tipo\"" ws ":" ws string "," ws "\"status\"" ws ":" ws string "," ws "\"titulo\"" ws ":" ws string ws "}"
+resumo ::= "{" ws "\"sessoes\"" ws ":" ws number "," ws "\"mensagens\"" ws ":" ws number "," ws "\"partes\"" ws ":" ws number ws "}"
+guard ::= "{" ws "\"modo\"" ws ":" ws string "," ws "\"tabelas_bloqueadas\"" ws ":" ws str-array "," ws "\"arquivos_bloqueados\"" ws ":" ws str-array "," ws "\"credenciais_alcancaveis\"" ws ":" ws boolean ws "}"
+str-array ::= "[" ws "]" | "[" ws string (ws "," ws string)* ws "]"
+string ::= "\"" chars "\""
+chars ::= ( [^"\\\x00-\x1F] | "\\" esc )*
+esc ::= ["\\/bfnrt]

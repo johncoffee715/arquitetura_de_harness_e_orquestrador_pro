@@ -1,0 +1,17 @@
+{
+  "skill": "treinar-lora",
+  "versao": "1.0",
+  "data": "2026-09-22",
+  "origem": ["jZIWEbFvtH4"],
+  "ferramenta": "AI-Toolkit (Ostris)",
+  "formato_modelos": "diffusers (entrada) / safetensors (saída LoRA)",
+  "config_padrao": {"rank": 32, "passos_por_imagem": 100, "lr": 0.001, "quantizacao": "fp8", "save_intermediario": 250},
+  "auto_caption": "Qwen3-VL 8B Instruct (~14GB VRAM)",
+  "nodes_comfyui": ["LoraLoaderModelOnly", "UNETLoader", "CFGGuider"],
+  "claims_unverified": ["24GB (4090) com Low VRAM+FP8 — instrutor acha que daria"],
+  "gfor": {
+    "frontmatter_parseavel": true,
+    "tríade_r77": ["SKILL.md", "conceito.md", "gabarito.json", "mecanica.md"],
+    "idioma": "pt-BR"
+  }
+}

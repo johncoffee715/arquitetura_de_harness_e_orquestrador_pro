@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "fine-tune-oraculo/ft-ruler.schema.json",
+  "title": "Régua de aceite congelada do fine-tune-oraculo (R85/R28/R34)",
+  "description": "Contrato do envelope ft-ruler.json (congelado ANTES do treino, julgado DEPOIS — congelado é congelado) e do julgamento categorical. helenizado de Sandeco 2026-09-28 (aula fine-tuning, id03d73qImY), deltas em aprendizados/2026-09-28_hefesto-4videos-deltas.md (D3).",
+  "$defs": {
+    "veredito": {
+      "type": "string",
+      "enum": ["APROVADO_CATEGORICO", "REPROVADO_CATEGORICO", "NAO_VERIFICADO", "RECUSA_ESCOPO"]
+    },
+    "golden_item": {
+      "type": "object",
+      "required": ["id", "pergunta", "criterios"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "pergunta": {"type": "string", "minLength": 1},
+        "resposta_ideal": {"type": "string", "description": "referência humana; vira critério se criterios ausente"},
+        "criterios": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}, "description": "substrings OBRIGATÓRIAS na resposta do modelo (case-insensitive)"}
+      },
+      "additionalProperties": true
+    },
+    "envelope": {
+      "type": "object",
+      "required": ["versao_ruler", "ts_congelamento", "objetivo", "golden_qa", "hash_congelado"],
+      "properties": {
+        "versao_ruler": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"},
+        "ts_congelamento": {"type": "string", "format": "date-time"},
+        "objetivo": {"type": "string", "minLength": 1, "description": "o que o fine-tune promete entregar"},
+        "golden_qa": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/golden_item"}},
+        "hash_congelado": {"type": "string", "pattern": "^[0-9a-f]{64}$", "description": "sha256 de versao_ruler+objetivo+golden_qa — adulterou, quebrou"}
+      },
+      "additionalProperties": false
+    },
+    "resultado_item": {
+      "type": "object",
+      "required": ["id", "resposta"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "resposta": {"type": "string", "description": "saída crua do modelo candidato para a pergunta do golden"}
+      },
+      "additionalProperties": true
+    },
+    "resultados": {
+      "oneOf": [
+        {"type": "array", "minItems": 0, "items": {"$ref": "#/$defs/resultado_item"}},
+        {"type": "object", "required": ["itens"], "properties": {"itens": {"type": "array", "items": {"$ref": "#/$defs/resultado_item"}}}}
+      ]
+    },
+    "item_julgado": {
+      "type": "object",
+      "required": ["id", "veredito", "criterios_ok", "criterios_total", "criterios_faltantes"],
+      "properties": {
+        "id": {"type": "string"},
+        "veredito": {"$ref": "#/$defs/veredito"},
+        "criterios_ok": {"type": "integer", "minimum": 0},
+        "criterios_total": {"type": "integer", "minimum": 0},
+        "criterios_faltantes": {"type": "array", "items": {"type": "string"}},
+        "motivo": {"type": "string", "description": "presente só em NAO_VERIFICADO/RECUSA_ESCOPO"}
+      },
+      "additionalProperties": false
+    },
+    "julgamento": {
+      "type": "object",
+      "description": "saída de `ft-ruler.py julgar` — ordem de chaves travada pelo ruler-veredito.gbnf (root)",
+      "required": ["veredito", "nota_r34", "ts_julgamento", "hash_congelado", "total_itens", "aprovados", "reprovados", "nao_verificados", "recusas_escopo", "itens"],
+      "properties": {
+        "veredito": {"$ref": "#/$defs/veredito"},
+        "nota_r34": {"type": "number", "minimum": 0.0000001, "maximum": 100, "description": "escala R34 — piso 0.0000001, teto 100 (só 100% aprovado)"},
+        "ts_julgamento": {"type": "string", "format": "date-time"},
+        "hash_congelado": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "total_itens": {"type": "integer", "minimum": 0},
+        "aprovados": {"type": "integer", "minimum": 0},
+        "reprovados": {"type": "integer", "minimum": 0},
+        "nao_verificados": {"type": "integer", "minimum": 0},
+        "recusas_escopo": {"type": "integer", "minimum": 0},
+        "itens": {"type": "array", "items": {"$ref": "#/$defs/item_julgado"}}
+      },
+      "additionalProperties": false
+    }
+  },
+  "oneOf": [
+    {"$ref": "#/$defs/envelope"},
+    {"$ref": "#/$defs/julgamento"}
+  ]
+}

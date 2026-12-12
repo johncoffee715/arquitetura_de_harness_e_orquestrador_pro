@@ -1,0 +1,60 @@
+{
+  "feature": "dev-loop",
+  "versao": "1.0.0",
+  "data": "2026-09-23",
+  "pipeline": "hefesto-mix",
+  "descricao": "Loop de desenvolvimento em 3 níveis — N1 ReAct, N2 Mini Loop spec-driven (TDD), N3 Human Loop. Máquina de estados determinística com escalonamento automático e counters de auditoria; zero LLM no núcleo.",
+  "permissoes": {
+    "allow": [
+      "python3 stdlib (json, sys)",
+      "import mecanica.py por tests e harness",
+      "branch feature/<slug> + commits atômicos task-N (executados pelo agente, não pelo motor)",
+      "leitura do próprio snapshot/escalations para auditoria"
+    ],
+    "deny": [
+      "chamar LLM para decidir escalonamento (núcleo é determinístico)",
+      "loop sem limite de passos (max_steps obrigatório)",
+      "pular RED no TDD (teste primeiro, sempre)",
+      "commit sem teste verde",
+      "reset de counters para postergar escalonamento",
+      "descer de nível (escalonamento é one-way)"
+    ]
+  },
+  "niveis": {
+    "n1": {"nome": "ReAct", "estados": ["think", "act", "observe", "done"]},
+    "n2": {"nome": "Mini Loop", "estados": ["setup", "red", "green", "refactor", "commit", "verify", "done"]},
+    "n3": {"nome": "Human Loop", "estados": ["human", "resolved", "abandoned"]}
+  },
+  "escalonamento": {
+    "sentido": "one-way: N1 -> N2 -> N3 (nunca desce)",
+    "reasons": [
+      "3-falhas-consecutivas",
+      "task-cresceu-acima-de-3-arquivos",
+      "sem-hipotese-clara",
+      "rollback",
+      "spec-mudou",
+      "2-ciclos-tdd-sem-completar",
+      "incerteza-arquitetural"
+    ]
+  },
+  "limites": {
+    "max_consecutive_failures": 3,
+    "max_files_n1": 3,
+    "max_tdd_cycles": 2,
+    "min_tasks": 3,
+    "max_tasks": 5,
+    "max_steps": 64
+  },
+  "outputs": {
+    "snapshot": {
+      "skill": "string fixa 'dev-loop'",
+      "slug": "string slug-da-feature",
+      "level": "1|2|3",
+      "state": "estado atual da topologia do nível",
+      "status": "running|done|blocked",
+      "counters": "steps, consecutive_failures, files_touched, tdd_cycles, task_index, tasks_total",
+      "escalations": "lista de {from, to, reason, step}",
+      "exit_status": "running|ok|failed"
+    }
+  }
+}

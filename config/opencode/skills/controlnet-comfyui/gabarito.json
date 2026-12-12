@@ -1,0 +1,18 @@
+{
+  "skill": "controlnet-comfyui",
+  "versao": "1.0",
+  "data": "2026-09-22",
+  "origem": ["55cavEuBon0", "Sy7DDbsmKzo"],
+  "arquiteturas": ["controlnet-real", "model-patch", "embutido-no-modelo"],
+  "preprocessors": ["canny", "depth", "openpose", "dw-pose"],
+  "nodes_comfyui": ["LoadImage", "ImageResize", "Canny", "Depth", "DWPosEstimator", "ModelPatchLoader", "UNETLoader", "KSampler"],
+  "extensoes_necessarias": ["ComfyUI-ControlNet-Auxiliary (lllyasviel) — p/ Depth/OpenPose"],
+  "peso_range": [0.0, 1.0],
+  "resize_treino_mp": 1.6,
+  "claims_unverified": ["ControlNet paper da Microsoft (instrutor acha; real: lllyasviel/Zhang)"],
+  "gfor": {
+    "frontmatter_parseavel": true,
+    "tríade_r77": ["SKILL.md", "conceito.md", "gabarito.json", "mecanica.md"],
+    "idioma": "pt-BR"
+  }
+}

@@ -1,0 +1,41 @@
+root ::= "[" ws findings "]" ws
+findings ::= finding | finding "," ws findings
+finding ::= confirmed | needs-validation | rejected
+
+confirmed ::= "{" ws common "," ws "\"verdict\"" ":" ws "\"confirmed\"" "," ws confirmed-tail "}" ws
+needs-validation ::= "{" ws common "," ws "\"verdict\"" ":" ws "\"needs_validation\"" "," ws blocked-tail "}" ws
+rejected ::= "{" ws common "," ws "\"verdict\"" ":" ws "\"rejected\"" "," ws rejected-tail "}" ws
+
+common ::= "\"fingerprint\"" ":" ws string "," ws "\"title\"" ":" ws string "," ws "\"description\"" ":" ws string "," ws "\"trace\"" ":" ws trace-list "," ws "\"evidence\"" ":" ws evidence-list
+
+confirmed-tail ::= "\"root_cause\"" ":" ws string "," ws "\"intended_behavior\"" ":" ws string "," ws "\"conditions\"" ":" ws condition-list "," ws "\"execution\"" ":" ws object "," ws "\"remediation\"" ":" ws object "," ws "\"severity\"" ":" ws severity "," ws "\"confidence\"" ":" ws object comma-opt
+blocked-tail ::= "\"claimed_root_cause\"" ":" ws string "," ws "\"blockers\"" ":" ws string-list "," ws "\"validation_plan\"" ":" ws object comma-opt
+rejected-tail ::= "\"claimed_root_cause\"" ":" ws string "," ws "\"reason\"" ":" ws string comma-opt
+
+trace-list ::= "[" ws trace-step ("," ws trace-step)* "]" ws
+trace-step ::= "{" ws "\"kind\"" ":" ws trace-kind "," ws "\"file\"" ":" ws string "," ws "\"line\"" ":" ws integer "," ws "\"scope\"" ":" ws string "," ws "\"description\"" ":" ws string "}" ws
+trace-kind ::= "\"entrypoint\"" | "\"propagation\"" | "\"sink\""
+
+evidence-list ::= "[" ws evidence ("," ws evidence)* "]" ws
+evidence ::= "{" ws "\"file\"" ":" ws string "," ws "\"line\"" ":" ws integer "," ws "\"description\"" ":" ws string "}" ws
+condition-list ::= "[" ws condition ("," ws condition)* "]" ws
+condition ::= "{" ws "\"kind\"" ":" ws condition-kind "," ws "\"description\"" ":" ws string "}" ws
+condition-kind ::= "\"authentication_level\"" | "\"authorization_role\"" | "\"user_interaction\"" | "\"system_configuration\"" | "\"network_routing\"" | "\"environmental_dependency\"" | "\"data_state\"" | "\"timing_dependency\"" | "\"third_party_dependency\""
+
+severity ::= "{" ws "\"likelihood\"" ":" ws severity-axis "," ws "\"impact\"" ":" ws severity-axis "," ws "\"overall_severity\"" ":" ws severity-name "}" ws
+severity-axis ::= "{" ws "\"score\"" ":" ws severity-name "," ws "\"reason\"" ":" ws string "}" ws
+severity-name ::= "\"informational\"" | "\"low\"" | "\"medium\"" | "\"high\"" | "\"critical\""
+
+string-list ::= "[" ws string ("," ws string)* "]" ws
+object ::= "{" ws string-kv ("," ws string-kv)* "}" ws
+string-kv ::= string ":" ws value
+value ::= string | integer | "null" | "true" | "false" | object | list
+list ::= "[" ws value ("," ws value)* "]" ws
+
+string ::= "\"" char* "\""
+char ::= [^"\\] | "\\" ["\\/bfnrt] | "\\u" hex hex hex hex
+integer ::= "-"? digit+
+digit ::= [0-9]
+hex ::= [0-9A-Fa-f]
+comma-opt ::= "," ws | ""
+ws ::= [ \t\r\n]*

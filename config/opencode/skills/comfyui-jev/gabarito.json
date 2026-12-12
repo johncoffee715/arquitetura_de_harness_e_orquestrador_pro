@@ -1,0 +1,41 @@
+{
+  "feature": "comfyui-jev",
+  "version": "1.2.0",
+  "descricao": "Orçamento de VRAM ComfyUI determinístico (R28: cabe|cabe_com_offload|nao_cabe) com as QUATRO causas de OOM separadas (amostragem linear, encoder quadrático, atenção dense do unet i² condicionada ao backend do grafo, e atenção FATIADA degenerada por indivisibilidade — OOM 4: o attention_split só fatia se i%steps==0, attention.py:446, e a ladder 8/16/32/64 é cega) + alavancas por custo de qualidade por byte poupado + consulta JEV em sombra (R103) com fail-closed absoluto.",
+  "allow": {
+    "tools": ["read", "grep", "glob", "shell (python3 mecanica.py/tests)"],
+    "paths": [
+      "**/comfyui-jev/** (leitura e escrita da própria skill)",
+      "**/jev-mesh/tooling/templates.json (edição CIRÚRGICA: só entradas comfyui.*)",
+      "**/jev-mesh/tooling/jev_client.py (import via _carregar_jev_client — nunca copiar)",
+      "**/cerebro com IA/benchmarks/mesh-shadow.jsonl (append de sombra)",
+      "**/ComfyUI*/** (leitura de logs p/ re-calibração)",
+      "**/pesos confyui/** (leitura/listagem de tamanhos)"
+    ],
+    "apis": [
+      "http://127.0.0.1:9198/v1/decisions (consultivo, timeout curto, sombra)",
+      "http://127.0.0.1:8189/* (leitura de status do ComfyUI)"
+    ],
+    "formats": ["json", "md", "gbnf", "jsonl"],
+    "sampling": {"temperature": 0.1, "top_p": 0.9}
+  },
+  "deny": {
+    "paths": ["**/.env", "**/*.key", "**/*.pem", "~/.ssh/**"],
+    "actions": [
+      "baixar --reserve-vram abaixo de 2500 MB (o mesmo GPU dirige o monitor KDE — congela o desktop)",
+      "bloquear render por causa da malha JEV (fail-closed absoluto: malha morta => backend offline, veredito intacto)",
+      "promover template comfyui.* sem R103 (>=50 amostras + >=80% acurácia + revisão humana)",
+      "editar/remover templates validados existentes (watchdog.urgency, secretario.enrich)",
+      "tratar BYTES_POR_PX_FRAME=16.7 como medição (é ESTIMATIVA de 1 ponto — precisa re-calibração)",
+      "tratar heads=32 como medição (PRESSUPOSTO do Qwen3-VL-4B, não medido no log)",
+      "dar veredito cabe para grafo com ModelAttentionBackend pytorch/sdpa (ou GGUFLoaderKJ.attention_override=sdpa) — OOM 3 MEDIDO 2026-09-26: i²×heads×bytes = 16,6323 GiB (i=8929) e 15,3218 GiB (i=8570) não cabem em 16 GB; o override do nó vence o global (attention.py:217-223 antes de :233) e o --use-split-cross-attention do boot NUNCA roda",
+      "renderizar vídeo Wan 2.2 TI2V com i sem divisor na ladder de steps (OOM 4 MEDIDO 2026-09-27): i = T_lat×(H/32)×(W/32) (nodes_wan.py:1435 + patchify 1,2,2), matriz = i²×24×2; 960×544×97 -> i=12750 (só o 2 divide; a ladder inicial 4 e as retries 8/16/32/64 nunca alcançam) -> fatia degenera para a matriz CHEIA 7,27 GiB (attention.py:446: slice_size = q.shape[1] // steps if (q.shape[1] % steps) == 0 else q.shape[1]) -> 2 OOMs idênticos; 832×480×97 -> i=9750 %2==0 com steps inicial 2 -> fatia 2,12 GiB -> SUCCESS. Achatar i não basta: TEM que ser divisível",
+      "tratar a VRAM útil inteira como a livre na atenção — a livre NA atenção é MEDIDA separada (7502 MB = util 13868 − 6366 usable do lowvram, comfyui_8189.log:142/:355); é contra ELA que a attention.py:408 decide os steps",
+      "prometer cabe com backend materializante e attn_tokens ausentes (fail-closed: sem tokens não se prova que a matriz i² cabe)",
+      "tratar bytes_por_elemento=2 (bf16) como o caso medido — o medido é fp32=4 (manual cast torch.float32 do unet GGUF + ClipProj h.float(), clipproj_nodes.py:463); bf16 é hipótese",
+      "dizer que 'comfy kitchen attention' é seguro no gfx906 (sem kernel compilado, o nó cai para pytorch — nodes_model_advanced.py:407-409, medido no log)",
+      "mover/deletar pesos com o servidor no ar (SIGBUS — ver comfyui-ops)",
+      "fazer pip install de qualquer coisa (skill é stdlib pura)"
+    ]
+  }
+}

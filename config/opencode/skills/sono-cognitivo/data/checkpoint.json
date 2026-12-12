@@ -1,0 +1,45 @@
+{
+ "run_id": "3692ffcb436f",
+ "modo": "ciclo",
+ "inicio_iso": "2026-12-11T12:48:50.832364-03:00",
+ "budget_s": 1200.0,
+ "etapas": [
+  {
+   "nome": "replay",
+   "status": "interrompida_budget",
+   "duracao_s": 600.13,
+   "resumo": "replay: timeout 600s (dreno parcial)"
+  },
+  {
+   "nome": "mineracao",
+   "status": "ok",
+   "duracao_s": 0.01,
+   "resumo": "eventos_hoje=497 top_origem=vault-reactor:486 top_tipo=reactor_resultado:468 invalidos=0 anomalia:origem_dominante"
+  },
+  {
+   "nome": "orfaos",
+   "status": "ok",
+   "duracao_s": 19.98,
+   "resumo": "orfaos=10/561 candidatos; proposta=sono-links-2026-12-11.md (varredura 1790 arq/11MB)"
+  },
+  {
+   "nome": "inbox_promocao",
+   "status": "ok",
+   "duracao_s": 0.0,
+   "resumo": "inbox: 1 notas, 0 promocoes appendidas (fonte citada, idade>=3d)"
+  },
+  {
+   "nome": "sync",
+   "status": "ok",
+   "duracao_s": 0.27,
+   "resumo": "DRIFT llms.txt c96af1515557->f11a00f41748: evento SYNC_ESPELHO (event_spine); humano decide rebuild (llms-harness build --forcar)"
+  },
+  {
+   "nome": "dial",
+   "status": "ok",
+   "duracao_s": 0.1,
+   "resumo": "dial:sem_dados exit=0 (emitiu precision/)"
+  }
+ ],
+ "status": "budget_excedido"
+}

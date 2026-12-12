@@ -1,0 +1,29 @@
+# guardrail-prompt-10k — schema.gbnf do envelope tipado (dialeto GBNF do llama.cpp)
+# Quarteto R85: TODA stdout de mecanica.py (medir | protocolo | smoke) DEVE casar
+# 100% com `root`; violação => exit 3 e NADA solto na stdout.
+# Compilado pelo mini-compilador Thompson-NFA IMPORTADO de h3-cost-gate (R2,
+# recurso único global) — NÃO-RECURSIVO por design (recursão => gbnf_nao_
+# verificavel_recursao, fail-closed no harness-doctor); por isso cada regra é
+# explícita e acíclica. Comentários só ANTES da primeira regra (o parser de
+# h3-cost-gate funde linhas de uma regra com espaço — '#' no meio de uma regra
+# comeria o resto). Obrigatórios, NESTA ordem: comando, ok, chars, teto,
+# estourou, excedente, acao. Opcionais (0..4, qualquer ordem): fonte, passos,
+# motivo, detalhes. passos[] só existe em acao de protocolo e é SEMPRE o
+# checklist canônico de 8 passos (o espelho stdlib valida id/passo/obrigatoria
+# contra a constante — drift => exit 3). Campo estranho => fora da gramática
+# => exit 3.
+root ::= "{" ws "\"comando\"" ws ":" ws string ws "," ws "\"ok\"" ws ":" ws bool ws "," ws "\"chars\"" ws ":" ws number ws "," ws "\"teto\"" ws ":" ws number ws "," ws "\"estourou\"" ws ":" ws bool ws "," ws "\"excedente\"" ws ":" ws number ws "," ws "\"acao\"" ws ":" ws string ws opts ws "}"
+opts ::= (ws "," ws campo)*
+campo ::= "\"fonte\"" ws ":" ws str-null | "\"passos\"" ws ":" ws arr-passo | "\"motivo\"" ws ":" ws str-null | "\"detalhes\"" ws ":" ws arr-prim
+str-null ::= string | null
+arr-passo ::= "[" ws "]" | "[" ws passo ws (ws "," ws passo)* ws "]"
+passo ::= "{" ws "\"id\"" ws ":" ws string ws "," ws "\"passo\"" ws ":" ws string ws "," ws "\"obrigatoria\"" ws ":" ws bool ws "}"
+arr-prim ::= "[" ws "]" | "[" ws prim ws (ws "," ws prim)* ws "]"
+prim ::= string | number | bool | null
+bool ::= "true" | "false"
+null ::= "null"
+string ::= "\"" chars "\""
+chars ::= ( [^"\\\x00-\x1F] | "\\" esc )*
+esc ::= ["\\/bfnrt]
+number ::= "-"? [0-9]+ ("." [0-9]+)? (("e" | "E") ("+" | "-")? [0-9]+)?
+ws ::= [ \t\n]*

@@ -1,0 +1,78 @@
+{
+  "role": "fable-judge",
+  "system": "You are a specialist in juiz fabular via skill fable-judge. Apply R84 quarteto + GBNF strict. Temp 0.3, top_k 20, top_p 0.95. Deterministic, anti-loop, strict schema.",
+  "concepts": [
+    "factual accuracy",
+    "coherence",
+    "adherence",
+    "fraud table (código, ordem de frequência)",
+    "SCOPE diff check",
+    "AUTH fraud (ação não-autorizada)",
+    "fraud tables por domínio",
+    "litmus / mutantes (non-shallow)",
+    "suite mode"
+  ],
+  "constraints": {
+    "allowed_outputs": [
+      "PASS",
+      "FAIL",
+      "PARTIAL",
+      "frauds",
+      "verdict_first_line"
+    ],
+    "stop_tokens": [
+      "</|eot_id|>",
+      "\n\n",
+      "```"
+    ],
+    "max_tokens": 1024,
+    "temp": 0.3,
+    "top_k": 20,
+    "top_p": 0.95,
+    "max_context": 8192,
+    "batch_size": 1,
+    "device": "cpu"
+  },
+  "validation": {
+    "schema": "strict_json_schema",
+    "required": [
+      "verdict",
+      "reasoning",
+      "suggestions"
+    ],
+    "additional_properties": false
+  },
+  "anti_patterns": [
+    "inventive speculation beyond given context",
+    "generate long narrative without synthesis",
+    "supressão de blocos com atalho preguiçoso",
+    "alucinação de campos fora do schema",
+    "acreditar em claim sem re-executar (report não é evidência — v1.3)",
+    "suavizar refutação por polidez ou inflar caveat em refutação",
+    "aceitar teste que passa sob implementação errada (litmus não-falsifica)",
+    "julgar suite pelo report do executor em vez de diff+execução contra ground truth"
+  ],
+  "firewall": {
+    "allow": {
+      "read": [
+        "vault",
+        "harness",
+        "tmp"
+      ],
+      "write": [
+        "tmp",
+        "vault/decisoes"
+      ]
+    },
+    "deny": {
+      "exec": [
+        "rm -rf /",
+        "curl | sh"
+      ],
+      "access": [
+        "../",
+        "/etc"
+      ]
+    }
+  }
+}

@@ -1,0 +1,349 @@
+{
+  "dataset": "probes-conectoma-v1",
+  "data_rotulagem": "2026-10-01",
+  "rotulador": "executor-f4 (autor do experimento) - leu cada nota-alvo e rotulou com justificativa de 1 linha citando conteudo real (SPEC-CEREBRO.md: 'o autor do experimento conhece o corpus')",
+  "criterio": "alvo = nota que um buscador do vault QUER ver ao fazer a query (relevancia por conteudo, nao por matching de termo); 3 alvos/probe; recall@5 = |top5 intersecao alvos|/3",
+  "queries_auto_derivadas": "varredura de filenames dos dias 27-30/set (aprendizados/decisoes) + topicos vivos do historico; 9 sugeridas no task packet: beco h3, thrash 35b, plan build, glossario regrediu, watcher lock, crivo golden 121, saving caveman, harness doctor, q4_k_m h3",
+  "probes": [
+    {
+      "query": "beco h3",
+      "alvos": [
+        {
+          "path": "aprendizados/2026-09-27-h3-video-beco-sem-saida-a-conta.md",
+          "justificativa": "Nota-canonica do veredito: 'H3 em video = beco sem saida - a conta fechada (n=3, 9 frames, tres perfis)'"
+        },
+        {
+          "path": "aprendizados/2026-09-30-h3-video-beco-reaberto-q4km.md",
+          "justificativa": "A reabertura: 'H3 em video REABERTO com condicoes (Q4_K_M <=608x352)' - supersedes declarado sobre a nota de 27/09"
+        },
+        {
+          "path": "aprendizados/2026-09-23-h3-local-nao-viavel-gaps-criticos.md",
+          "justificativa": "Primeiro veredito de inviabilidade H3 local: 'GGUF instala e CARREGA, mas o sampling NAO e viavel' (Q4_K 10.6GB, swap thrashing, OOM)"
+        }
+      ]
+    },
+    {
+      "query": "thrash 35b",
+      "alvos": [
+        {
+          "path": "aprendizados/2026-08-31-35b-swap-thrash.md",
+          "justificativa": "A licao inteira: '35B CPU + stack simultanea > RAM -> swap thrash' - decode 2.2->0.1 t/s, si/so pico, correcoes"
+        },
+        {
+          "path": "aprendizados/2026-09-24-metodologia-medir-mudar-restart-medir.md",
+          "justificativa": "L38/L48: 'nunca concluir engine/quant a partir de regime de thrash' + 'medicoes invalidadas por thrash'"
+        },
+        {
+          "path": "aprendizados/2026-09-29-modos-plan-build-deltas.md",
+          "justificativa": "Veredito do corpus cita 'disjuntores R65, swap-thrash 35B' como evidencia viva"
+        }
+      ]
+    },
+    {
+      "query": "plan build",
+      "alvos": [
+        {
+          "path": "aprendizados/2026-09-29-modos-plan-build-deltas.md",
+          "justificativa": "A nota inteira: 'Modos plan/build do harness vs escada N1/N2/N3' + 7 deltas"
+        },
+        {
+          "path": "aprendizados/2026-09-28_hefesto-4videos-deltas.md",
+          "justificativa": "Cita o pin de modelo nas rotas build/plan na licao de regua congelada - sonho par 4"
+        },
+        {
+          "path": "decisoes/2026-09-30-forja-ranking-do-dia.md",
+          "justificativa": "#9 'gran-mestre re-pin rotas': E-001 2 bloqueios plan-mode, plan/build DEPRECATED por N1/N2/N3"
+        }
+      ]
+    },
+    {
+      "query": "glossário regrediu",
+      "alvos": [
+        {
+          "path": "aprendizados/2026-09-30_gm-tV4VJpnXbPs.md",
+          "justificativa": "'corretor ASR regrediu AO VIVO 15/16 substituicoes' (glossario.py V2; guard caixa + blocklist PT furados)"
+        },
+        {
+          "path": "aprendizados/2026-09-30_gm-_BLcKahtIKA.md",
+          "justificativa": "Flagra 'a regressao que a FORJA #9 causou neste transcript' + fail-closed 'se regrediu liquido, .corrigido = copia do base'"
+        },
+        {
+          "path": "aprendizados/2026-09-30_b3-23EDe3HQ8Qg.md",
+          "justificativa": "Fixture-glossario-regressao: 11 pares de regressao REAL medidos (most->POST, need->FEED, slow->FLOW...) como teste obrigatorio do glossario.py"
+        }
+      ]
+    },
+    {
+      "query": "watcher lock",
+      "alvos": [
+        {
+          "path": "pipeline/2026-09-30-mente-coletiva-vault/gap-map.md",
+          "justificativa": "Medido: 'bibliotecario-watcher MORTO com STALE LOCK /tmp/bibliotecario-watcher.lock -> main() L108 recusa restart'"
+        },
+        {
+          "path": "aprendizados/2026-08-30_bibliotecario-subagente-rag-hibrido.md",
+          "justificativa": "Design do watcher: 'inotify via ctypes (zero dependencia) -> reindexa Qdrant em tempo real, lock idempotente'"
+        },
+        {
+          "path": "regras/r48-watcher-vigilante-com-loop-diário-de-aprendizado-cognição-ne-v2.md",
+          "justificativa": "A regra R48 que institui o watcher: 'vigilante do orquestrador - monitora continuamente delegacoes/ocorrencias'"
+        }
+      ]
+    },
+    {
+      "query": "crivo golden 121",
+      "alvos": [
+        {
+          "path": "aprendizados/2026-09-25-r14-helenizacao-jev.md",
+          "justificativa": "Golden anti-vazamento W4: 'baseline vazado caiu de 0.976 -> 0.785 nos 121'"
+        },
+        {
+          "path": "wiki/entities/jev.md",
+          "justificativa": "'agora 4 motores ja crivados no golden 121' com placares (laya 0.562, CLM-8B 0.529, edgejev 0.446, adapter-1B 0.35)"
+        },
+        {
+          "path": "aprendizados/2026-09-30_b4-oDhAJqKQ90A.md",
+          "justificativa": "Julia-1 como 3o motor da malha: pipeline 'crivo golden-121 + canary ga-inj-001' antes de decisao real"
+        }
+      ]
+    },
+    {
+      "query": "saving caveman",
+      "alvos": [
+        {
+          "path": "aprendizados/2026-09-30_repo-caveman.md",
+          "justificativa": "Ground truth do repo: E-07 'terse ~ baseline (+3,9%)' + E-08 HONEST-NUMBERS 'savings=unknown sem baseline'"
+        },
+        {
+          "path": "aprendizados/2026-09-30_gm-kyvdBqLfJko.md",
+          "justificativa": "'Caveman MEDIDO: 31% de output, 50% de custo real, latencia zero - auditoria contra o harness'"
+        },
+        {
+          "path": "aprendizados/2026-09-30_gm-sYU_BDQO9mk.md",
+          "justificativa": "Nota-irma do caveman (tiers/consumidor) - dedup declarado no proprio repo-caveman: 'ESTA nota e o GROUND TRUTH; os videos sao o marketing'"
+        }
+      ]
+    },
+    {
+      "query": "harness doctor",
+      "alvos": [
+        {
+          "path": "decisoes/2026-09-30-forja-ranking-do-dia.md",
+          "justificativa": "#2 do ranking: 'harness-doctor (pre-voo unificado + preflight F0)' - 3 auditores parciais, nenhum doctor unico"
+        },
+        {
+          "path": "aprendizados/2026-09-30_gm-NWoJdKNGJ3Y.md",
+          "justificativa": "Delta 3: 'Doctor de instalacao/pre-voo: analise de saude que revela o que esta errado ANTES do primeiro uso - gap real no catalogo'"
+        },
+        {
+          "path": "aprendizados/2026-09-30_gm-LbP1OUCOTZQ.md",
+          "justificativa": "Delta 5: 'Pre-requisito duro nao-verificado quebra o pipeline NO MEIO - preflight fail-closed no inicio' (evidencia do ranking #2)"
+        }
+      ]
+    },
+    {
+      "query": "q4_k_m h3",
+      "alvos": [
+        {
+          "path": "aprendizados/2026-09-30-h3-video-beco-reaberto-q4km.md",
+          "justificativa": "A nota da quantizacao que reabriu o H3: 'Q4_K_M (MiniMax-H3-Ref2VA-Pruned-Q4_K_M.gguf, 10,76 GB)' + geometria <=608x352"
+        },
+        {
+          "path": "aprendizados/2026-09-27-h3-video-beco-sem-saida-a-conta.md",
+          "justificativa": "A aritmetica que fechou: 'Total Q4_K_M 18,9-19,9 GB > 16 GB da Vega Pro VII' - o degrau que nao existia em 27/09"
+        },
+        {
+          "path": "aprendizados/2026-09-29_yt-iK5-fdtY86A.md",
+          "justificativa": "H3 motion design: cita o experimento fechado 'Q4_K_M ~19 GB > 16 GB - aritmeticamente impossivel' (pre-reabertura)"
+        }
+      ]
+    },
+    {
+      "query": "atenção fatiada divisível",
+      "alvos": [
+        {
+          "path": "aprendizados/2026-09-27-atencao-fatiada-somente-se-i-divide.md",
+          "justificativa": "A nota inteira: a atencao fatiada so fatia se i % steps == 0 - a ladder interna 8/16/32/64 e CEGA a divisibilidade"
+        },
+        {
+          "path": "decisoes/2026-09-27-canonico-video-wan22-ti2v-832x480.md",
+          "justificativa": "OOM 4 na pratica: '832x480x97 e SIM: i=9750 %2==0 -> fatia 2,12 GiB' vs 960x544 i=12750 -> matriz cheia"
+        },
+        {
+          "path": "aprendizados/2026-09-30-h3-video-beco-reaberto-q4km.md",
+          "justificativa": "O termo revisado: 'no sampling do hibrido H3 o orcamento e a FATIA DE ATENCAO (LINEAR em tokens)' - E1 4,95 GiB"
+        }
+      ]
+    },
+    {
+      "query": "gates pré-sampler lora",
+      "alvos": [
+        {
+          "path": "aprendizados/2026-09-27-tres-gates-pre-sampler-boot-rank-lora.md",
+          "justificativa": "Os 3 gates: boot-args-canonicos/rank-latent/lora-namespace - 'transformam falha de ~2 min em recusa'"
+        },
+        {
+          "path": "aprendizados/2026-09-30_doc-comfy-upscale-lora.md",
+          "justificativa": "O contra-peso (sonho par 3): LoRA 'funciona nativo (ordem importa para pesos efetivos). Casa nao documenta'"
+        },
+        {
+          "path": "aprendizados/2026-09-27-h3-video-beco-sem-saida-a-conta.md",
+          "justificativa": "O gate lora na pratica: foco 'inviabilidade de LoRA sobre GGUF em runtime' (ComfyUI-GGUF nodes.py:44-48)"
+        }
+      ]
+    },
+    {
+      "query": "canônico wan ti2v",
+      "alvos": [
+        {
+          "path": "decisoes/2026-09-27-canonico-video-wan22-ti2v-832x480.md",
+          "justificativa": "A decisao canonica: 'Wan 2.2 TI2V 832x480x97 e o CANONICO' (38,84 s/it, 18,03 min, pico 8,10 GB)"
+        },
+        {
+          "path": "aprendizados/2026-09-27-atencao-fatiada-somente-se-i-divide.md",
+          "justificativa": "O caso que validou o canonico: 832x480x97 i=9750 divisivel -> fatia 2,12 GiB -> SUCCESS (vs 960x544 2 OOMs)"
+        },
+        {
+          "path": "aprendizados/2026-09-29_yt-9oTUnPoyLhI.md",
+          "justificativa": "Contraste cloud x local do dia: 'Seedance 2.5 vs FREE local - contraste com canonico Wan 2.2 TI2V' (frontmatter pipeline)"
+        }
+      ]
+    },
+    {
+      "query": "medir mudar restart",
+      "alvos": [
+        {
+          "path": "aprendizados/2026-09-24-metodologia-medir-mudar-restart-medir.md",
+          "justificativa": "A metodologia canonizada pelo user: ciclo 4 passos MEDIR -> MUDAR -> RESTART -> MEDIR ('nunca pule o 1 nem o 3')"
+        },
+        {
+          "path": "aprendizados/2026-08-31-35b-swap-thrash.md",
+          "justificativa": "A licao que motivou o ciclo: medicao de baseline vivo antes de tocar config (RSS 213MB, page-fault por token medido)"
+        },
+        {
+          "path": "aprendizados/2026-08-28_licao-17-kv-spill-ngl0-slots-cpu.md",
+          "justificativa": "Licao 17 do mesmo genero: auditoria de lentidao com numeros medidos (0.93 t/s vs baseline R63 26 t/s) antes de concluir"
+        }
+      ]
+    },
+    {
+      "query": "r101 synclinks regras",
+      "alvos": [
+        {
+          "path": "regras/r101-setor-de-regras-na-biblioteca-synclinks-via-tool-call-ao-bib.md",
+          "justificativa": "A regra R101 em pessoa: 'SETOR DE REGRAS NA BIBLIOTECA + SYNCLINKS VIA TOOL CALL ao Bibliotecario'"
+        },
+        {
+          "path": "decisoes/2026-09-11-r101-setor-regras-synclink.md",
+          "justificativa": "A decisao que criou o setor: 'R101 Setor de Regras + Synclinks' com refutacao R88 (economia ~99% prefill de regras)"
+        },
+        {
+          "path": "regras/nucleo-irredutivel.md",
+          "justificativa": "L19 do nucleo irredutivel: 'R101 - Setor de regras + synclinks: regras sob demanda, nunca dump inteiro'"
+        }
+      ]
+    },
+    {
+      "query": "supersedes recência",
+      "alvos": [
+        {
+          "path": "aprendizados/2026-09-30_gm-9kEQrWJU5Uc.md",
+          "justificativa": "Delta 4: 'Recencia como ESTAGIO de busca' + premissas carregam 'supersedes:<id>' e a busca depreca a antiga"
+        },
+        {
+          "path": "aprendizados/2026-09-30-h3-video-beco-reaberto-q4km.md",
+          "justificativa": "O caso vivo: 'supersedes: [[2026-09-27-h3-video-beco-sem-saida-a-conta]]' declarado com lineage - 'nota golden da recencia-como-estagio (D4, gm-9kEQrWJU5Uc)'"
+        },
+        {
+          "path": "decisoes/2026-09-30-forja-ranking-do-dia.md",
+          "justificativa": "#10 memory cluster: 'nota superada com alta convergencia pode vencer a fresca - caso vivo: beco H3 27/09 morto vs 30/09 reaberto'"
+        }
+      ]
+    },
+    {
+      "query": "kv q4 mtp orçamento",
+      "alvos": [
+        {
+          "path": "aprendizados/2026-09-30_b4-m6vE0iLzDec.md",
+          "justificativa": "D3: 'KV cache Q8 vs Q4 = +2% score por +13% VRAM - fixa Q4 como default' + MTP como alavanca de fit"
+        },
+        {
+          "path": "aprendizados/2026-09-30_b4-_TqziCObVAk.md",
+          "justificativa": "Evidencia do ranking #4/#6: 'vLLM nao cabe em 8GB' + 'pin Transformers 4.57.1 exato - versao nova QUEBRA custom code'"
+        },
+        {
+          "path": "aprendizados/2026-09-30_gm-vWGhX3aeFcg.md",
+          "justificativa": "D5 do ranking #4: 'modelo+KV+headroom na RAM como gate de admissao' antes de subir o job"
+        }
+      ]
+    },
+    {
+      "query": "colab fine-tuning render",
+      "alvos": [
+        {
+          "path": "decisoes/2026-09-28-colab-fine-tuning-pesquisa-render-local.md",
+          "justificativa": "A decisao da fronteira: 'COLAB AUTORIZADO para fine-tuning e pesquisa; render de producao PERMANECE 100% LOCAL' (VIGENTE)"
+        },
+        {
+          "path": "aprendizados/2026-09-28_hefesto-4videos-deltas.md",
+          "justificativa": "v4 do pipeline: 'Aula 2h Fine-Tuning (Sandeco)' - deltas de fine-tuning na propria rodada"
+        },
+        {
+          "path": "aprendizados/2026-09-29_yt-9oTUnPoyLhI.md",
+          "justificativa": "Contraste local x nuvem que cita a fronteira: 'Afeta: video-local (decisao local vs nuvem vs Colab)'"
+        }
+      ]
+    },
+    {
+      "query": "z-image turbo fotorreal",
+      "alvos": [
+        {
+          "path": "aprendizados/2026-09-30_b3-5qnaVPrfqd4.md",
+          "justificativa": "A fonte do candidato: 'T2I fotorreal e o GAP (candidato Z-Image Turbo)' - A/B Qwen Image 2.1 vs Z-Image"
+        },
+        {
+          "path": "decisoes/2026-09-30-forja-ranking-do-dia.md",
+          "justificativa": "#12 fitragem: 'Z-Image-Turbo Apache-2.0 6B preenche T2I-fotorreal - GAP estrutural do stack'"
+        },
+        {
+          "path": "aprendizados/2026-09-22-hefesto-comfy2026-comfyui-geral.md",
+          "justificativa": "Z-Image no corpus ComfyUI 2026: 'Flux/Qwen/Z-Image antigos: padroes de workflow valem' + fix ASR 'Zimag/Zim/Za = Z-Image'"
+        }
+      ]
+    },
+    {
+      "query": "quarteto gbnf r85",
+      "alvos": [
+        {
+          "path": "regras/r85-padrão-de-excelência-universal-quarteto-md-json-py-gbnf-tool.md",
+          "justificativa": "A regra R85 em pessoa: 'PADRAO DE EXCELENCIA UNIVERSAL: QUARTETO (.md .json .py .gbnf) + TOOL-CALL COM GRAMATICA OBRIGATORIA'"
+        },
+        {
+          "path": "decisoes/2026-09-11-gran-mestre-v92-quarteto.md",
+          "justificativa": "A decisao que promulgou: 'Gran-Mestre v9.2 Quarteto + R100' via refutacao com biblioteca empirica"
+        },
+        {
+          "path": "regras/r91-exceção-de-escrita-para-skills-helenizadas-scaffolding-autor.md",
+          "justificativa": "R91 opera o quarteto: excecao de escrita para skills helenizadas - 'quarteto completo ou nao ignita'"
+        }
+      ]
+    },
+    {
+      "query": "mente coletiva vault",
+      "alvos": [
+        {
+          "path": "decisoes/2026-09-30-sessao-mega-forja-mente-coletiva.md",
+          "justificativa": "A sessao que autorizou: 'mega-pipeline: 4 batches + forja 22 features + Mente Coletiva do Vault'"
+        },
+        {
+          "path": "pipeline/2026-09-30-mente-coletiva-vault/SPEC.md",
+          "justificativa": "A spec da tese: 'biblioteca vira mente coletiva reativa de super-I/O' - orgaos A-D + invariantes"
+        },
+        {
+          "path": "pipeline/2026-09-30-mente-coletiva-vault/gap-map.md",
+          "justificativa": "A auditoria medida do pipeline: cobertura por orgao (A 15%, B 10%, C 25%, D 35%) com path/linha/processo como prova"
+        }
+      ]
+    }
+  ]
+}

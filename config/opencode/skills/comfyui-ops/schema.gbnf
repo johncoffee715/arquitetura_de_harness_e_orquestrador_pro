@@ -1,0 +1,15 @@
+%schema.gbnf — comfyui-ops: resultado de op de stack, JSON estrito
+root ::= obj
+obj ::= "{" ws objetivo "," ws canal "," ws gpu "," ws acoes "," ws movidos "," ws exit-status "," motivo-txt ws "}"
+objetivo ::= "\"objetivo\"" ":" ws string
+canal ::= "\"canal\"" ":" ws ("\"desktop-stable\"" | "\"desktop-github\"" | "\"portable\"" | "\"cloud\"" | "\"harness-local\"")
+gpu ::= "\"gpu_alvo\"" ":" ws string
+acoes ::= "\"acoes\"" ":" ws "[" (acao ("," acao)*)? "]"
+acao ::= "{" ws "\"tipo\"" ":" ws tipo "," ws "\"alvo\"" ":" ws string "," ws "\"detalhe\"" ":" ws string "," ws "\"ok\"" ":" ws bool ws "}"
+tipo ::= "\"install\"" | "\"update\"" | "\"snapshot\"" | "\"rollback\"" | "\"storage_split\"" | "\"placement\"" | "\"refresh_defs\"" | "\"boot_mode\""
+movidos ::= "\"modelos_movidos_com_servidor_ligado\"" ":" ws bool
+exit-status ::= "\"exit_status\"" ":" ws ("\"ok\"" | "\"failed\"" | "\"blocked\"")
+motivo-txt ::= "\"motivo\"" ":" ws string
+bool ::= "true" | "false"
+string ::= "\"" ([^"\\] | "\\" .)* "\""
+ws ::= [ \t\n\r]*

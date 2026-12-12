@@ -1,0 +1,14 @@
+%schema.gbnf — comfyui-mcp: resultado de sessão MCP controlada, JSON estrito
+root ::= obj
+obj ::= "{" ws pedido "," ws acoes "," ws artefatos "," ws edicoes "," ws exit-status "," motivo-txt ws "}"
+pedido ::= "\"pedido\"" ":" ws string
+acoes ::= "\"acoes\"" ":" ws "[" (acao ("," acao)*)? "]"
+acao ::= "{" ws "\"tipo\"" ":" ws tipo "," ws "\"alvo\"" ":" ws string "," ws "\"evidencia\"" ":" ws string "," ws "\"ok\"" ":" ws bool ws "}"
+tipo ::= "\"install_dep\"" | "\"workflow_gen\"" | "\"iterate\"" | "\"run\"" | "\"close\"" | "\"pipeline\""
+artefatos ::= "\"artefatos_em_output\"" ":" ws "[" (string ("," string)*)? "]"
+edicoes ::= "\"edicoes_fora_do_pedido\"" ":" ws "[" (string ("," string)*)? "]"
+exit-status ::= "\"exit_status\"" ":" ws ("\"ok\"" | "\"failed\"" | "\"blocked\"")
+motivo-txt ::= "\"motivo\"" ":" ws string
+bool ::= "true" | "false"
+string ::= "\"" ([^"\\] | "\\" .)* "\""
+ws ::= [ \t\n\r]*

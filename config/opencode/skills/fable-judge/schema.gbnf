@@ -1,0 +1,9 @@
+root ::= "{" ws "\"result\"" ws ":" ws string ws "," ws "\"confidence\"" ws ":" ws number ws "," ws "\"skill\"" ws ":" ws "\"fable-judge\"" ws ("," ws "\"frauds\"" ws ":" ws frauds_array)? ws "}"
+string ::= "\"" [a-zA-Z0-9\-_/ ]+ "\""
+number ::= "0" "." [0-9]+ | "1" "." "0"+
+
+# frauds: array opcional (FORJA R11 — v1.3/v1.4); ex.: ["unauthorized_action", "scope_creep"]
+frauds_array ::= "[" ws (fraud_string (ws "," ws fraud_string)*)? ws "]"
+fraud_string ::= "\"" [a-z_]+ "\""
+
+ws ::= [ \t\n]*

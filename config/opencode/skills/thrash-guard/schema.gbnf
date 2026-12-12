@@ -1,0 +1,35 @@
+# thrash-guard — schema.gbnf (R81/R85)
+# Linha causal JSONL do DecisionRecord — espelho byte-exato de mecanica.py.
+# Toda decisão do watcher é travada neste formato; LLM que resuma o log não
+# alucina campo (R81 constrained decoding).
+root ::= record
+record ::= "{" ws "\"ts\"" ws ":" ws string ws "," ws
+            "\"vt\"" ws ":" ws number ws "," ws
+            "\"event\"" ws ":" ws event ws "," ws
+            "\"profile\"" ws ":" ws profile ws "," ws
+            "\"pid\"" ws ":" ws (number | "null") ws "," ws
+            "\"tag_env\"" ws ":" ws string ws "," ws
+            "\"tag_verified\"" ws ":" ws ("true" | "false" | "null") ws "," ws
+            "\"reason\"" ws ":" ws string ws "," ws
+            "\"evidence\"" ws ":" ws (evidence | "null") ws "," ws
+            "\"budget_s\"" ws ":" ws number ws "," ws
+            "\"lesson_ref\"" ws ":" ws string ws "," ws
+            "\"action\"" ws ":" ws action ws "}"
+evidence ::= "{" ws "\"swap_in_mb_s\"" ws ":" ws number ws "," ws
+              "\"swap_out_mb_s\"" ws ":" ws number ws "," ws
+              "\"swap_rate_mb_s\"" ws ":" ws number ws "," ws
+              "\"threshold_swap_mb_s\"" ws ":" ws number ws "," ws
+              "\"footprint_mb\"" ws ":" ws number ws "," ws
+              "\"mem_pct\"" ws ":" ws number ws "," ws
+              "\"threshold_mem_pct\"" ws ":" ws number ws "," ws
+              "\"thrash_started_vt\"" ws ":" ws (number | "null") ws "," ws
+              "\"thrash_duration_s\"" ws ":" ws (number | "null") ws "," ws
+              "\"window_s\"" ws ":" ws number ws "}"
+event ::= "\"started\"" | "\"obs\"" | "\"thrash_start\"" | "\"thrash_relief\"" |
+          "\"would_abort_audit\"" | "\"refused_no_tag\"" | "\"abort_execute\"" |
+          "\"target_exit\"" | "\"max_runtime\"" | "\"no_target\"" | "\"invalid_target\""
+profile ::= "\"audit\"" | "\"execute\""
+action ::= "\"none\"" | "\"SIGTERM\""
+number ::= "-"? [0-9]+ ("." [0-9]+)?
+string ::= "\"" ([^"\\] | "\\" .)* "\""
+ws ::= [ \t\n]*

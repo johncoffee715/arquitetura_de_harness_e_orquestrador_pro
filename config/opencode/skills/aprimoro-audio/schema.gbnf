@@ -1,0 +1,17 @@
+# aprimoro-audio — envelope de decisão (barreira física R85/R81/R82)
+# Trava a ENTRADA DE DECISÃO. O veredito tem 3 valores categóricos e só UM
+# é positivo (acoplado_ao_video) — porque áudio no H3 é CONDICIONAL ao
+# vídeo (mesmo latent; prova: minimax_h3_r2v_vega.json no 121 <- 125).
+# Fail-closed do motor: envelope incompleto => envelope_incompleto, nunca
+# exceção. Nenhum nó de áudio autônomo existe aqui: sem pesos, sem grammar.
+root      ::= "{" ws "\"veredito\"" ws ":" ws veredito ws "," ws "\"vae_audio\"" ws ":" ws vaeaudio ws "," ws "\"proj\"" ws ":" ws proj ws "," ws "\"fps\"" ws ":" ws fps ws "," ws "\"isolados\"" ws ":" ws isolados ws "," ws "\"motivo\"" ws ":" ws str ws "}" ws
+veredito  ::= "\"acoplado_ao_video\"" | "\"recusa_escopo\"" | "\"envelope_incompleto\""
+vaeaudio  ::= "\"minimax_h3_audio_vae_fp32.safetensors\""
+proj      ::= "\"mmh3-4b-ClipProj-celeb-mlp.safetensors\"" | "\"mmh3-4b-ClipProj-v3.1.safetensors\"" | "\"nenhum\""
+fps       ::= digit+
+digit     ::= [0-9]
+isolados  ::= "[" ws (str (ws "," ws str)*)? ws "]"
+str       ::= "\"" strchar* "\""
+strchar   ::= [^"\\] | "\\" esc
+esc       ::= [\\"nrt]
+ws        ::= [ \t\n\r]*

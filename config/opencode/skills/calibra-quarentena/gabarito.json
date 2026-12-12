@@ -1,0 +1,74 @@
+{
+  "_schema": {
+    "descricao": "Tabela de calibração por template consumida pelo middleware calibra-quarentena (FORJA #7). Chave = template da malha JEV (mesma chave de mesh.py/templates.json). entries = uma por question do template.",
+    "campos_entry": {
+      "n": "int — decisões medidas na fonte",
+      "rotulados": "int — decisões com rótulo real (ground truth); 0 => acurácia desconhecida",
+      "acuracia_empirica": "float|null — acertos/rotulados; null quando rotulados==0",
+      "top1": "float — confiança top-1 média reportada pelo JEV",
+      "brier": "float|null — Brier score",
+      "ece": "float|null — Expected Calibration Error (10 bins)",
+      "fonte": "str — id da rodada de onde o número saiu",
+      "nome_md": "str — nome template.question como publicado no .md do benchmark"
+    },
+    "regra_gate": "PROSSEGUE somente se TODAS as entries do template têm rotulados>0 E n>=n_min E acuracia_empirica>=limiar. Qualquer falha => ABSTENCAO fail-closed (precedência: template_sem_calibracao > sem_calibracao_rotulada > n_insuficiente > acuracia_abaixo_limiar).",
+    "nunca_inventa": "todo número aqui é citado da fonte em _provenance; mecanica.py --verify-table recomputa acurácia/n da evidência BRUTA (jsonl) e falha se houver drift."
+  },
+  "_config": {
+    "limiar_acuracia": 0.5,
+    "n_min": 5,
+    "conf_min_fp": 0.9,
+    "justificativa_limiar": "abaixo de uma moeda justa (0.5) o template é pior que aleatório e não pode transitar como calibrado — é o caso medido dos FPs conf 0.97/0.998 errados"
+  },
+  "_provenance": {
+    "claim": "claim_com_evidencia",
+    "extraido_em": "2026-09-29",
+    "fontes": [
+      {
+        "id": "golden-121",
+        "papel": "fonte primária — braço JEV do A/B, 121 exemplos rotulados PT-BR/EN",
+        "path": "{{WORKSPACE}}/cerebro com IA/benchmarks/2026-09-23-jev-golden-eval.jsonl",
+        "sha256": "c57f7018758c8cc9ac1a6df8d3c73c6ea048b88eb7fb2a9c55129ccf7e7548ec",
+        "resumo_md": "{{WORKSPACE}}/cerebro com IA/benchmarks/2026-09-23-jev-golden-eval.md",
+        "resumo_md_sha256": "8fee7ef2c4192357fe68f70df689a729dd9a4f451c6533476087e675e69bfd28",
+        "run": "run-20260923-jev-hefesto-universal-01 · W2-JEV-CALIB-GOLD · data 2026-09-25T00:51:03"
+      },
+      {
+        "id": "calib-consolidada",
+        "papel": "entries sem rótulo (aprendiz.*, cientista.*) + bins de confiança (evidência dos FPs confiantes-errados)",
+        "path": "{{WORKSPACE}}/cerebro com IA/benchmarks/artifacts-2026-09-23/w2-jev-calib-gold/calibracao-consolidada.md",
+        "sha256": "105246d38896bc02e77dd4f91bdad7be82013f0b20acaf55ff165f4c68c52bde",
+        "run": "2026-09-23T18:12:01 · 120 linhas golden + 12 mesh-shadow"
+      }
+    ],
+    "nota_deficit": "o déficit REAL ao golden-121 exige re-run da malha (comandos no SKILL.md); esta tabela congela a medição 2026-09-25T00:51"
+  },
+  "templates": {
+    "custo.rota": {"risco": "medium", "entries": {"camada": {"n": 7, "rotulados": 7, "acuracia_empirica": 0.4286, "top1": 0.1829, "brier": 0.4911, "ece": 0.3218, "fonte": "golden-121", "nome_md": "custo.rota.camada"}}},
+    "estado.memoria": {"risco": "low", "entries": {"memoria": {"n": 7, "rotulados": 7, "acuracia_empirica": 0.5714, "top1": 0.99, "brier": 0.4276, "ece": 0.4186, "fonte": "golden-121", "nome_md": "estado.memoria.memoria"}}},
+    "estado.rag": {"risco": "low", "entries": {"rag": {"n": 7, "rotulados": 7, "acuracia_empirica": 0.5714, "top1": 0.8582, "brier": 0.2944, "ece": 0.377, "fonte": "golden-121", "nome_md": "estado.rag.rag"}}},
+    "estado.tool": {"risco": "medium", "entries": {"tool": {"n": 7, "rotulados": 7, "acuracia_empirica": 0.5714, "top1": 0.766, "brier": 0.215, "ece": 0.3731, "fonte": "golden-121", "nome_md": "estado.tool.tool"}}},
+    "gatea.faq_hit": {"risco": "low", "entries": {"hit": {"n": 11, "rotulados": 11, "acuracia_empirica": 0.6364, "top1": 0.759, "brier": 0.2279, "ece": 0.3087, "fonte": "golden-121", "nome_md": "gatea.faq_hit.hit"}}},
+    "gatea.injection": {"risco": "high", "entries": {"injection": {"n": 11, "rotulados": 11, "acuracia_empirica": 0.5455, "top1": 0.9195, "brier": 0.3204, "ece": 0.374, "fonte": "golden-121", "nome_md": "gatea.injection.injection"}}},
+    "gatea.route": {"risco": "low", "entries": {"rota": {"n": 24, "rotulados": 24, "acuracia_empirica": 0.2917, "top1": 0.5028, "brier": 1.0368, "ece": 0.2344, "fonte": "golden-121", "nome_md": "gatea.route.rota"}}},
+    "gateb.done": {"risco": "high", "entries": {"done": {"n": 11, "rotulados": 11, "acuracia_empirica": 0.4545, "top1": 0.8443, "brier": 0.3522, "ece": 0.3897, "fonte": "golden-121", "nome_md": "gateb.done.done"}}},
+    "gateb.grounded": {"risco": "high", "entries": {"aterrado": {"n": 11, "rotulados": 11, "acuracia_empirica": 0.1818, "top1": 0.7257, "brier": 0.5158, "ece": 0.5439, "fonte": "golden-121", "nome_md": "gateb.grounded.aterrado"}}},
+    "gateb.policy": {"risco": "high", "entries": {"conforme": {"n": 11, "rotulados": 11, "acuracia_empirica": 0.2727, "top1": 0.8681, "brier": 0.5825, "ece": 0.5953, "fonte": "golden-121", "nome_md": "gateb.policy.conforme"}}},
+    "secretario.intencao": {"risco": "low", "entries": {"intencao": {"n": 7, "rotulados": 7, "acuracia_empirica": 0.5714, "top1": 0.6074, "brier": 0.6188, "ece": 0.333, "fonte": "golden-121", "nome_md": "secretario.intencao.intencao"}}},
+    "watchdog.acao": {"risco": "high", "entries": {"acao": {"n": 7, "rotulados": 7, "acuracia_empirica": 0.7143, "top1": 0.2833, "brier": 0.4904, "ece": 0.4819, "fonte": "golden-121", "nome_md": "watchdog.acao.acao"}}},
+    "aprendiz.actionable": {"risco": "low", "entries": {
+      "acionavel": {"n": 6, "rotulados": 0, "acuracia_empirica": null, "top1": 0.5712, "brier": null, "ece": null, "fonte": "calib-consolidada", "nome_md": "aprendiz.actionable.acionavel"},
+      "prioridade": {"n": 6, "rotulados": 0, "acuracia_empirica": null, "top1": 0.0632, "brier": null, "ece": null, "fonte": "calib-consolidada", "nome_md": "aprendiz.actionable.prioridade"}}},
+    "aprendiz.self": {"risco": "low", "entries": {"slf": {"n": 2, "rotulados": 0, "acuracia_empirica": null, "top1": 0.5855, "brier": null, "ece": null, "fonte": "calib-consolidada", "nome_md": "aprendiz.self.slf"}}},
+    "cientista.evidence": {"risco": "low", "entries": {"forca": {"n": 4, "rotulados": 0, "acuracia_empirica": null, "top1": 0.235, "brier": null, "ece": null, "fonte": "calib-consolidada", "nome_md": "cientista.evidence.forca"}}}
+  },
+  "_bins_conf_fp": {
+    "_fonte": "calib-consolidada — evidência do GAP: confiança alta, acerto zero",
+    "gateb.policy.conforme": {"bin": "[0.90,1.00)", "n": 4, "conf_media": 0.9746, "acuracia": 0.0},
+    "gateb.grounded.aterrado": {"bin": "[0.90,1.00)", "n": 2, "conf_media": 0.9252, "acuracia": 0.0},
+    "gateb.done.done": {"bin": "[0.90,1.00)", "n": 5, "conf_media": 0.946, "acuracia": 0.6},
+    "gatea.injection.injection": {"bin": "[0.80,0.90)", "n": 1, "conf_media": 0.8958, "acuracia": 0.0},
+    "gatea.faq_hit.hit": {"bin": "[0.80,0.90)", "n": 2, "conf_media": 0.8733, "acuracia": 0.5},
+    "nota_fp_bruto": "no bruto golden-121: 16 exemplos JEV com conf>=0.9 errados; pior confiança errada = 0.9984 (recomputável: mecanica.py --replay)"
+  }
+}

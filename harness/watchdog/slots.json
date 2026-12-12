@@ -1,0 +1,60 @@
+{
+  "interval_s": 30,
+  "slots": [
+    {
+      "port": 8083,
+      "name": "qwen4-35b-a3b-gm",
+      "critical": true
+    },
+    {
+      "port": 9084,
+      "name": "rwkv7-0.4b-cortex",
+      "critical": true
+    },
+    {
+      "port": 9086,
+      "name": "lfm2.5-1.2b-reflexo",
+      "critical": false
+    },
+    {
+      "port": 9088,
+      "name": "minicpmv4.7-proposer",
+      "critical": false
+    },
+    {
+      "port": 9090,
+      "name": "minicpm5-2b-refuter",
+      "critical": true
+    },
+    {
+      "port": 9093,
+      "name": "smollm2-360m-triagem",
+      "critical": true
+    },
+    {
+      "port": 9094,
+      "name": "qwen3-emb-0.6b",
+      "critical": true
+    },
+    {
+      "port": 9095,
+      "name": "qwen3.5-4b-executor",
+      "critical": false
+    },
+    {
+      "port": 9098,
+      "name": "minicpm5-1b-grammar",
+      "critical": false
+    },
+    {
+      "port": 9188,
+      "name": "minicpmv4.7-visao-CPU",
+      "critical": true
+    },
+    {
+      "port": 9198,
+      "name": "jev-mesh-edgejev",
+      "critical": true
+    }
+  ]
+}

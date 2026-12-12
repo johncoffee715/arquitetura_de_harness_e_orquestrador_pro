@@ -1,0 +1,10 @@
+root ::= "{" ws "\"schema\":" ws string "," ws "\"fase\":" ws int "," ws "\"mutou_config\":" ws bool "," ws "\"ok\":" ws bool "," ws "\"arquivos\":" ws arr_str "," ws "\"resumo\":" ws resumo "," ws "\"achados\":" ws arr_achado "," ws "\"kronjob\":" ws string "," ws "\"erro\":" ws (string | "null") "}"
+resumo ::= "{" ws "\"critica\":" ws int "," ws "\"alta\":" ws int "," ws "\"media\":" ws int "," ws "\"baixa\":" ws int "," ws "\"total\":" ws int "}"
+achado ::= "{" ws "\"id\":" ws string "," ws "\"regra\":" ws string "," ws "\"severidade\":" ws sev "," ws "\"arquivo\":" ws string "," ws "\"linha\":" ws int "," ws "\"evidencia\":" ws string "," ws "\"proposta_fix\":" ws string "}"
+sev ::= "\"critica\"" | "\"alta\"" | "\"media\"" | "\"baixa\""
+arr_str ::= "[" ws (string (ws "," ws string)*)? ws "]"
+arr_achado ::= "[" ws (achado (ws "," ws achado)*)? ws "]"
+string ::= "\"" ([^"\\] | "\\" .)* "\""
+int ::= "-"? [0-9]+
+bool ::= "true" | "false"
+ws ::= [ \t\n]*

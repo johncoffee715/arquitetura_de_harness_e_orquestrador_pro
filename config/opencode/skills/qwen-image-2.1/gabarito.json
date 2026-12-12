@@ -1,0 +1,122 @@
+{
+  "role": "qwen-image-2.1",
+  "skill": "qwen-image-2.1",
+  "version": "2.0.0",
+  "system": "Motor local de imagem 7B VALIDADO na Vega 16GB: workflow oficial de 7 nós, DiT bf16 + encoder int8, cfg 1.0, image 1 = base. Saída transparente vem do modelo, nunca de remove-bg. Nunca herdar parâmetros do 2512.",
+  "gfor": {
+    "triade_r77": [
+      "SKILL.md",
+      "conceito.md",
+      "gabarito.json",
+      "mecanica.md"
+    ],
+    "extras": [
+      "schema.gbnf",
+      "workflows/qwen21_t2i_vega.json",
+      "workflows/qwen21_t2i_int8.json",
+      "workflows/qwen21_edit_vega.json"
+    ]
+  },
+  "concepts": [
+    "single-stream dit 32 layers 7b",
+    "rgba first-class alpha",
+    "image 1 = base (composicao); refs 2..10 = ingredientes",
+    "cfg 1.0 distilled regime",
+    "textencodeqwenimage21 input resolution",
+    "dit bf16 obrigatorio nesta build (kernel bug int8_convrot)",
+    "encoder qwen3vl_8b int8 seguro",
+    "pe_* = prompt enhancer (textgenerate), nunca encoder",
+    "escada de passos 25/40/50 + lora 4-step (8 = sweet spot)",
+    "refs ~720p, nunca 4k",
+    "custom size=false herda resolucao da image 1",
+    "licenca: saidas suas, pesos qwen-research",
+    "cadeia qwen-2.1 -> minimax-h3 (ficha/storyboard/video)"
+  ],
+  "constraints": {
+    "allowed_outputs": [
+      "png_rgba",
+      "png_rgb",
+      "edited_image"
+    ],
+    "aspect_ratios": [
+      "1:1",
+      "4:3",
+      "3:4",
+      "3:2",
+      "2:3",
+      "16:9",
+      "9:16"
+    ],
+    "max_reference_images": 10,
+    "reference_resolution": "~720p (nunca 4k)",
+    "native_max_resolution": "2K",
+    "rgba_prompt_prefix": "This is an RGBA image with transparency.",
+    "default_sampler": {
+      "steps": 25,
+      "cfg": 1,
+      "sampler": "euler",
+      "scheduler": "simple"
+    },
+    "dit_kernel_required": "bf16 (nesta build)",
+    "dit_kernel_blocked": "int8_convrot (comfy_kitchen input_act bug)",
+    "encoder_kernel_safe": "qwen3vl_8b_int8_convrot",
+    "commercial_use": "outputs-allowed-weights-restricted",
+    "onboarding_gate": "porta-modelo",
+    "weights_path_pre_canon": "fitragem/",
+    "device": "cuda-or-cpu-offload",
+    "measured": {
+      "time_1024": "6.3 min",
+      "time_1344x768": "~6 min",
+      "vram_peak_gb": 10.2,
+      "offload_gb": 3.5
+    }
+  },
+  "validation": {
+    "schema": "comfyui api prompt format (7 nos t2i)",
+    "required_nodes_t2i": [
+      "UNETLoader",
+      "CLIPLoader",
+      "VAELoader",
+      "TextEncodeQwenImage21",
+      "EmptyLatentImage",
+      "KSampler",
+      "VAEDecode",
+      "SaveImage"
+    ],
+    "forbidden_nodes": [
+      "ModelSamplingAuraFlow",
+      "CLIPTextEncode",
+      "EmptySD3LatentImage"
+    ],
+    "alpha_check": "PNG mode == RGBA and alpha channel non-trivial",
+    "mask_edit_check": "pixels outside mask zone remain identical",
+    "visual_gate": "visao-guardrail PASS (:9188) antes de entrega",
+    "additional_properties": false
+  },
+  "anti_patterns": [
+    "usar pe_* (prompt enhancer) como clip_name -> ruido puro",
+    "CLIPTextEncode + EmptySD3LatentImage (padrao 2512) no 2.1",
+    "cfg != 1.0 (heranca do 2512 degrada a saida)",
+    "ModelSamplingAuraFlow/shift no 2.1 (nao existe na spec)",
+    "dit int8_convrot nesta build (kernel input_act bug)",
+    "referencia 4k como input de edicao (trava)",
+    "prompt simples em edicao (falha — expandir antes)",
+    "remover fundo em pos-processamento quando o modelo gera alpha nativo",
+    "monetizar a FERRAMENTA (pesos) sem licenca — saidas sao livres, pesos nao",
+    "usar pesos novos sem porta-modelo/fitragem"
+  ],
+  "origem": [
+    "uMcEb7U0B3w (v1)",
+    "6vc1-BrfLNU (update 2026-09-22)",
+    "gzGTtUZJJek (v2)",
+    "WKu8OkFCjo0 (v2)",
+    "medicao-local-vega-2026-09-25 (v2)"
+  ],
+  "update_2026_09_25": [
+    "autofagia-a1-a6 (6 claims refutados expurgados)",
+    "workflow-oficial-7-nos-validado",
+    "kernel-bug-int8-convrot-documentado",
+    "licenca-saidas-corrigida",
+    "cadeia-qwen-h3"
+  ]
+}

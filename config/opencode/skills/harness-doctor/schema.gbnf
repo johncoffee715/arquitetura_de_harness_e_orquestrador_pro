@@ -1,0 +1,30 @@
+# harness-doctor — envelope do pre-voo (dialeto GBNF do llama.cpp)
+# Quarteto R85: toda saida de mecanica.py DEVE casar 100% com `root`
+# (self-check fail-closed no CLI; saida fora da gramatica => exit 3).
+# Compilado pelo mini-compilador Thompson-NFA IMPORTADO de h3-cost-gate (R2).
+# Strings sao ASCII puro (sem escapes \uXXXX): chars exclui \x00-\x1F, " e \.
+root ::= "{" ws "\"veredito\"" ws ":" ws veredito "," ws "\"duracao_ms\"" ws ":" ws number "," ws "\"skills_dir\"" ws ":" ws string "," ws "\"skills_total\"" ws ":" ws number "," ws "\"skills_ignitas\"" ws ":" ws number "," ws "\"por_skill\"" ws ":" ws skill-array "," ws "\"portas\"" ws ":" ws porta-array "," ws "\"paths\"" ws ":" ws path-array "," ws "\"comfyui\"" ws ":" ws comfyui "," ws "\"alertas\"" ws ":" ws str-array "," ws "\"problemas_globais\"" ws ":" ws str-array "," ws "\"ritos_input\"" ws ":" ws string "," ws "\"motivo\"" ws ":" ws string ws "}" ws
+veredito ::= "\"PASS\"" | "\"FAIL\"" | "\"PASS_COM_ALERTAS\""
+str-array ::= "[" ws "]" | "[" ws string (ws "," ws string)* ws "]"
+skill-array ::= "[" ws "]" | "[" ws skill (ws "," ws skill)* ws "]"
+skill ::= "{" ws "\"skill\"" ws ":" ws string "," ws "\"falta\"" ws ":" ws str-array "," ws "\"problemas\"" ws ":" ws str-array ws "}"
+porta-array ::= "[" ws "]" | "[" ws porta (ws "," ws porta)* ws "]"
+# DECRETO DO DONO 17/10: cada porta carrega seu `modo`.
+#   sempre_on -> o dono decretou que tem de estar de pe; morta = FALHA
+#   on_demand -> invocada conforme regra; morta = estado esperado
+#   retirada  -> DESCOMISSIONADA por decisao do dono; morta = estado CORRETO
+# Sem este campo o doctor tratava as duas como iguais, e "quebrou" era
+# indistinguivel de "nunca deveria estar ligada".
+porta ::= "{" ws "\"porta\"" ws ":" ws number "," ws "\"servico\"" ws ":" ws string "," ws "\"viva\"" ws ":" ws boolean "," ws "\"modo\"" ws ":" ws modo "," ws "\"ms\"" ws ":" ws number ws "}"
+modo ::= "\"sempre_on\"" | "\"on_demand\"" | "\"retirada\""
+path-array ::= "[" ws "]" | "[" ws path (ws "," ws path)* ws "]"
+path ::= "{" ws "\"path\"" ws ":" ws string "," ws "\"existe\"" ws ":" ws boolean ws "}"
+comfyui ::= "{" ws "\"estado\"" ws ":" ws string "," ws "\"versao\"" ws ":" ws (string | null) "," ws "\"piso_h3\"" ws ":" ws string "," ws "\"versao_ok\"" ws ":" ws (boolean | null) ws "}"
+boolean ::= "true" | "false"
+null ::= "null"
+string ::= "\"" chars "\""
+chars ::= ( [^"\\\x00-\x1F] | "\\" esc )*
+esc ::= ["\\/bfnrt]
+number ::= "-"? [0-9]+ ("." [0-9]+)?
+ws ::= [ \t\n]*
+

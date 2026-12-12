@@ -1,0 +1,103 @@
+{
+  "feature": "comfy-explicador",
+  "version": "1.0.0",
+  "descricao": "Explica nodes e gargalos de um workflow ComfyUI (API-format: dict plano id->{class_type,inputs}) contra o object_info VIVO de :8189 (canon comfy-truth), sem LLM, sem render e read-only. Gate de ambiguidade OBRIGATORIO: no fora do object_info, campo faltando, link pendurado ou workflow ambiguo => item NAO_VERIFICADO, nunca inventado; envelope com campo ausente => veredito REJEITADO sem excecao. Gargalos por classe (sampling/vae/clip/atencao/refinador/resolucao) sao INFERENCIA deterministica por classe/parametro, NAO medicao de runtime.",
+  "mecanismo": {
+    "subcomandos": ["--workflow <path> [--url --timeout] (analisa e emite 1 linha JSON auto-gateada)", "--selftest (TDD em fixture /tmp/opencode; ComfyUI real NUNCA tocado)"],
+    "fontes_de_verdade": [
+      "object_info vivo via IMPORT comfy-truth._consultar_object_info_full (GET /object_info + GET /system_stats, read-only, timeout) — R2, nunca duplicado",
+      "arquivo do workflow em API-format (dict plano) — ground truth da casa: workflows/comfyui/h3-hybrid-gguf-q2k.json"
+    ],
+    "imports_R2": [
+      "skills/h3-cost-gate/mecanica.py::compilar_grammar (mini-compilador GBNF Thompson-NFA, unico global)",
+      "skills/comfy-truth/mecanica.py::_consultar_object_info_full (object_info vivo, canon: object_info+log = unica verdade)"
+    ],
+    "gate_de_ambiguidade": "razoes de NAO_VERIFICADO por item (compostas na nota, todas nomeadas): valor nao objeto; campo class_type ausente/invalido; campo inputs ausente/invalido; links para id(s) inexistente(s); classe fora do object_info vivo; object_info UNREACHABLE. Envelope: sem class_type em qualquer no => formato nao_reconhecido => REJEITADO; nodes:lista => formato ui => REJEITADO com dica de conversao; JSON ilegivel => REJEITADO",
+    "determinismo": "tabela de papeis por regex (ordem fixa; classe fora da tabela => papel 'outro', sem invencao); gargalos por limiares fixos (steps>=25, frames>60, w*h>=500000 px, prompt>2000 chars); saida byte-identica por rodada (exceto ms de rede)"
+  },
+  "allow": {
+    "tools": ["read", "glob", "grep", "shell", "write (somente no proprio dir em pending_review)"],
+    "paths": [
+      "programas de apoio/opencode/config/opencode/skills/comfy-explicador/** (quarteto — unica escrita da skill; canonizada 2026-10-09)",
+      "/tmp/opencode/comfy-explicador-* (fixtures do selftest e evidencia)",
+      "skills/h3-cost-gate/mecanica.py (importlib, R2 — compilador GBNF)",
+      "skills/comfy-truth/mecanica.py (importlib, R2 — object_info vivo)",
+      "cerebro com IA/workflows/comfyui/*.json (READ-ONLY exemplar de API-format)"
+    ],
+    "apis": ["GET {url}/object_info e GET {url}/system_stats via import comfy-truth (read-only, timeout<=4s, teto de orcamento 9s)"],
+    "formats": ["json 1 linha ASCII auto-gateada contra schema.gbnf (violacao => exit 3)"],
+    "sampling": "sem LLM — stdlib pura (re/json/argparse/importlib/unicodedata/http.server so no selftest); veredito reproduzivel"
+  },
+  "deny": {
+    "tools": ["browser", "webfetch", "edit"],
+    "paths": [
+      "skills de TERCEIROS — mutacao SOMENTE no proprio dir comfy-explicador; demais skills do catalogo sao read-only (R91)",
+      "ConfyUI-vega/** e qualquer arquivo do servidor ComfyUI"
+    ],
+    "padroes": [
+      "NENHUM POST/PUT ao ComfyUI (/prompt, /queue, /interrupt, /free) — o explicador JAMAIS submete render",
+      "NUNCA inventar classe/papel/parametro ausente — item NAO_VERIFICADO com nota nomeando a razao",
+      "NUNCA citar os numeros do cloud do video (25 passos/90 frames/768x1024) como medida da casa — sao claim de terceiro",
+      "NUNCA recomendar modelo por nome ('Crea 2 Turbo', 'Aimos de Turbo' = garble/insulto ASR; recomendacao e opiniao, nao mediacao)",
+      "selftest NUNCA toca o ComfyUI real (:8189) — so fixture http.server efemero em 127.0.0.1"
+    ]
+  },
+  "casos": [
+    {
+      "id": "f1-classe-fora-e-link-pendurado",
+      "fonte": "video RarmR8C9mr8 L99-102 (agente oficial executou na ambiguidade sem perguntar; delta D3) + L35-36 (explica classe e o que o no recebe)",
+      "entrada": "fixture wf_ok.json (9 nos: 7 validos, 1 classe fora do object_info, 1 link para id 77 inexistente) contra fixture OI",
+      "esperado": "veredito COM_NAO_VERIFICADOS; nos 8 e 9 NAO_VERIFICADO com notas nomeando 'classe fora do object_info vivo' e 'links para id(s) inexistente(s): 77'; KSampler VERIFICADO com entradas_ligadas=[model,positive,negative,latent_image]; gargalos sampling/steps_25_ou_mais e resolucao/geometria; VAEDecode sem video longo NAO gera sinal vae"
+    },
+    {
+      "id": "f2-object_info-unreachable",
+      "fonte": "canon comfy-truth ('desligado => UNREACHABLE, zero invencao') + packet W4b contrato fail-closed",
+      "entrada": "url http://127.0.0.1:1 (porta fechada)",
+      "esperado": "veredito REJEITADO; comfyui.estado UNREACHABLE; todos os nos NAO_VERIFICADO com nota 'object_info UNREACHABLE'; exit 1"
+    },
+    {
+      "id": "f3-formato-ui-rejeita",
+      "fonte": "contrato API-format do packet (dict plano id->{class_type,inputs}); ground truth workflows/comfyui/h3-hybrid-gguf-q2k.json",
+      "entrada": "fixture {\"nodes\": [], \"links\": []} (formato UI)",
+      "esperado": "veredito REJEITADO, formato 'ui', motivo com dica 'exportar API-format'"
+    },
+    {
+      "id": "f4-envelope-sem-class-type",
+      "fonte": "packet W4b: 'envelope com campo ausente => veredito negativo sem excecao'",
+      "entrada": "fixture {\"a\": {\"inputs\": {}}, \"b\": 2}",
+      "esperado": "veredito REJEITADO, formato 'nao_reconhecido'"
+    },
+    {
+      "id": "f5-json-invalido",
+      "fonte": "fail-closed basico da casa (h3-cost-gate exit 2 em input ruim)",
+      "entrada": "arquivo '{ nao e json'",
+      "esperado": "veredito REJEITADO, nos=[], motivo com o erro de leitura"
+    },
+    {
+      "id": "f6-bateria-de-gargalos",
+      "fonte": "L843-851 (sampling domina), L862-866 (refinador a toa), L883-888 (steps 25->15/18), L900-908 (frames/resolucao/modelo leve) + comfyui-jev OOM 2/OOM 3 + aprimoro-video (VAEDecodeTiled canon)",
+      "entrada": "fixture com WanImageToVideo length=97, ModelAttentionBackend, PromptExpander, CLIPTextEncode de 2501 chars, VAEDecode nao-tiled",
+      "esperado": "gargalos contendo sampling/frames_60_ou_mais, atencao/backend_override_presente, refinador/llm_de_refine_no_grafo, clip/prompt_maior_2000_chars, vae/vae_decode_sem_tiled_em_video"
+    },
+    {
+      "id": "f7-workflow-limpo-ok",
+      "fonte": "contrato: veredito OK quando tudo verificado e zero sinais",
+      "entrada": "fixture 5 nos validos, steps=15, 512x512",
+      "esperado": "veredito OK, gargalos=[], nao_verificados=0, exit 0"
+    },
+    {
+      "id": "f8-determinismo-e-read-only",
+      "fonte": "R34/R29 (veredito reproduzivel) + contrato read-only do packet",
+      "entrada": "2 rodadas do mesmo fixture + registro de metodos HTTP do handler",
+      "esperado": "saidas byte-identicas (exceto comfyui.ms); handler so recebeu GET"
+    }
+  ],
+  "provenance": {
+    "S_ca_fonte": "video youtube/RarmR8C9mr8 (raw/2026-10-02-mix-universal/RarmR8C9mr8.txt, 167 cues) + delta cerebro com IA/aprendizados/2026-10-02_yt-RarmR8C9mr8.md (D1/D2/D3/D5)",
+    "triagem": "2026-10-02_mix-universal-triage-jev.md candidato 2 (C2): rota rapido 0,89 / conf 0,64 / urgencia TRUE 1,00 — 'extensao comfyui-mcp+comfy-truth; gate de ambiguidade obrigatorio'",
+    "alavancas_de_gargalo": {"fonte": "video L843-914 (agente oficial confirma 1:1 as alavancas do comfyui-jev) + skills comfyui-jev/aprimoro-video/aprimoro-imagem/h3-clipproj-fita (doutrinas medidas da casa)", "status": "inferencia deterministica por classe/parametro — NAO medicao de runtime"},
+    "gate_de_ambiguidade": {"fonte": "video L99-102 ('ele so seguiu como se eu tivesse aprovado... deveria perguntar') + delta D3 [S-ca]", "status": "requisito nao-negociavel do packet W4b"},
+    "compilador_gbnf": {"fonte": "skills/h3-cost-gate/mecanica.py (importlib R2 — padrao ponte-delta-skill/harness-doctor)"},
+    "object_info_vivo": {"fonte": "skills/comfy-truth/mecanica.py::_consultar_object_info_full (importlib R2; canon FORJA #2: object_info+log = unica verdade)"}
+  }
+}

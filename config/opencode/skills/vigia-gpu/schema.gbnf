@@ -1,0 +1,37 @@
+# vigia-gpu — schema.gbnf do envelope de alerta GPU (dialeto GBNF do llama.cpp)
+# Quarteto R85: toda linha DEVE casar 100% com `root` (emit() auto-gateia;
+# linha fora da gramática => exit 3, NADA escrito).
+# Compilado pelo mini-compilador Thompson-NFA IMPORTADO de h3-cost-gate (R2).
+# Envelope canônico: {ts, origem, tipo, perfil, alertas[], veredito, payload?, run_id?}
+# Profundidade do payload: 3 níveis de objeto dentro de payload (medido:
+# evidence→hwmon→temp_edge_c e donos[]→{pid,proc,papel,...}).
+# Não-recursivo por design do compilador da casa.
+root ::= "{" ws "\"ts\"" ws ":" ws string ws "," ws "\"origem\"" ws ":" ws string ws "," ws "\"tipo\"" ws ":" ws string ws "," ws "\"perfil\"" ws ":" ws string ws "," ws "\"alertas\"" ws ":" ws arr-alerta ws "," ws "\"veredito\"" ws ":" ws string ws opts ws "}"
+opts ::= (ws "," ws campo)*
+campo ::= "\"payload\"" ws ":" ws obj-payload | "\"run_id\"" ws ":" ws string
+
+arr-alerta ::= "[" ws "]" | "[" ws obj-alerta ws (ws "," ws obj-alerta)* ws "]"
+obj-alerta ::= "{" ws "}" | "{" ws par-alerta ws (ws "," ws par-alerta)* ws "}"
+par-alerta ::= string ws ":" ws valor-alerta
+valor-alerta ::= string | number | bool | null
+
+obj-payload ::= "{" ws "}" | "{" ws par-payload ws (ws "," ws par-payload)* ws "}"
+par-payload ::= string ws ":" ws valor-payload
+valor-payload ::= obj-payload2 | arr-obj2 | arr-prim | string | number | bool | null
+obj-payload2 ::= "{" ws "}" | "{" ws par-payload2 ws (ws "," ws par-payload2)* ws "}"
+par-payload2 ::= string ws ":" ws valor-payload2
+valor-payload2 ::= obj-payload3 | arr-prim | string | number | bool | null
+obj-payload3 ::= "{" ws "}" | "{" ws par-payload3 ws (ws "," ws par-payload3)* ws "}"
+par-payload3 ::= string ws ":" ws prim
+arr-obj2 ::= "[" ws "]" | "[" ws obj-payload2 ws (ws "," ws obj-payload2)* ws "]"
+arr-prim ::= "[" ws "]" | "[" ws prim ws (ws "," ws prim)* ws "]"
+
+bool ::= "true" | "false"
+null ::= "null"
+string ::= "\"" chars "\""
+chars ::= ( [^"\\\x00-\x1F] | "\\" esc )*
+esc ::= ["\\/bfnrt] | "u" hex4
+hex4 ::= [0-9a-fA-F] [0-9a-fA-F] [0-9a-fA-F] [0-9a-fA-F]
+number ::= "-"? [0-9]+ ("." [0-9]+)? (("e" | "E") ("+" | "-")? [0-9]+)?
+prim ::= string | number | bool | null
+ws ::= [ \t\n]*

@@ -1,0 +1,179 @@
+{
+  "skill": "aprimoro-audio",
+  "versao": "1.0.0",
+  "data": "2026-09-26",
+  "origem": "forja executor-f4, task 'QUARTO DE QUARTETOS — aprimorar output de AUDIO'",
+  "fonte_verificacao": "ComfyUI 127.0.0.1:8189 /object_info ao vivo 2026-09-26; prova empírica do acoplamento: video-local/workflows/minimax_h3_r2v_vega.json (VAEDecodeAudio.samples <- SamplerCustomAdvanced:0 — o MESMO latent do vídeo); tamanhos medidos com stat",
+  "quarteto_r85": [
+    "SKILL.md",
+    "gabarito.json",
+    "mecanica.py",
+    "schema.gbnf"
+  ],
+  "recusa_de_escopo": "esta skill NAO e um gerador de audio autonomo. E a trilha de um render de video H3. Audio no H3 e CONDICIONAL ao video: o MESMO unet gera video E audio no mesmo latent.",
+  "prova_empirica": "minimax_h3_r2v_vega.json, no 121: VAEDecodeAudio(samples=[125:0]) onde 125 e o SamplerCustomAdvanced — a mesma saida 0 que o no 122 (VAEDecode) transforma em frames. Audio e video nascem do MESMO latent amostrado.",
+  "doutrina": [
+    "DOCTRINA DO CRIVO: toda medicao declara a variavel isolada. Numero sem variavel isolada declarada NAO e atribuivel.",
+    "FAIL-CLOSED: envelope com campo faltando => veredito negativo (envelope_incompleto), NUNCA excecao.",
+    "Inventar caminho de audio autonomo seria alucinar capacidade — a skill recusa."
+  ],
+  "veredito": [
+    "acoplado_ao_video",
+    "recusa_escopo",
+    "envelope_incompleto"
+  ],
+  "veredito_fail_closed": "envelope_incompleto",
+  "nos": {
+    "allow": [
+      "VAELoader",
+      "VAEDecodeAudio",
+      "CreateVideo",
+      "SaveVideo"
+    ],
+    "allow_contexto_pai": [
+      "UnetLoaderGGUF",
+      "ClipProjLoader",
+      "MiniMaxH3EasyModelAdapter",
+      "MiniMaxH3Easy",
+      "MiniMaxH3EasyOutput",
+      "RandomNoise",
+      "CFGGuider",
+      "KSamplerSelect",
+      "BasicScheduler",
+      "SamplerCustomAdvanced",
+      "VAEDecode"
+    ],
+    "deny": [
+      "PromptExpander",
+      "PromptPlusPlus",
+      "UltimateSDUpscale",
+      "ImageDetailer"
+    ],
+    "deny_sem_pesos": [
+      "MiniMaxMusic3TextEncode",
+      "EmptyMiniMaxMusic3LatentAudio",
+      "ComfyCloudMiniMaxMusic3TextToAudioNode",
+      "EmptyAudio",
+      "EmptyLatentAudio",
+      "ConditioningStableAudio",
+      "AudioEncoderLoader",
+      "EmptyAceStep1.5LatentAudio",
+      "EmptyYuE2LatentAudio"
+    ],
+    "nota_deny_sem_pesos": "estes nos de audio EXISTEM no /object_info ao vivo (2026-09-26) mas NAO existe NENHUM peso Music3/StableAudio/AceStep/YuE no inventario de pesos. Recusa ate haver pesos — ligar no sem pesos e inventar capacidade."
+  },
+  "mods": {
+    "minimax_h3_audio_vae_fp32.safetensors": {
+      "mb_dec": 605,
+      "status": "PROVADO_COMO_PERNA",
+      "evidencia": "decodifica o latent H3 em waveform — o mesmo latent do video (prova_empirica); carregado no hybrid provado como audio_vae obrigatorio do MiniMaxH3EasyModelAdapter"
+    }
+  },
+  "mods_recusados": {
+    "minimax_music3": "nos Music3 existem ao vivo (MiniMaxMusic3TextEncode, EmptyMiniMaxMusic3LatentAudio) mas NENHUM peso Music3 esta no inventario — text-to-audio autonomo e IMPOSSIVEL hoje",
+    "qualquer_outro": "o unico peso produtor de audio do inventario e o minimax_h3_audio_vae_fp32 (perna do H3). Todo o resto e recusa de escopo."
+  },
+  "proj_de_texto_nao_e_audio": {
+    "esclarecimento": "o ClipProj NAO e componente de audio: projeta embeddings de TEXTO do encoder 4B (krea2) para o espaco 32B que o unet H3 espera — esta no caminho de CONDICIONAMENTO do mesmo unet que gera video E audio juntos. Sem ele, ValueError (aprendido 2026-09-25).",
+    "variantes": {
+      "mmh3-4b-ClipProj-v3.1.safetensors": {
+        "mb_dec": 26,
+        "status": "PROVADO na rota h3-hybrid"
+      },
+      "mmh3-4b-ClipProj-celeb-mlp.safetensors": {
+        "mb_dec": 304,
+        "status": "presente no inventario, SEM mediacao nas rotas provadas"
+      }
+    }
+  },
+  "cenarios": {
+    "trilha_de_video": {
+      "exige": [
+        "acoplamento_ao_render_de_video"
+      ],
+      "proven": "perna de audio provada no minimax_h3_r2v_vega.json (VAEDecodeAudio + CreateVideo.audio) e o audio_vae fp32 e obrigatorio no h3-hybrid provado",
+      "grafo": "PARCIAL — placeholders obrigatorios: <<LATENT_DO_RENDER_DE_VIDEO>> (saida 0 do SamplerCustomAdvanced do pai) e <<FRAMES_DO_RENDER_DE_VIDEO>> (saida 0 do VAEDecode do pai)",
+      "nao_medido": [
+        "qualidade da trilha (sem numero)"
+      ],
+      "variavel_livre": "nenhuma de audio — tudo co-varia com o video",
+      "nota": "o fragmento se monta no grafo do pai substituindo os placeholders"
+    }
+  },
+  "cenarios_recusados": {
+    "musica_autonoma": "recusa_escopo: audio autonomo nao existe com os pesos atuais (sem pesos Music3)",
+    "tts": "recusa_escopo: text-to-audio autonomo nao existe com os pesos atuais (sem pesos Music3 no inventario)",
+    "gerar_audio_solo": "recusa_escopo: idem",
+    "som_de_fundo_livre": "recusa_escopo: idem",
+    "trilha_sem_video": "recusa_escopo: o audio nasce do latent do video — sem video nao ha latent, sem latent nao ha audio"
+  },
+  "pesos_conhecidos_mb_dec": {
+    "minimax_h3_audio_vae_fp32.safetensors": 605,
+    "mmh3-4b-ClipProj-celeb-mlp.safetensors": 304,
+    "mmh3-4b-ClipProj-v3.1.safetensors": 26,
+    "minimax_h3_ref2va_pruned-Q2_K.gguf": 6678,
+    "qwen3-vl-4b-heretic_fp8_e4m3fn.safetensors": 4831,
+    "minimax_h3_video_vae_fp16.safetensors": 5208
+  },
+  "geometria_herdada": {
+    "width": 672,
+    "height": 384,
+    "frames": 72,
+    "origem": "render de video H3 pai (h3-hybrid provado: 360P 16:9, 3s, 24fps) — audio NAO tem geometria propria"
+  },
+  "util_padrao_mb_dec": 13868,
+  "envelope": {
+    "campos_obrigatorios": [
+      "veredito",
+      "vae_audio",
+      "proj",
+      "fps",
+      "isolados",
+      "motivo"
+    ],
+    "ordem_canonica": [
+      "veredito",
+      "vae_audio",
+      "proj",
+      "fps",
+      "isolados",
+      "motivo"
+    ],
+    "tipos": {
+      "veredito": "enum(veredito) — acoplado_ao_video e o UNICO positivo",
+      "vae_audio": "enum([minimax_h3_audio_vae_fp32.safetensors])",
+      "proj": "enum(proj_de_texto_nao_e_audio.variantes + nenhum) — nenhum = rota pai com encoder 32B (sem ClipProj)",
+      "fps": "int 1..120",
+      "isolados": "list[str] — para audio a resposta honesta e []",
+      "motivo": "str nao-vazio"
+    },
+    "fail_closed": "campo faltando / tipo errado / valor fora do allow => veredito envelope_incompleto + motivo, SEM excecao"
+  },
+  "correcoes_por_execucao": {
+    "data": "2026-09-26",
+    "comum": {
+      "armadilha_validacao_estatica": {
+        "premissa": "grafo que passa no /object_info roda",
+        "falso": "verificar assinatura != verificar comportamento",
+        "casos_medidos": [
+          "ClipProjLoader device=cuda:0+mode=resident: assinatura valida, OOM em 83,61 s (util 4.548 MB, offload 2.295 MB)",
+          "LoadImage com path absoluto: assinatura valida, /prompt devolve 400 prompt_outputs_failed_validation (ComfyUI 0.37 restringe ao diretorio de input)"
+        ],
+        "regra": "so um POST /prompt com saida real marca um no como funcional. Ate la, 'validado' significa 'assinatura compila'."
+      },
+      "post_executado": {
+        "metodo": "POST /prompt + poll de /history ate saida != {}",
+        "executor": "harness/tooling/render-recipe.py",
+        "por_que_precisa": "a skill monta o grafo e nao renderiza (por desenho do executor: nao ocupar a GPU do agente pai). Sem executor, 'provado' e afirmacao sem render."
+      }
+    },
+    "audio": {
+      "audio_depende_do_video": {
+        "veredito": "recusa_escopo mantida",
+        "por_que": "audio no H3 e CONDICIONAL ao video: o mesmo unet gera video E audio no mesmo latent. Nao existe gerador de audio autonomo aqui.",
+        "implicacao_da_correcao": "o ClipProjLoader device=cpu tambem vale aqui — a skill de audio herda o encoder do video, entao herda o mesmo OOM."
+      },
+      "herda_de": "aprimoro-video (mesmo bundle h3, mesmo encoder, mesma correcao de device)"
+    }
+  }
+}

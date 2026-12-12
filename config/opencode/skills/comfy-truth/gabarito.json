@@ -1,0 +1,43 @@
+{
+  "feature": "comfy-truth",
+  "version": "1.0.0",
+  "descricao": "Cruzamento fail-closed (<10s) das fontes de verdade do ComfyUI local: object_info vivo (desligado => UNREACHABLE, zero invenção), log do servidor (último boot, via /proc/<pid>/fd/1) e arquivo físico com verificação de truncamento (bytes vs AST parseável vs git diff --stat). Cânon da casa (FORJA #2, newsletter proposta 2): object_info + log são a única verdade; disco, git status, rocm-smi e UI são suspeitos. Saída tipada: {fonte, verdade_confiavel, divergencias[{campo,esperado,medido,fonte_viva}], node_exato}.",
+  "enums": {
+    "fonte": ["object_info+log", "object_info", "log", "NENHUMA"],
+    "estado_object_info": ["VIVA", "UNREACHABLE"],
+    "estado_log": ["PRESENTE", "AUSENTE", "SEM_BOOT"]
+  },
+  "allow": {
+    "tools": ["read", "grep", "glob", "bash(read-only)", "tool-calling"],
+    "paths": [
+      "/proc/<pid>/cmdline",
+      "/proc/<pid>/cwd",
+      "/proc/<pid>/fd/1",
+      "{{WORKSPACE}}/programas de apoio/ConfyUI*/**",
+      "/tmp/opencode/**",
+      "skill:tests/fixtures/**"
+    ],
+    "apis": ["http://127.0.0.1:8189/object_info", "http://127.0.0.1:8189/system_stats"],
+    "formats": ["json", "md", "log", "py"],
+    "sampling": {"temp": 0, "max_tokens": 2048, "nota": "tool determinístico stdlib — o LLM só formata o envelope já medido; sampling congelado"}
+  },
+  "deny": {
+    "tools": ["POST/PUT/DELETE no servidor ComfyUI", "restart ou kill do ComfyUI", "edição de nodes.py ou de qualquer arquivo verificado"],
+    "paths": [
+      "**/.env",
+      "**/*.key",
+      "**/*.pem",
+      "/etc/**",
+      "configs compartilhadas do opencode (opencode.jsonc, AGENTS.md — registro de skill só por snippet no retorno)"
+    ],
+    "behaviors": [
+      "inventar node: object_info morto => UNREACHABLE com n_nodes null, nunca fabrica contagem",
+      "inventar versão ou boot de log",
+      "confiar em git status como prova de conteúdo são (clean compara stat vs index)",
+      "confiar em rocm-smi/UI como fonte de verdade do estado do servidor",
+      "exceder 10s de orçamento",
+      "calar fonte morta: canon incompleto sempre aparece em divergencias",
+      "bloquear render ou mutar o servidor"
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "feature": "comfyui-mcp",
+  "version": "1.0.0",
+  "descricao": "Ponte LLM↔ComfyUI local via MCP: instalar deps, gerar/iterar workflows, run, close.",
+  "allow": {
+    "tools": ["read", "grep", "glob", "shell", "browser", "shelf-mcp(comfyui)"],
+    "paths": [
+      "**/ComfyUI*/**",
+      "**/custom_nodes/**",
+      "**/output/**",
+      "**/models/**"
+    ],
+    "apis": ["http://127.0.0.1:8189/*", "http://localhost:8189/*"],
+    "formats": ["workflow-json", "png", "mp4", "safetensors", "gguf"],
+    "sampling": {"temperature": 0.2, "top_p": 0.9}
+  },
+  "deny": {
+    "tools": ["rm -rf", "escrita fora de output/ sem pedido"],
+    "paths": ["**/.env", "**/*.key", "**/*.pem", "**/vae/*.safetensors (deleção)", "~/.ssh/**"],
+    "apis": ["https://* (upload de pesos/output)", "http://* (upload)"],
+    "actions": ["edicao de imagem final fora do pedido", "deleção de modelos existentes"]
+  }
+}

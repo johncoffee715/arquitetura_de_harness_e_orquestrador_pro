@@ -1,0 +1,46 @@
+{
+  "feature": "h3-clipproj-fita",
+  "version": "1.0.0",
+  "descricao": "FITA 1-shot MEDIR→MUDAR da rota H3 via ClipProj+TE 4B (FORJA #1, newsletter semanal 22-29/set, proposta 1). O GAP: a rota validada por TERCEIRO em NVIDIA 8GB/35min (Qwen3-VL-4B heretic + ClipProj mmh3-4b-ClipProj-v3.1 krea2 — nota 25/09) NUNCA foi medida na Vega Pro VII 16GB; o 'beco' n=3 só mediu Q2_K/int8/w4a8 (nota 27/09) — 'inválido' vale pras rotas testadas, não pra rota ClipProj. A fita: (a) monta o workflow API-format da rota (template 05-h3-hybrid-clipproj-q2k.json corrigido contra o object_info VIVO :8189 — clip_name≠text_encoder, sem ModelAttentionBackend, sem negative_prompt/seed na API, nó órfão MiniMaxH3EasyLoader excluído), (b) consulta o orçamento IMPORTANDO comfyui-jev (R2/R8), (c) emite decisão tipada GBNF (nao_verificado|rodavel|abortar) + veredito do beco, (d) --live dispara no ComfyUI local (:8189 — a viva; :8188 MORTA, ss -ltnp 2026-09-29) medindo pico VRAM (system_stats — canon comfy-truth), wall time, frames e thrash, com protective interrupt no orçamento. TESTE FALSIFICÁVEL EXATO (newsletter): >=1 frame <=90min VRAM<16GiB ⇒ BECO CAI; thrash 10min ⇒ BECO ESTENDE.",
+  "allow": {
+    "tools": ["read", "grep", "glob", "shell (python3 mecanica.py / tests)"],
+    "paths": [
+      "**/h3-clipproj-fita/** (leitura e escrita da própria skill)",
+      "**/comfyui-jev/mecanica.py (IMPORT do orçamento — nunca copiar)",
+      "**/h3-cost-gate/mecanica.py (IMPORT do compilador GBNF — nunca copiar)",
+      "**/pesos confyui/** (stat de tamanhos)",
+      "**/ConfyUI-vega/extra_model_paths.yaml (leitura da raiz canônica)",
+      "**/cerebro com IA/workflows/comfyui/05-h3-hybrid-clipproj-q2k.json (fonte citada da rota)"
+    ],
+    "apis": [
+      "http://127.0.0.1:8189/system_stats (GET — argv/boot, VRAM/RAM)",
+      "http://127.0.0.1:8189/queue (GET — fila)",
+      "http://127.0.0.1:8189/object_info/* (GET — validação de pesos)",
+      "http://127.0.0.1:8189/prompt|history|interrupt (POST/GET — SÓ no modo --live)"
+    ],
+    "formats": ["json", "md", "gbnf", "py"],
+    "sampling": {"temperature": 0.1, "top_p": 0.9}
+  },
+  "deny": {
+    "paths": ["**/.env", "**/*.key", "**/*.pem", "~/.ssh/**"],
+    "actions": [
+      "promover beco_cai sem medição --live real (estimativa é estimativa, rotulada; medição é medição)",
+      "promover veredito do beco com erro de execução não-VRAM (a FITA quebrou — a rota segue nao_verificado)",
+      "disparar --live sem o boot canônico de 5 flags (gate boot_sem_args_canonicos; --reserve-vram < 2500 congela o desktop KDE)",
+      "disparar --live com a fila do ComfyUI ocupada (gate fila_ocupada)",
+      "renderizar grafo contendo ModelAttentionBackend pytorch/sdpa (OOM 3 MEDIDO: 16,6323 GiB — o nó vence o boot)",
+      "usar VAE vídeo int8 (rota MORTA: 'input_act_weight' no comfy_kitchen 0.2.35, sem correção upstream)",
+      "usar ClipProjLoader.type=minimax com o encoder 4B (o 4B é linhagem krea2 — nota 25/09)",
+      "tratar a âncora s/it 35,28 como previsão do Q3_K (âncora é do Q2_K 608×352 73f, D5 2026-09-27; Q3_K não tem âncora)",
+      "tratar frames declarados como frame medido quando o job não completa (frames só contam com vídeo SALVO no /history)",
+      "aceitar envelope faltando campo com exceção (fail-closed total: decisão negativa, nunca crash)",
+      "duplicar o orçamento de VRAM (orçamento é do comfyui-jev; importar, R2/R8)",
+      "duplicar o compilador GBNF (compilador é do h3-cost-gate; importar, R2/R8)",
+      "imprimir JSON sem provar contra schema.gbnf (self-check fail-closed: exit 3, nada solto)",
+      "inventar porta do ComfyUI (:8188 MORTA; a viva medida é :8189 — re-verificar com ss -ltnp se mudar)",
+      "tocar opencode.jsonc ou qualquer outra skill (escopo = só h3-clipproj-fita/)",
+      "fazer pip install de qualquer coisa (skill é stdlib pura)",
+      "deixar o job correr além do orçamento sem /interrupt (protective interrupt em thrash e tempo_max)"
+    ]
+  }
+}

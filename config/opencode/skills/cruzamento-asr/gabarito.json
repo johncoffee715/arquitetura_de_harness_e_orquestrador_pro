@@ -1,0 +1,398 @@
+{
+ "allow": {
+  "apis": [],
+  "formats": [
+   "json",
+   "txt",
+   "diff",
+   "md"
+  ],
+  "paths": [
+   "{{WORKSPACE}}/cerebro com IA/**",
+   "{{WORKSPACE}}/programas de apoio/opencode/config/opencode/skills/**",
+   "/tmp/opencode/**"
+  ],
+  "tools": [
+   "ler aprendizados/, wiki/, skills/*/SKILL.md (fontes do glossário)",
+   "escrever <entrada>.corrigido.txt e <entrada>.diff ao lado do .txt de entrada",
+   "escrever tooling/glossario.json (cache do glossário)"
+  ]
+ },
+ "contrato_falsificavel": {
+  "enunciado": "fixture com 10 termos corrompidos ('comfy ui', 'vi ram', 'lorá'...) => acerto 'comfyui' sobe 0->>=8 SEM regredir palavras comuns (diff das não-técnicas vazio)",
+  "executar": "python3 tests/test_glossario.py",
+  "forja_r1_v13_2026_09_30": {
+   "entregas": {
+    "allowlist_tecnica_en": "edit-distance d=1 volta no modo EN SO para alvos casefold-exatos da lista (gliner/comfyui/grok/kaggle/gemini/seedance) — run it->RunID, add it->audit, so we->sobe, problem is->PROBLEMS SEGUEM mortos",
+    "guardas_novos": "PT_FUNCTION_MERGE (sem rush->SemRush morto), merge 1-letra-blocklistada (Agent e->agente morto), canonical minusculo nao engole stopword em d>=1 (vou ter->router morto), desempate por grafia do CANONICAL (Liner->GLiNER vence 'linear' falso-acronimo), purge CDance/DPSIC/PSIC/deUA, blocklist +cola/veta/pega/spark",
+    "pass_titles_tsv": "op 'titulo' d<=3 com proper nouns do titulo DO PROPRIO video (cdance->seedance = d=3: o ASR ouviu 'See dance'); ligacao arquivo<->titulo no campo titulo_fonte",
+    "termo_nao_resolvido_tipado": "saida GBNF {linha, segmento, motivo(quase_termo|maiusculo_desconhecido|repetido_desconhecido), ocorrencias, alvo_sugerido}; cap 40 documentado"
+   },
+   "evidencia": [
+    "cerebro com IA/aprendizados/2026-09-30_b4-4E1zzxORhWo.md D7 (GLiNER garblado 5x no lote batch4 SEM .corrigido; language-gate V1.2 predizia 0/5)",
+    "cerebro com IA/aprendizados/2026-09-30_gm-vvHkFbjJf8A.md D7 (C Dance->Seedance; titles.tsv ground truth ignorado)",
+    "cerebro com IA/aprendizados/2026-09-30_gm-Hhey8XwowEA.md Delta 3 (garble nao-casado vira citacao; pede termo_nao_resolvido tipado)"
+   ],
+   "executar": "python3 tests/test_v13_titles_allowlist.py",
+   "medido_2026_09_30": {
+    "batch4_6_reais": {
+     "4E1zzxORhWo": "GLiNER 4/5 (Liner x3 + Guiner x1 via allowlist d=1; Kleiner d=2 fica honesto e e flagado quase_termo); 15 subs, reg_est=0",
+     "L9k1n1oQ_Eg": "regressoes medidas mortas (Agent e / veta,pega->Vega / deva->deUA / Spark->DSpark): 9 subs -> 3 subs legitimas, reg_est=0",
+     "nota": "oDhAJqKQ90A reg_est=2 = FP documentado da metrica G5 (merges legitimos 'CPU only'->CPU-only e 'Hugging Face'->huggingface com fonte EN blocklistada)"
+    },
+    "cache_v5": {
+     "purgados_novos": [
+      "CDance (garble de Seedance, D7)",
+      "DPSIC (garble de DeepSeek, Delta 3)",
+      "PSIC (idem)",
+      "deUA (lixo historico SKILL.md V1.1 + remedido L9k L27)"
+     ],
+     "termos": 3284
+    },
+    "gbnf": "schema.gbnf INTEIRO compila no mini-compilador Thompson-NFA da casa (regra string V1.2 '\\\\' . era incompativel — corrigida para '\\\\' [ -~])",
+    "goldens_pt": {
+     "Hhey8XwowEA": "regressoes_estimadas=0 (com cache V4 inchado chegou a 4: De PSIC->DPSIC x3 morto por purge, vou ter->router morto por guard)",
+     "I32Hy4AH_Bs": "regressoes_estimadas=0",
+     "hFjJ_woQ9Q8": "regressoes_estimadas=0 (antes 1: sem rush->SemRush morto por PT_FUNCTION_MERGE)"
+    },
+    "hhey_nao_resolvidos": "40 (cap) com os garbles do Delta 3 presentes: Selicio, Colders, PSIC x3, DPSIC, brand x17, Baronil, Triles, Fremio",
+    "vvHkFbjJf8A_real": "L2 'This one is Seedance 2.5 and this one is 13.0.' — 12x titulo->Seedance (d=3) + 4x titulo->ComfyUI (Confi UI/ConfUI d=2; titulo tb tem ComfyUI) + 2x merge->ComfyUI ('Comf UI' allowlist d=1); 13.0 intocado (G1); reg_est=3 = FP 'AI-influencer' (classe vi ram documentada)"
+   },
+   "veredito": "TUDO VERDE (41/41 pytest: 3 suites V1.2 + test_v13_titles_allowlist)"
+  },
+  "language_gate_2026_09_30": {
+   "cache_v3": {
+    "purgados": [
+     "mucho->MUCHO",
+     "imagen->ImageN",
+     "oses->OSes",
+     "ckay->CKay",
+     "confyui->confyui",
+     "sobe->sobe",
+     "dois->dois",
+     "novas->novas",
+     "morto->morto"
+    ],
+    "termos": 2979
+   },
+   "custo_recall_loss_documentado": "modo EN mata correções legítimas d=1 (keggle->Kaggle, Grock->Grok, Comf UI->ComfyUI) — razão regressão/benefício medida 15/1: precisão sobre recall",
+   "evidencia": [
+    "cerebro com IA/aprendizados/2026-09-30_gm-tV4VJpnXbPs.md (Delta 1: 15 regressões em 16 subs EN; métrica contava 6 de ~15)",
+    "cerebro com IA/aprendizados/2026-09-30_gm-2HZOBs4sJlQ.md (Delta 1: merge path vivo pós-fix; blocklist-última = whack-a-mole 3ª leva)",
+    "cerebro com IA/aprendizados/2026-09-30_gm-vvHkFbjJf8A.md (D6: glossário envenenado MUCHO/ImageN/OSes; camera->câmera PT-ização de EN)"
+   ],
+   "executar": "python3 tests/test_language_gate.py",
+   "guardas": [
+    "L1 language-gate: detector marcadores PT/EN (>=16 e >=10x); EN => exato-only, sem edit-distance, sem alvo PT/ES",
+    "L2 fonte-limpa: source-filter por path (pipeline/transcritos/*transcricao*/*.corrigido.txt) + purge de POISON_CANONICALS no build",
+    "L3 métrica bilingue: blocklist engordada com function words EN + PT comuns canonizados; regressoes_estimadas conta PT+EN",
+    "L4 veredito: idioma_detectado + modo no relatório (mecanica.py + schema.gbnf em paridade)"
+   ],
+   "reais_antes_depois": [
+    {
+     "antes": {
+      "regressoes_estimadas": 6,
+      "regressoes_reais": 15,
+      "substituicoes": 17
+     },
+     "arquivo": "tV4VJpnXbPs",
+     "depois": {
+      "regressoes_estimadas": 0,
+      "regressoes_reais": 0,
+      "subs": [
+       "set up->setup (d=0)"
+      ],
+      "substituicoes": 1
+     },
+     "idioma": "en"
+    },
+    {
+     "antes": {
+      "regressoes_estimadas": 72,
+      "regressoes_reais": 120,
+      "substituicoes": 144
+     },
+     "arquivo": "2HZOBs4sJlQ",
+     "depois": {
+      "regressoes_estimadas": 1,
+      "regressoes_reais": 0,
+      "subs": [
+       "WebMCP x18",
+       "browser-use x2",
+       "readOnlyHint x1",
+       "setup x2",
+       "openai x1"
+      ],
+      "substituicoes": 24
+     },
+     "idioma": "en"
+    },
+    {
+     "antes": {
+      "regressoes_estimadas": 6,
+      "regressoes_reais": 30,
+      "substituicoes": 46
+     },
+     "arquivo": "vvHkFbjJf8A",
+     "depois": {
+      "regressoes_estimadas": 3,
+      "regressoes_reais": 0,
+      "subs": [
+       "CDance x12 (d=0)",
+       "AI-influencer x3 (d=0)",
+       "ComfyUI x1",
+       "LinkedIn x1"
+      ],
+      "substituicoes": 16
+     },
+     "idioma": "en"
+    },
+    {
+     "antes": {
+      "regressoes_estimadas": 3,
+      "regressoes_reais": 0,
+      "substituicoes": 22
+     },
+     "arquivo": "Hhey8XwowEA",
+     "depois": {
+      "nota": "idêntico ao pré-fix — PT preservado (Grock->Grok x7, opencode x4, OpenSpec x2, spec-driven, DFlash)",
+      "regressoes_estimadas": 3,
+      "regressoes_reais": 0,
+      "substituicoes": 22
+     },
+     "idioma": "pt"
+    }
+   ],
+   "regressoes_mortas_exemplo": [
+    "run it->RunID x4",
+    "so we->sobe",
+    "to be->sobe",
+    "an AI->ANSI",
+    "now as->novas",
+    "do it->dois",
+    "add it/and it->audit",
+    "so it->SORT",
+    "show->Shot",
+    "Okay->CKay",
+    "uses/roses->OSes",
+    "window->Windows",
+    "typed->Type-C",
+    "camera->câmera x5",
+    "Confi UI->confyui",
+    "me it->MELT",
+    "lower->Power",
+    "more to->morto",
+    "problem is->PROBLEMS",
+    "For an->fora"
+   ],
+   "veredito": "TUDO VERDE"
+  },
+  "medido_2026_09_30": {
+   "determinismo": "rebuild byte-idêntico",
+   "fixture_a": {
+    "alvos_antes": 0,
+    "alvos_depois": 10,
+    "comfyui": "0->8",
+    "regressoes": 0,
+    "subs_logadas": 10
+   },
+   "fixture_b": {
+    "alvos_antes": 0,
+    "alvos_depois": 6,
+    "regressoes": 0,
+    "subs_logadas": 6
+   },
+   "glossario": {
+    "fontes": 378,
+    "termos": 2535
+   },
+   "veredito": "TUDO VERDE"
+  },
+  "regressao_golden_2026_09_30": {
+   "casos_guia_preservados": [
+    "lorá->LoRA",
+    "comfy ui->ComfyUI",
+    "vi ram->VRAM",
+    "quen->Qwen",
+    "Grock->Grok",
+    "SARS->SaaS",
+    "Spect Driven->spec-driven",
+    "System On->System-One",
+    "open source->open-source"
+   ],
+   "evidencia": [
+    "cerebro com IA/aprendizados/2026-09-30_gm-Hhey8XwowEA.md (Delta 2)",
+    "cerebro com IA/aprendizados/2026-09-30_gm-hFjJ_woQ9Q8.md (D5)"
+   ],
+   "executar": "python3 tests/test_regressao_golden.py",
+   "pares_reais": [
+    {
+     "antes": {
+      "correcoes": 18,
+      "regressoes": 57,
+      "substituicoes": 75
+     },
+     "arquivo": "Hhey8XwowEA",
+     "depois": {
+      "correcoes": 18,
+      "regressoes": 0,
+      "substituicoes": 18
+     }
+    },
+    {
+     "antes": {
+      "correcoes": 2,
+      "regressoes": 22,
+      "substituicoes": 24
+     },
+     "arquivo": "hFjJ_woQ9Q8",
+     "depois": {
+      "correcoes": 2,
+      "regressoes": 0,
+      "substituicoes": 2
+     }
+    },
+    {
+     "antes": {
+      "correcoes": 1,
+      "regressoes": 14,
+      "substituicoes": 15
+     },
+     "arquivo": "I32Hy4AH_Bs",
+     "depois": {
+      "correcoes": 1,
+      "regressoes": 0,
+      "substituicoes": 1
+     }
+    }
+   ],
+   "regressoes_mortas_exemplo": [
+    "1106.60->R106.60 (timestamp preservado)",
+    "pull request->Full request",
+    "Em 10 minutos->E-010 minutos",
+    "decisões->decisoes",
+    "de novo->LENOVO",
+    "horas->LoRAs",
+    "grupo->GRPO",
+    "fácil->FAIL",
+    "site->LITE",
+    "limite->límite"
+   ],
+   "total": "114 subs (93 regressoes + 21 correcoes) -> 21 subs (0 regressoes + 21 correcoes)",
+   "veredito": "TUDO VERDE"
+  }
+ },
+ "defaults": {
+  "allowlist_tecnica_en_v13": [
+   "gliner",
+   "comfyui",
+   "grok",
+   "kaggle",
+   "gemini",
+   "seedance"
+  ],
+  "blocklist_pt_en": 627,
+  "cache": "tooling/glossario.json",
+  "distancia_maxima": 1,
+  "distancia_maxima_titulo_v13": 3,
+  "fontes_globs": [
+   "{{WORKSPACE}}/cerebro com IA/aprendizados/*.md",
+   "{{WORKSPACE}}/cerebro com IA/wiki/**/*.md",
+   "{{WORKSPACE}}/programas de apoio/opencode/config/opencode/skills/*/SKILL.md"
+  ],
+  "grafia_tecnica_exigida_proximidade": ">=1 maiúscula interna ou all-caps no canonical",
+  "language_gate_v12": {
+   "calibrado": "EN real 30-49% marcadores EN vs ~0% PT; PT real 22-25% PT vs <1% EN (granmestre-audit)",
+   "marcadores_en": 87,
+   "marcadores_pt": 47,
+   "min_marcadores": 16,
+   "modo_en": "ultra-conservador: só casamento EXATO casefold (normaliza + merge d=0); edit-distance e alvo PT/ES mortos",
+   "modo_inseguro": "pt-conservador (regras atuais)",
+   "razao_dominante": 10
+  },
+  "max_nao_resolvidos_v13": 40,
+  "min_freq_termo_generico": 20,
+  "operacoes": [
+   "merge",
+   "normaliza",
+   "proximidade"
+  ],
+  "poison_canonicals_purgados": [
+   "MUCHO",
+   "ImageN",
+   "OSes",
+   "CKay",
+   "confyui",
+   "CDance",
+   "DPSIC",
+   "PSIC",
+   "deUA"
+  ],
+  "pt_function_merge_v13": [
+   "de",
+   "da",
+   "do",
+   "das",
+   "dos",
+   "sem",
+   "com",
+   "por",
+   "para",
+   "pra",
+   "em",
+   "no",
+   "na",
+   "nos",
+   "nas",
+   "um",
+   "uma",
+   "que"
+  ],
+  "ranking_classe_empate": {
+   "acronimo": 0,
+   "flag": 9,
+   "no": 1,
+   "termo": 2
+  },
+  "rebuild": "determinístico byte-a-byte; reconstrói só se sha256 de alguma fonte mudar",
+  "titles_tsv_v13": "procura titles.tsv ao lado do transcrito (e 1 nivel acima); injeta proper nouns da linha DO PROPRIO video no glossario efemero da correcao"
+ },
+ "deny": {
+  "behaviors": [
+   "corrigir com distância > 1 (conservadorismo: nunca)",
+   "corrigir token ausente do glossário (alvo tem que estar no glossário)",
+   "trocar só a caixa ('comfyui' fica como está)",
+   "usar palavra comum (blocklist PT/EN 623 chaves) como fonte ou alvo de correção",
+   "usar transcrição ASR como FONTE do glossário (é a ENTRADA, não referência — source-filter por path: pipeline/, transcritos/, *transcricao*, *.corrigido.txt; medido: lixo 'deUA'/'CIVAI'/'MUCHO'/'ImageN'/'OSes' canônizava prosa)",
+   "merge com alvo genérico + metade stopword ('log do'->logo, 'não dá'->nada)",
+   "merge d=1 com token de 1 letra (engoliria artigo: 'o comfy')",
+   "merge técnico trocando 1 DÍGITO ('RTX 5060'->RTX5090 é outro produto)",
+   "proximidade para alvo sem grafia técnica ('travar'->tratar, 'salva'->salvar)",
+   "texto EN: edit-distance fora da ALLOWLIST tecnica (gliner/comfyui/grok/kaggle/gemini/seedance) — 'run it'->RunID, 'show'->Shot, 'problem is'->PROBLEMS seguem mortos; allowlist e casefold-exata por ALVO",
+   "texto EN: alvo com grafia PT/ES acentuada sem caixa técnica ('camera'->'câmera' medido)",
+   "emitir relatório sem validação pydantic prévia (mecanica.py)",
+   "aplicar o patch em transcrever.py sem aprovação do orquestrador",
+   "merge com function word PT na 1a metade ('sem rush'->SemRush, 'de PSIC'->DPSX — PT_FUNCTION_MERGE)",
+   "merge com metade de 1 letra que e artigo/conjuncao PT blocklistada ('Agent e'->agente; 'k sampler'->KSampler segue vivo: 'k' nao e blocklist)",
+   "casar proper noun de OUTRO video do lote (titles.tsv e consultado por video-id)",
+   "emitir termo_nao_resolvido fora do schema GBNF (mecanica.py TermoNaoResolvido, extra=forbid)"
+  ],
+  "paths": [
+   "harness/tooling/transcrever.py (config compartilhada — patch apenas PROPOSTO em tooling/patch-transcrever.md)"
+  ],
+  "tools": [
+   "chamar ASR/backend de transcrição (a skill é PÓS-processadora)",
+   "rede (100% offline)"
+  ]
+ },
+ "descricao": "Pós-processador de transcrições ASR com glossário do vault (FORJA #9 + emenda FORJA R1): corrige a saída de QUALQUER ASR sem trocar backend — edit-distance CONSERVADORA (d<=1, alvo no glossário), LANGUAGE-GATE V1.2 (EN => exato-only) + ALLOWLIST técnica V1.3 no modo EN (gliner/comfyui/grok/kaggle/gemini/seedance: 'Liner'->GLiNER revive, casos mortos seguem mortos), PASS titles.tsv V1.3 (op 'titulo' d<=3 com proper nouns do título do próprio vídeo: 'C Dance'->Seedance), termo_nao_resolvido[] tipado V1.3 (GBNF, garble não-casado sinalizado — R29), fonte-limpa com purge CDance/DPSIC/PSIC/deUA, métrica bilingue, idioma_detectado/modo no relatório (quarteto R85).",
+ "feature": "cruzamento-asr",
+ "provenance": {
+  "decisao_vigente": "Whisper canônico + Parakeet índice temporal",
+  "fila": "333+ vídeos ComfyUI",
+  "gap_medido": "Parakeet 14x tempo real; comfyui=0/12, vram=0/12 vs Whisper 11/12",
+  "newsletter": "semanal 22-29/set, proposta 9 (FORJA #9)",
+  "patch_proposto": "tooling/patch-transcrever.md (flag --glossario, APLICADO 2026-09-30 com autorização do dono)"
+ },
+ "version": "1.3.0"
+}

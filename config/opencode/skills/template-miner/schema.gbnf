@@ -1,0 +1,15 @@
+root ::= "{" ws "\"ok\":" ws bool "," ws "\"schema\":" ws string "," ws "\"consulta\":" ws string "," ws "\"comfyui_root\":" ws (string | null) "," ws "\"template_id\":" ws (string | null) "," ws "\"template_path\":" ws (string | null) "," ws "\"template\":" ws (obj | null) "," ws "\"pesos\":" ws arr_peso "," ws "\"faltantes\":" ws arr_str "," ws "\"outros_candidatos\":" ws arr_cand "," ws "\"n_inventario\":" ws int "," ws "\"erro\":" ws (string | null) "}"
+bool ::= "true" | "false"
+null ::= "null"
+int ::= "-"? [0-9]+
+peso ::= "{" ws "\"esperado\":" ws string "," ws "\"categoria\":" ws string "," ws "\"no_id\":" ws (int | null) "," ws "\"presente\":" ws bool "," ws "\"caminho\":" ws (string | null) "," ws "\"bytes\":" ws (int | null) "," ws "\"sha8\":" ws (string | null) "}"
+cand ::= "{" ws "\"template_id\":" ws string "," ws "\"path\":" ws string "}"
+arr_peso ::= "[" ws (peso (ws "," ws peso)*)? ws "]"
+arr_str ::= "[" ws (string (ws "," ws string)*)? ws "]"
+arr_cand ::= "[" ws (cand (ws "," ws cand)*)? ws "]"
+obj ::= "{" ws (par (ws "," ws par)*)? ws "}"
+par ::= string ws ":" ws valor
+valor ::= string | int | bool | null | obj | arr_valor
+arr_valor ::= "[" ws (valor (ws "," ws valor)*)? ws "]"
+string ::= "\"" ([^"\\\x00-\x1f] | "\\" (["\\/bfnrt] | "u" [0-9a-fA-F] [0-9a-fA-F] [0-9a-fA-F] [0-9a-fA-F]))* "\""
+ws ::= [ \t\n]*

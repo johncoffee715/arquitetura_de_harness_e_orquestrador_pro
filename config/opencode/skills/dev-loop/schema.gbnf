@@ -1,0 +1,14 @@
+# schema.gbnf — dev-loop (R85): barreira física do snapshot; fonte: gabarito.json + mecanica.py
+root ::= "{" ws "\"skill\"" ws ":" ws "\"dev-loop\"" ws "," ws "\"slug\"" ws ":" ws string ws "," ws "\"level\"" ws ":" ws level ws "," ws "\"state\"" ws ":" ws state ws "," ws "\"status\"" ws ":" ws status ws "," ws "\"counters\"" ws ":" ws counters ws "," ws "\"escalations\"" ws ":" ws escalations ws "," ws "\"exit_status\"" ws ":" ws exit_status ws "}"
+level ::= "1" | "2" | "3"
+state ::= "\"" state-name "\""
+state-name ::= "think" | "act" | "observe" | "done" | "setup" | "red" | "green" | "refactor" | "commit" | "verify" | "human" | "resolved" | "abandoned"
+status ::= "\"running\"" | "\"done\"" | "\"blocked\""
+exit_status ::= "\"running\"" | "\"ok\"" | "\"failed\""
+counters ::= "{" ws "\"steps\"" ws ":" ws number ws "," ws "\"consecutive_failures\"" ws ":" ws number ws "," ws "\"files_touched\"" ws ":" ws number ws "," ws "\"tdd_cycles\"" ws ":" ws number ws "," ws "\"task_index\"" ws ":" ws number ws "," ws "\"tasks_total\"" ws ":" ws number ws "}"
+escalations ::= "[" (ws escalation (ws "," ws escalation)*)? ws "]"
+escalation ::= "{" ws "\"from\"" ws ":" ws level ws "," ws "\"to\"" ws ":" ws level ws "," ws "\"reason\"" ws ":" ws string ws "," ws "\"step\"" ws ":" ws number ws "}"
+string ::= "\"" string-char* "\""
+string-char ::= [^"\\] | "\\" ["\\/bfnrt]
+number ::= "0" | [1-9] [0-9]*
+ws ::= [ \t\n]*

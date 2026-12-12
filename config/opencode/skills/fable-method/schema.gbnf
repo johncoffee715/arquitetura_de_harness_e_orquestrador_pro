@@ -1,0 +1,23 @@
+# GBNF schema for fable-method output
+# Token-level constraints for constrained decoding (fonte: gabarito.json)
+
+FableOutput:
+  classification: "trivial" | "question" | "task" | "plan-first"
+  done_spec: text
+  bounds: object
+  classified_at: iso8601
+  status: "success" | "failure"
+
+# Gates v1.3/v1.4 (FORJA R11) — saídas permitidas adicionais
+  fit_route: "loop" | "research_first" | "judgment_handback" | "make_skill"
+  auth_line: text (formato verbatim: AUTH: user said "...")
+  scope_line: text (arquivos nomeados que o plano tocará)
+  pending_line: text (formato verbatim: PENDING: <ação> - awaiting your authorization)
+  twins_line: text (formato verbatim: TWINS: searched <pattern> - found <N> other sites: <files, or "none">)
+
+# Constraints for the output
+stop_tokens: ["</|eot_id|>"]
+max_tokens: 1024
+
+# Required fields (as per schema)
+required: [classification, done_spec]

@@ -1,0 +1,15 @@
+# prd-ticket-acceptance-mapper — envelope da matriz (dialeto GBNF do llama.cpp)
+# Quarteto R85: toda saida de mecanica.py DEVE casar 100% com `root`
+# (self-check fail-closed no CLI; saida fora da gramatica => exit 3).
+# Strings sao ASCII puro (mecanica.py usa ensure_ascii=True): chars exclui
+# \x00-\x1F, " e \; escapes \uXXXX permitidos p/ saida ensure_ascii.
+root ::= "{" ws "\"veredito\"" ws ":" ws veredito "," ws "\"motivo\"" ws ":" ws string "," ws "\"criterios\"" ws ":" ws str-array "," ws "\"tickets\"" ws ":" ws str-array "," ws "\"matriz\"" ws ":" ws matriz-array "," ws "\"criterio_sem_ticket\"" ws ":" ws str-array "," ws "\"ticket_sem_criterio\"" ws ":" ws str-array ws "}" ws
+veredito ::= "\"OK\"" | "\"GAP\""
+matriz-array ::= "[" ws "]" | "[" ws linha (ws "," ws linha)* ws "]"
+linha ::= "{" ws "\"ticket\"" ws ":" ws string "," ws "\"criterios\"" ws ":" ws str-array ws "}"
+str-array ::= "[" ws "]" | "[" ws string (ws "," ws string)* ws "]"
+string ::= "\"" chars "\""
+chars ::= ( [^"\\\x00-\x1F] | "\\" esc )*
+esc ::= ["\\/bfnrt] | "u" [0-9a-fA-F] [0-9a-fA-F] [0-9a-fA-F] [0-9a-fA-F]
+number ::= "-"? [0-9]+ ("." [0-9]+)?
+ws ::= [ \t\n]*

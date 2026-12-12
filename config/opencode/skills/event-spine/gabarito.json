@@ -1,0 +1,36 @@
+{
+  "feature": "event-spine",
+  "version": "1.0.0",
+  "descricao": "Espinha de eventos do vault (órgão A da mente-coletiva-vault, SPEC seção A + gap-map GAP #2): 1 JSONL append-only por dia em cerebro com IA/events/YYYY-MM-DD.jsonl (data do ts). Envelope canônico {ts ISO-8601, origem, tipo, path?, ref?, payload?, run_id?} validado por stdlib estrito + schema.gbnf (compilador Thompson-NFA importado de h3-cost-gate, R2). Adapters ROTEIAM as ilhas existentes (nu-prefilter, canary-golden, agenda secretario, thrash-guard) — campos estranhos => payload, registro sem ts => drop+log (invariante 1: nunca inventa fonte).",
+  "envelope": {
+    "obrigatorios": ["ts", "origem", "tipo"],
+    "opcionais": ["path", "ref", "payload", "run_id"],
+    "regra": "campo estranho NUNCA no topo — vai dentro de payload; rejeição SEMPRE nomeia o campo",
+    "schema": "schema.gbnf (não-recursivo por limitação do compilador da casa — profundidade fixa de 3 níveis de objeto no payload, medida das ilhas reais)"
+  },
+  "adapters": {
+    "nu-prefilter.jsonl": {"origem": "nu-prefilter", "tipo": "triagem", "ref_key": "template"},
+    "canary-log.jsonl": {"origem": "canary-golden", "tipo": "probe_canary", "ref_key": "caso_id"},
+    "agenda.json": {"origem": "secretario-agenda", "tipo": "agenda_item", "ref_key": "id"},
+    "thrash-guard.jsonl": {"origem": "thrash-guard", "tipo": "thrash_evento", "ref_key": null},
+    "session-audit.jsonl": {"origem": "thrash-guard", "tipo": "thrash_audit", "ref_key": null},
+    "default": {"origem": "<stem do arquivo>", "tipo": "registro_ingest", "ref_key": null}
+  },
+  "allow": {
+    "tools": ["append jsonl (modo 'a', linha inteira por write — atômico p/ 2 sessões)", "read ilhas (json/jsonl)", "mkdir events/"],
+    "paths": ["{{WORKSPACE}}/cerebro com IA/events/**", "{{WORKSPACE}}/programas de apoio/opencode/config/opencode/skills/event-spine/**", "{{WORKSPACE}}/programas de apoio/opencode/config/opencode/skills/h3-cost-gate/mecanica.py (importlib, R2)", "READ-ONLY ilhas: skills/canary-golden/data/canary-log.jsonl, cerebro com IA/events/nu-prefilter.jsonl, /tmp/opencode/nu-prefilter.jsonl (legado), skills/secretario/tooling/data/*.json, /tmp/opencode/thrash-guard.jsonl"],
+    "apis": [],
+    "formats": ["json", "jsonl"],
+    "flags": {"emit_autogate_gbnf": true, "exit3_violacao_proprio_output": true}
+  },
+  "deny": {
+    "tools": ["reescrever/compactar/remover arquivo da espinha (append-only IMUTÁVEL)", "inventar ts de registro que não tem (invariante 1: sem fonte => drop+log)", "mutar a ilha durante ingest (leitura livre, cópia roteada)"],
+    "paths": ["**/opencode.jsonc", "skills fora do event-spine (EXCEÇÃO AUTORIZADA pelo packet: default de log em nu-prefilter/tooling/triagem.py, 2026-09-30)", "**/.env", "**/*.key", "**/*.pem"],
+    "behaviors": ["silenciar rejeição sem nomear o campo", "payload fora da profundidade medida sem documentar", "perder eventos (write parcial sem append atômico)", "emitir campo estranho no topo do envelope", "tocar JSONC/outras skills (packet PROÍBE; só o path default do nu-prefilter foi autorizado)"]
+  },
+  "relacionados": {
+    "espec": "cerebro com IA/pipeline/2026-09-30-mente-coletiva-vault/SPEC.md (seção A) + gap-map.md (§3 GAP #2)",
+    "fix_acoplado": "bibliotecario/tooling/watcher.py — stale lock fix (PID real + cmdline; mesma forja)",
+    "relocalizacao": "nu-prefilter/tooling/triagem.py — LOG_PATH default sai de /tmp volátil p/ cerebro com IA/events/nu-prefilter.jsonl com fallback /tmp compatível (autorizado pelo packet)"
+  }
+}

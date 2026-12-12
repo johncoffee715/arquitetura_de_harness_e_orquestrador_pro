@@ -1,0 +1,306 @@
+{
+  "skill": "aprimoro-imagem",
+  "versao": "1.1.0",
+  "data": "2026-09-26",
+  "atualizado": "2026-09-30 (forja R5 midia-docs: +UpscaleModelLoader no allow + contrato cenarios_pos_geracao.upscale_model — doc oficial tutorials/basic/upscale)",
+  "origem": "forja executor-f4, task 'QUARTO DE QUARTETOS — aprimorar output de IMAGEM'",
+  "fonte_verificacao": "ComfyUI 127.0.0.1:8189 /object_info ao vivo em 2026-09-26 (nos, samplers, schedulers, pesos visiveis); tamanhos medidos com stat no disco",
+  "quarteto_r85": [
+    "SKILL.md",
+    "gabarito.json",
+    "mecanica.py",
+    "schema.gbnf"
+  ],
+  "doutrina": [
+    "DOCTRINA DO CRIVO: toda medicao declara a variavel isolada. Numero sem variavel isolada declarada NAO e atribuivel.",
+    "FAIL-CLOSED: envelope com campo faltando => veredito negativo, NUNCA excecao.",
+    "Nenhuma constante de qualidade: o que nao foi medido esta sem numero. Nenhuma promessa de stepside."
+  ],
+  "veredito_r28": [
+    "cabe",
+    "cabe_com_offload",
+    "nao_cabe"
+  ],
+  "veredito_fail_closed": "nao_cabe",
+  "nos": {
+    "allow": [
+      "UnetLoaderGGUF",
+      "CLIPLoader",
+      "TextEncodeQwenImage21",
+      "VAELoader",
+      "KSampler",
+      "EmptySD3LatentImage",
+      "VAEDecode",
+      "SaveImage",
+      "ImageUpscaleWithModel",
+      "UpscaleModelLoader",
+      "ClipProjLoader"
+    ],
+    "deny": [
+      "PromptExpander",
+      "PromptPlusPlus",
+      "UltimateSDUpscale",
+      "ImageDetailer"
+    ],
+    "nota_deny": "AUSENTES no /object_info de 2026-09-26. A receita JAMAIS os emite. Consequencia honesta: o modelo PE (prompt enhancer qwen3.5_9b_qwen_image_2.1_pe_i2i.int8_convrot, 9471 MB dec) esta no disco mas NAO tem consumidor in-graph nesta instalacao — o campo prompt_expandido do envelope e decidido FORA do grafo, pelo decisor que preenche o schema.gbnf. Recusar aqui e a unica opcao nao-alucinada."
+  },
+  "samplers": {
+    "allow": [
+      "euler",
+      "euler_cfg_pp",
+      "euler_ancestral",
+      "euler_ancestral_cfg_pp",
+      "heun",
+      "heunpp2",
+      "exp_heun_2_x0",
+      "exp_heun_2_x0_sde",
+      "dpm_2",
+      "dpm_2_ancestral"
+    ],
+    "proven": [
+      "euler"
+    ],
+    "nota": "proven = usado no pipeline fixo do crivo 2026-09-26 (4 imagens boas, veredito humano). Os demais sao hipoteses de papel (R61 sampling por responsabilidade) — SEM numero, SEM promessa."
+  },
+  "schedulers": {
+    "allow": [
+      "simple",
+      "sgm_uniform",
+      "karras",
+      "exponential",
+      "ddim_uniform",
+      "beta",
+      "normal",
+      "linear_quadratic",
+      "kl_optimal"
+    ],
+    "proven": [
+      "simple"
+    ],
+    "nota": "proven = usado no crivo 2026-09-26. Os demais: hipotese declarada, nao medida."
+  },
+  "mods": {
+    "cand-A-qwen21-Q2_K.gguf": {
+      "mb_dec": 2466,
+      "loader": "UnetLoaderGGUF",
+      "status": "CANONICO",
+      "evidencia": "veredito humano do crivo 2026-09-26: melhor das 4 quantizacoes SOB o pipeline fixo (euler/simple, 20 passos, cfg 1.0, 1024x1024, VAE bf16, encoder qwen3vl_8b_int8_convrot)",
+      "patch_obrigatorio": "ComfyUI-GGUF loader.py ramo arch qwen_image (backup loader.py.bak-pre-qwenarch-20260926). Log canonico: 'compatibility mode sd.cpp [arch:qwen_image]' + 'Requested to load QwenImage21'."
+    },
+    "cand-B-qwen21-Q2_K.gguf": {
+      "mb_dec": 2562,
+      "loader": "UnetLoaderGGUF",
+      "status": "NAO_PROVADO_SOB_OUTROS_PIPELINES",
+      "evidencia": "provado pior APENAS no crivo com TUDO fixo; sob pipelines por cenario (R61) esta SEM medicao — e exatamente o que esta skill existe para testar"
+    },
+    "cand-C-qwen21-Q3_K_XL.gguf": {
+      "mb_dec": 3612,
+      "loader": "UnetLoaderGGUF",
+      "status": "NAO_PROVADO_SOB_OUTROS_PIPELINES",
+      "evidencia": "idem cand-B"
+    }
+  },
+  "mods_recusados": {
+    "qwen-image-2.1-Q4_K_M.gguf": "presente no disco em 2026-09-26 16:11 mas AUSENTE do /object_info vivo na verificacao 17:0x — fora do allow ate re-verificacao (fail-closed)",
+    "qwen_image_2.1_bf16.safetensors": "13581 MB dec: o crivo nunca o mediu e a receita nao rota por UNETLoader — fora do escopo desta skill ate medicao"
+  },
+  "encoder_fixo": "qwen3vl_8b_int8_convrot.safetensors",
+  "vae_fixo": "qwen_image_2.1_vae_bf16.safetensors",
+  "negativo_padrao": "",
+  "cenarios": {
+    "crivo_ab": {
+      "sampler": "euler",
+      "scheduler": "simple",
+      "steps": 20,
+      "cfg": 1,
+      "resolution": 1024,
+      "exige": [
+        "prompt",
+        "seed"
+      ],
+      "template": null,
+      "proven": "pipeline INTEIRO provado no crivo 2026-09-26 (4 imagens, veredito humano elegeu cand-A)",
+      "nao_medido": [],
+      "variavel_livre": "mod (quantizacao do unet) — a UNICA variavel que o crivo variava",
+      "nota": "reproducao exata do crivo: use para re-medicoes atribuiveis de quantizacao"
+    },
+    "retrato_editorial": {
+      "sampler": "euler_ancestral",
+      "scheduler": "karras",
+      "steps": 20,
+      "cfg": 1,
+      "resolution": 1024,
+      "exige": [
+        "assunto_ou_prompt",
+        "seed"
+      ],
+      "template": "editorial portrait photograph of {assunto}. natural window light, shallow depth of field, 85mm lens character, visible skin texture, muted color grading, direct eye contact",
+      "proven": "parcial: euler/simple/cfg-1.0/1024 provados no crivo (mas nao neste combo)",
+      "nao_medido": [
+        "sampler euler_ancestral",
+        "scheduler karras",
+        "template de prompt editorial"
+      ],
+      "variavel_livre": "nenhuma — 3 variaveis mudam de uma vez vs o crivo",
+      "nota": "hipotese de papel R61: retrato pede ancestral (movimento na pose) — SEM numero ate crivo declarar"
+    },
+    "produto": {
+      "sampler": "euler",
+      "scheduler": "simple",
+      "steps": 20,
+      "cfg": 1,
+      "resolution": 1024,
+      "exige": [
+        "assunto_ou_prompt",
+        "seed"
+      ],
+      "template": "studio product photograph of {assunto}, centered on a seamless neutral backdrop, large softbox from above, soft reflection under the product, crisp edges, no props, no text",
+      "proven": "parcial: sampling identico ao crivo (euler/simple/20/cfg-1.0/1024)",
+      "nao_medido": [
+        "template de prompt de produto"
+      ],
+      "variavel_livre": "nenhuma — so o template muda vs o crivo (prompt e variavel isolada candidata)",
+      "nota": "sampling provado; template e hipotese declarada"
+    },
+    "texto_na_imagem": {
+      "sampler": "euler",
+      "scheduler": "simple",
+      "steps": 20,
+      "cfg": 1,
+      "resolution": 1024,
+      "exige": [
+        "texto_ou_prompt",
+        "seed"
+      ],
+      "template": "graphic poster with the exact text \"{texto}\" rendered in large bold legible typography, high contrast between text and background, clean minimal layout",
+      "proven": "parcial: sampling identico ao crivo; legibilidade de texto e capacidade DOCUMENTADA do Qwen-Image 2.1 (skill qwen-image-2.1: texto legivel, nativo ate 2K) — nao re-benchmarkada aqui",
+      "nao_medido": [
+        "template de poster com texto"
+      ],
+      "variavel_livre": "nenhuma — so o template muda vs o crivo",
+      "nota": "resolution 1024 aqui; o 2K nativo (resolution 2048) cabe no no mas NAO foi medido neste cenario"
+    },
+    "livre": {
+      "exige": [
+        "prompt",
+        "seed",
+        "sampler",
+        "scheduler",
+        "steps",
+        "cfg"
+      ],
+      "template": null,
+      "proven": "nada — o chamador e dono do plano",
+      "nao_medido": [
+        "tudo que o chamador escolher"
+      ],
+      "variavel_livre": "todas — por isso o_que_foi_isolado declara NADA isolado",
+      "nota": "escape hatch: exige declaracao explicita de TODO o plano de sampling"
+    }
+  },
+  "cenarios_pos_geracao": {
+    "upscale_model": {
+      "tipo": "append pos-geracao (sem KSampler) — NAO entra em 'cenarios' do receita(); grafo validado via validar_grafo",
+      "nos": ["UpscaleModelLoader", "ImageUpscaleWithModel"],
+      "wiring": "UpscaleModelLoader(model_name) -> ImageUpscaleWithModel(upscale_model, image=VAEDecode output) -> SaveImage",
+      "exige": [
+        "grafo de geracao com VAEDecode",
+        "fator_upscale DECLARADO no envelope (campo isolados: 'fator_upscale: N')"
+      ],
+      "modelos_por_cenario": {
+        "RealESRGAN": "general-purpose (produto/retrato_editorial)",
+        "BSRGAN": "texto e bordas nítidas (texto_na_imagem)",
+        "SwinIR": "texturas naturais/paisagem (livre)"
+      },
+      "fonte_modelos": "OpenModelDB (openmodeldb.info) — fator de magnificação no card; .pth em models/upscale_models",
+      "cadeia": "2x -> 4x = fator composto 8x DECLARADO (isolados)",
+      "vram_nota": "modelos ~64MB — desprezível vs re-render",
+      "proven": "nada — cenário NOVO 2026-09-30, NÃO medido; pasta upscale_models VAZIA (verificado 2026-09-30); nenhum .pth no disco",
+      "nao_medido": ["qualidade do upscale", "fator composto encadeado", "tempo de pass"],
+      "variavel_livre": "fator_upscale (o modelo escolhido carrega o fator — declarar)",
+      "nota": "validado = assinatura compila (validar_grafo + object_info vivo); só POST /prompt com saída real marca funcional (armadilha_validacao_estatica)"
+    }
+  },
+  "pesos_conhecidos_mb_dec": {
+    "cand-A-qwen21-Q2_K.gguf": 2466,
+    "cand-B-qwen21-Q2_K.gguf": 2562,
+    "cand-C-qwen21-Q3_K_XL.gguf": 3612,
+    "qwen3vl_8b_int8_convrot.safetensors": 9351,
+    "qwen3.5_9b_qwen_image_2.1_pe_i2i.int8_convrot.safetensors": 9471,
+    "qwen_image_2.1_vae_bf16.safetensors": 676
+  },
+  "geometria_padrao": {
+    "width": 1024,
+    "height": 1024,
+    "frames": 1
+  },
+  "util_padrao_mb_dec": 13868,
+  "envelope": {
+    "campos_obrigatorios": [
+      "veredito",
+      "prompt_expandido",
+      "sampler",
+      "scheduler",
+      "steps",
+      "isolados",
+      "motivo"
+    ],
+    "ordem_canonica": [
+      "veredito",
+      "prompt_expandido",
+      "sampler",
+      "scheduler",
+      "steps",
+      "isolados",
+      "motivo"
+    ],
+    "tipos": {
+      "veredito": "enum(veredito_r28)",
+      "prompt_expandido": "str — prompt ja expandido pelo decisor FORA do grafo (no PromptExpander ausente)",
+      "sampler": "enum(samplers.allow)",
+      "scheduler": "enum(schedulers.allow)",
+      "steps": "int 1..10000",
+      "isolados": "list[str] — variaveis que ESTE render fixa; [] = confissao de nada isolado",
+      "motivo": "str nao-vazio"
+    },
+    "fail_closed": "campo faltando / tipo errado / valor fora do allow => veredito nao_cabe + motivo envelope_incompleto:<campo>, SEM excecao"
+  },
+  "correcoes_por_execucao": {
+    "data": "2026-09-26",
+    "comum": {
+      "armadilha_validacao_estatica": {
+        "premissa": "grafo que passa no /object_info roda",
+        "falso": "verificar assinatura != verificar comportamento",
+        "casos_medidos": [
+          "ClipProjLoader device=cuda:0+mode=resident: assinatura valida, OOM em 83,61 s (util 4.548 MB, offload 2.295 MB)",
+          "LoadImage com path absoluto: assinatura valida, /prompt devolve 400 prompt_outputs_failed_validation (ComfyUI 0.37 restringe ao diretorio de input)"
+        ],
+        "regra": "so um POST /prompt com saida real marca um no como funcional. Ate la, 'validado' significa 'assinatura compila'."
+      },
+      "post_executado": {
+        "metodo": "POST /prompt + poll de /history ate saida != {}",
+        "executor": "harness/tooling/render-recipe.py",
+        "por_que_precisa": "a skill monta o grafo e nao renderiza (por desenho do executor: nao ocupar a GPU do agente pai). Sem executor, 'provado' e afirmacao sem render."
+      }
+    },
+    "imagem": {
+      "unet_canonic": {
+        "qwen-image-2.1-Q2_K.gguf": "canonico de ECONOMIA — detalhe 98,85% e contraste 33,2 no prompt 1; +1.956 MB de folga",
+        "qwen-image-2.1-Q3_K_XL.gguf": "canonico de QUALIDADE — contraste 44,5 (prompt 2) e 61,7 (prompt 3); vence 2 de 3 prompts"
+      },
+      "regra_seed": "mesma seed entre quantizacoes NAO e a mesma imagem: a quantizacao muda a trajetoria de amostragem e o resultado e outro sorteio da distribuicao. n >= 2 prompts para escolher, e comparar DENTRO da mesma execucao.",
+      "patch_arquitetura": "ComfyUI-GGUF/loader.py: elif any(n.endswith('img_in.weight') ...) -> arch_str='qwen_image'. Sem isso o GGUF nao carrega (e bare, kv=0, e o detect_arch nao conhece a naming). Backup: loader.py.bak-pre-qwenarch-20260926.",
+      "prompt_enhancer_sem_consumidor": {
+        "peso": "qwen3.5_9b_qwen_image_2.1_pe_i2i.int8_convrot.safetensors",
+        "situacao": "existe no disco, PromptExpander AUSENTE do /object_info — peso sem tomada",
+        "regra": "nao declarar prompt expansion no grafo enquanto nao houver consumidor. A skill recusa; isso e o comportamento correto."
+      },
+      "status_mods_apos_execucao": {
+        "cand-A-qwen21-Q2_K.gguf": "NAO_USADO — renomeado para o nome canonico",
+        "cand-B-qwen21-Q2_K.gguf": "DESCARTADO — orelha derretida, pior das 4",
+        "cand-C-qwen21-Q3_K_XL.gguf": "PROVADO 3x (3 prompts)",
+        "qwen-image-2.1-Q4_K_M.gguf": "LIBERADO — papel de base cumprido"
+      }
+    }
+  }
+}

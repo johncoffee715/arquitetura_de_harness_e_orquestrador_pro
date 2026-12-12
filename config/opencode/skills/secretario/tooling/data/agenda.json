@@ -1,0 +1,51 @@
+[
+  {
+    "id": "5492e968",
+    "descricao": "cientista:rodada-semanal (reagendar toda semana — GAP de daemon documentado na spec FASE0)",
+    "quando": "2026-09-20",
+    "criada_em": "2026-09-18T16:03:18.597474+00:00",
+    "feita": false
+  },
+  {
+    "id": "3a12c80f",
+    "descricao": "analise-modos-plan-build: rodada aprendiz+cientista sobre dossier knowledge/2026-09-29 (biblioteca→eventos, pedido direto do user 2026-09-29)",
+    "quando": "2026-09-29",
+    "criada_em": "2026-09-29T22:29:33.075184+00:00",
+    "feita": true
+  },
+  {
+    "id": "277cb54f",
+    "descricao": "re-crivo-cloud: crivo A/B mimo-v2.6-pro vs flash-free p/ rotas plan/build definitivas (pendente R103, alimentado pela substituicao)",
+    "quando": "2026-10-06",
+    "criada_em": "2026-09-29T22:29:33.154730+00:00",
+    "feita": false
+  },
+  {
+    "id": "c4facf7e",
+    "descricao": "newsletter semanal (janela 29set-05out): minerar aprendizados → clusters → propostas com gap/esforço/teste — gate do dono p/ forja",
+    "quando": "2026-10-06",
+    "criada_em": "2026-09-29T23:36:12.037514+00:00",
+    "feita": false
+  },
+  {
+    "id": "2571c5ee",
+    "descricao": "canary-golden: --audit (κ vs 30 rotulos validados) + colher takeovers p/ newsletter",
+    "quando": "2026-10-06",
+    "criada_em": "2026-09-30T01:25:41.890970+00:00",
+    "feita": false
+  },
+  {
+    "id": "f251bff1",
+    "descricao": "auditor-config: scan two-phase semanal do opencode.jsonc + session-cloud-route.json (humano aplica fixes)",
+    "quando": "2026-10-04",
+    "criada_em": "2026-09-30T01:25:41.959215+00:00",
+    "feita": false
+  },
+  {
+    "id": "de16c643",
+    "descricao": "vault-reactor: dreno diario (--once) da espinha de eventos — mente coletiva órgão C",
+    "quando": "2026-10-01",
+    "criada_em": "2026-10-01T01:05:15.771462+00:00",
+    "feita": false
+  }
+]

@@ -1,0 +1,2 @@
+root ::= "{" ws "\"sentimento\"" ws ":" ws ("\"positivo\"" | "\"negativo\"" | "\"neutro\"") ws "}"
+ws ::= [ \t\n]*

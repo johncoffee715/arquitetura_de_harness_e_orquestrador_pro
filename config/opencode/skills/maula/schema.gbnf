@@ -1,0 +1,19 @@
+# maula — órgão-motivação (degrau 2 roadmap senciente): schema.gbnf da saída
+# Quarteto R85: toda saída de mecanica.py DEVE casar 100% com `root`
+# (self-gate fail-closed no CLI; saída fora da gramática => exit 3).
+# Compilado pelo mini-compilador Thompson-NFA IMPORTADO de h3-cost-gate (R2).
+# Strings UTF-8 real (ensure_ascii=False); \uXXXX aceito por robustez.
+root ::= "{" ws "\"exit_status\"" ws ":" ws status "," ws "\"skill\"" ws ":" ws string "," ws "\"modo\"" ws ":" ws modo "," ws "\"run_id\"" ws ":" ws string "," ws "\"data\"" ws ":" ws string "," ws "\"publicado\"" ws ":" ws boolean "," ws "\"motivo\"" ws ":" ws string "," ws "\"sinais\"" ws ":" ws sinais "," ws "\"goal\"" ws ":" ws goal "," ws "\"telemetria\"" ws ":" ws telemetria "," ws "\"regua\"" ws ":" ws regua ws "}" ws
+status ::= "\"ok\"" | "\"failed\""
+modo ::= "\"heartbeat\"" | "\"regua\"" | "\"selftest\""
+sinais ::= "{" ws "\"eventos_ontem\"" ws ":" ws number "," ws "\"delta_eventos_ontem\"" ws ":" ws number "," ws "\"inbox_md\"" ws ":" ws number "," ws "\"espinha_ontem_existe\"" ws ":" ws boolean "," ws "\"fila_vazia\"" ws ":" ws boolean ws "}"
+goal ::= "null" | "{" ws "\"id\"" ws ":" ws string "," ws "\"descricao\"" ws ":" ws string "," ws "\"quando\"" ws ":" ws string "," ws "\"criada_em\"" ws ":" ws string "," ws "\"feita\"" ws ":" ws boolean "," ws "\"motivo\"" ws ":" ws string "," ws "\"acao\"" ws ":" ws string "," ws "\"regras\"" ws ":" ws string ws "}"
+telemetria ::= "{" ws "\"evento\"" ws ":" ws string "," ws "\"rota\"" ws ":" ws string "," ws "\"aviso\"" ws ":" ws string ws "}"
+regua ::= "{" ws "\"dias_janela\"" ws ":" ws number "," ws "\"dias_com_goal\"" ws ":" ws number "," ws "\"goals\"" ws ":" ws number "," ws "\"acoes\"" ws ":" ws number "," ws "\"janela_fechada\"" ws ":" ws boolean "," ws "\"passa\"" ws ":" ws boolean "," ws "\"em_andamento\"" ws ":" ws boolean ws "}"
+string ::= "\"" chars "\""
+chars ::= ( [^"\\\x00-\x1F] | "\\" esc )*
+esc ::= ["\\/bfnrt] | "u" hex hex hex hex
+hex ::= [0-9a-fA-F]
+number ::= "-"? [0-9]+ ("." [0-9]+)?
+boolean ::= "true" | "false"
+ws ::= [ \t\n]*

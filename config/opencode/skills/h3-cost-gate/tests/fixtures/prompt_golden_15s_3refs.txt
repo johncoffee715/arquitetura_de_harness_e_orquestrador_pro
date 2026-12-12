@@ -1,0 +1,8 @@
+For the target video, the three reference pictures define subject identity, wardrobe, and props.
+integrated_multimodal_description: [Shot 1] A neon-lit rooftop at night where <Subject 2> (S1) says in an off-screen voiceover, <d>[English] The city never sleeps.</d>; [Shot 2] at the 6.00-second mark, the camera pushes in on <Subject 1> smiling at the skyline; [Shot 3] at the 11.00-second mark, a static shot frames <Subject 1>, <Subject 2>, and <Subject 3> side by side.
+subject_definitions: <Subject 1> is the woman in the red jacket from <Picture 2>; <Subject 2> is the tall man with glasses; <Subject 3> is the child holding a paper crane from <Picture 3>.
+summary: [keyframe completion]
+retention_analysis: <Subject 1> visual fully_preserved; <Subject 2> visual fully_preserved; <Subject 3> visual partially_preserved.
+detailed_description: Wet rooftop geometry from <Picture 1>, red jacket wardrobe from <Picture 2>, paper crane prop from <Picture 3>; medium shot at the railing, slow push-in on the smile, wide static finale framing the skyline; naturalistic night color grade.
+overall_soundscape: Distant traffic hum, rooftop wind, muffled street chatter far below.
+non_diegetic_music: N/A

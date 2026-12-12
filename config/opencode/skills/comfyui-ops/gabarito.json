@@ -1,0 +1,25 @@
+{
+  "feature": "comfyui-ops",
+  "version": "1.0.0",
+  "descricao": "Operação/stack da ComfyUI: canais de update, assets por GPU, boot modes, storage split, snapshots, placement de pesos.",
+  "allow": {
+    "tools": ["read", "grep", "glob", "shell", "write (só YAML/config)"],
+    "paths": [
+      "**/ComfyUI*/**",
+      "**/extra_model_paths.yaml",
+      "**/models/** (leitura/listagem)",
+      "**/custom_nodes/** (leitura)"
+    ],
+    "apis": ["http://127.0.0.1:8189/*", "github.com (releases read)"],
+    "formats": ["yaml", "json", "md"],
+    "sampling": {"temperature": 0.1, "top_p": 0.9}
+  },
+  "deny": {
+    "paths": ["**/.env", "**/*.key", "**/*.pem", "~/.ssh/**"],
+    "actions": [
+      "mover/deletar pesos com o servidor em execução (SIGBUS)",
+      "fazer pip install de pacote sem check de requirements.txt do projeto",
+      "apagar snapshot existente"
+    ]
+  }
+}

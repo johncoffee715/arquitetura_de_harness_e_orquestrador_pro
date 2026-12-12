@@ -1,0 +1,48 @@
+{
+  "skill": "makemore",
+  "provenance": {
+    "origem": "helenizado:hefesto — absorcao 2026-10-17 (pipeline decompilacao->autofagia->helenizacao->forja)",
+    "fontes": [
+      {"id": "script-dono-bigrama", "descricao": "script Python puro do dono (contagem de bigramas com sentinela '.', MLE, random.choices encadeado) — fonte canonica LOCAL do packet GM 17/10", "sha256": "b648c7585f73ebcd4338eb9829fa554bafc0da4eadb1d365ebfcd888aa91cb90", "evidencia": "2 runs medidos divergem (nao-deterministico)"},
+      {"id": "repo-makemore", "url": "https://github.com/karpathy/makemore", "licenca": "MIT", "descricao": "autoregressive character-level LM; escada bigram->MLP(Bengio2003)->CNN(WaveNet)->RNN(Mikolov2010)->LSTM(Graves2014)->GRU(Cho2014)->Transformer(Vaswani2017); PyTorch e unico requirement do repo (nao absorvido)"},
+      {"id": "gist-microgpt", "url": "https://gist.github.com/karpathy/8627fe009c40f57531cb18360106ce95", "descricao": "microgpt.py ~200 linhas: GPT atomico puro Python (autograd Value, transformer 1 camada, Adam, BOS) — referencia pedagogica da evolucao maxima, NAO absorvida como codigo"},
+      {"id": "names.txt", "url": "https://raw.githubusercontent.com/karpathy/makemore/master/names.txt", "sha256": "0a30b5557f192f32ab962680889aac5f6fda0f4cecf40a6d0b5694f58ea8cc4d", "descricao": "32033 palavras (32k nomes ssa.gov 2018); medido: 27 chars unicos c/ sentinela, 627 bigramas unicos, 228146 bigramas totais, log-loss MLE treino 3.5404 bits/bigrama vs uniforme 4.7549"},
+      {"id": "asset-nomes-en-1000", "path": "assets/nomes-en-1000.txt", "sha256": "1632fb9e36e2f1f9138f49005a5bda4e0900c2b56ac9c69cc6c07225997ec6d5", "descricao": "primeiras 1000 linhas de names.txt (deterministico; as mais populares de 2018 — vies documentado, nao oculto)"}
+    ],
+    "gap_r8": "grep makemore|bigrama|bigram|markov no catalogo de 170+ skills: NENHUMA skill gera nomes/codenames/sintese lexica (andrej-karpathy-skills = 4 gates de coding, outra coisa). JEV :9198 (edgejev-neural, 122ms): rota=forjar_skill p=0.9476 conf 0.7824; pergunta de duplicacao=moeda corrida (0.5012x0.4988, conf 0.0) — sem sinal, o grep deterministico e a evidencia",
+    "a2a": "rodada parcial: proposer :9088 ouviu (endossou subset-1000, gerar+stats+smoke, CDF+bisect); refuters :9090/:9092/:9086 DOWN em cascata (3 redflags registradas) — refutacao pre-execucao R88 assumida internamente (documentada no SKILL.md)"
+  },
+  "decisoes_r88": [
+    {"id": "D1-nome", "decisao": "makemore", "porque": "gatilho natural (termo usado pelo dono), provenance MIT citada, busca reversa funciona; 'gerador-de-nomes' entra como gatilho na description"},
+    {"id": "D2-corpus-default", "decisao": "asset embutido 1000 nomes + --corpus arbitrario", "porque": "usabilidade imediata sem rede; vies das 1000 mais populares e DOCUMENTADO; corpus completo referenciado por URL+sha"},
+    {"id": "D3-escopo", "decisao": "gerar|stats|smoke no mesmo arquivo", "porque": "log-loss e a ponte pedagogica bigrama->transformer (metrica unificante da serie Zero-to-Hero) e custa ~15 linhas; smoke e o self-test executavel real dos 4 selfs"},
+    {"id": "D4-determinismo", "decisao": "random.Random(seed) + CDF inteiro + bisect", "porque": "zero floats na amostragem, aritmetica auditavel; o random.choices do original e nao-reprodutivel (E-005) e fragil cross-versao"},
+    {"id": "D5-guard", "decisao": "max(64, 2*maior_palavra) + teto 20n+64 tentativas", "porque": "while True nu do original pode alongar cadeia em corpus degenerado; guard adaptativo nao aperta corpora legitimos"},
+    {"id": "D6-ineditos", "decisao": "filtro default ON (--aceitar-existentes desliga)", "porque": "makemore = 'make MORE': nomes que jah existem no corpus nao sao novidade; lote tambem deduplica"},
+    {"id": "D7-categoria", "decisao": "skill-tecnica", "porque": "categoria majoritaria da casa p/ ferramentas tecnicas (55 usos); skill e ZERO-LLM, nao roteia motor de inferencia"}
+  ],
+  "casos": [
+    {"id": "c1-determinismo", "descricao": "CASO FALSIFICAVEL: gerar --seed 42 duas vezes => lotes byte-identicos (o original FALHA nisto: 2 runs medidos divergem)", "entrada": {"cmd": "gerar", "n": 12, "seed": 42}, "esperado": "stdout 1 linha JSON, 2 execucoes iguais em byte", "gate": "diff das 2 saidas vazio"},
+    {"id": "c2-fail-closed-corpus", "descricao": "CASO FALSIFICAVEL: --corpus inexistente => exit 2 + stderr nomeando o path, ZERO stdout", "entrada": {"cmd": "gerar", "corpus": "/tmp/nao-existe.txt"}, "esperado": "exit 2, nada de JSON solto"},
+    {"id": "c3-auto-gate-gbnf", "descricao": "CASO FALSIFICAVEL: toda saida casa schema.gbnf no mini-compilador IMPORTADO de h3-cost-gate (compilar_grammar+match); violacao => exit 3", "entrada": {"cmd": "stats"}, "esperado": "grammar.match(saida) true"},
+    {"id": "c4-ineditos", "descricao": "CASO FALSIFICAVEL: nome gerado presente no corpus e descartado por default; com --aceitar-existentes pode repetir", "entrada": {"cmd": "gerar", "n": 50, "seed": 7}, "esperado": "0 intersecao com casefold do corpus"},
+    {"id": "c5-smoke-4-selfs", "descricao": "CASO FALSIFICAVEL: smoke roda 4 selfs (determinismo, vocabulario, fail_closed, rebuild) em fixture /tmp e devolve checks todos =ok", "entrada": {"cmd": "smoke"}, "esperado": "checks 4x ok, exit 0, skills reais intactas"},
+    {"id": "c6-guard-adaptativo", "descricao": "CASO FALSIFICAVEL: corpus degenerado com cadeias longas nao hang — teto de tentativas devolve failed honesto em vez de loop infinito", "entrada": {"cmd": "gerar", "corpus": "fixture-1-palavra"}, "esperado": "termina com exit 0/1 (nunca hang)"}
+  ],
+  "allow": [
+    "corpus local 1-palavra-por-linha (qualquer alfabeto UTF-8 sem a sentinela '.')",
+    "seed qualquer inteiro (negativo incluso)",
+    "asset default assets/nomes-en-1000.txt (sha documentado)",
+    "import do mini-compilador GBNF de h3-cost-gate via importlib (R2)",
+    "execucao offline total (zero rede em runtime)"
+  ],
+  "deny": [
+    "rede em runtime (o urlopen do original e EXPURGADO — fail-closed)",
+    "copiar implementacao literal do Karpathy (a essencia foi re-construida: CDF inteiro, guard, filtro, saida tipada)",
+    "PyTorch ou qualquer dependencia alem de stdlib",
+    "aceitar palavra contendo a sentinela reservada '.' (corrompe o grafo)",
+    "LLM no veredito (skill 100% deterministica)",
+    "smoke tocando skills reais (fixture /tmp somente)",
+    "saida JSON sem auto-gate GBNF (exit 3/4 sem JSON solto)"
+  ]
+}

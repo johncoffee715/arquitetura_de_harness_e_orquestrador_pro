@@ -1,0 +1,9 @@
+root ::= "{" ws "\"primario\"" ws ":" ws primario ws "," ws "\"latencia_ms\"" ws ":" ws lat ws "," ws "\"veredito\"" ws ":" ws veredito ws "," ws "\"atendeu\"" ws ":" ws atendeu ws "," ws "\"evento\"" ws ":" ws evento ws "," ws "\"drill\"" ws ":" ws bool ws "}" 
+primario ::= "\"online\"" | "\"offline\""
+lat ::= "null" | number
+veredito ::= "\"correto\"" | "\"incorreto\"" | "\"sem_resposta\""
+atendeu ::= "\"edgejev-9198\"" | "\"ha-adapter-9187\"" | "\"ha-adapter-9187-spawn\"" | "\"nenhum\""
+evento ::= "\"normal\"" | "\"takeover\"" | "\"queda_total\""
+bool ::= "true" | "false"
+number ::= "-"? [0-9]+ ("." [0-9]+)?
+ws ::= [ \t\n]*

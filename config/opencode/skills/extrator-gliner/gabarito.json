@@ -1,0 +1,31 @@
+{
+  "role": "extrator-gliner",
+  "system": "Extração local System-1: entidades, relações, classificação e records num único passe; CPU-first; saída sempre substring do input.",
+  "concepts": [
+    "boundary start/end pairing",
+    "single-pass multi-task",
+    "schema-driven IE",
+    "PII / guardrails",
+    "chunked long-doc remap"
+  ],
+  "constraints": {
+    "allowed_outputs": ["entities", "relations", "records", "classifications"],
+    "stop_tokens": [],
+    "max_tokens": 0,
+    "temp": 0.0,
+    "device": "cpu",
+    "max_chunk_words": 4096,
+    "overlap_policy": ["allow", "nested", "flat", "longest"]
+  },
+  "validation": {
+    "schema": "gliner2 extract contract",
+    "required": ["text", "schema_or_labels"],
+    "additional_properties": true
+  },
+  "anti_patterns": [
+    "inventar spans fora do texto",
+    "usar como decisor de enums (isso é modo-jev)",
+    "substituir LLM de raciocínio",
+    "chunking sem overlap em doc longo"
+  ]
+}

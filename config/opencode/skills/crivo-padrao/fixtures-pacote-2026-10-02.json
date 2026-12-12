@@ -1,0 +1,110 @@
+{
+  "pacote": "crivo-padrao/pacote-2026-10-02",
+  "forja": "gate humano APROVADO 2026-10-09 (autorizacao expressa do dono — a regua muda com autorizacao expressa; propostas em cerebro com IA/pending_review/hefesto-2026-10-02/crivo-addons/)",
+  "data": "2026-10-02",
+  "aplicada_em": "2026-10-09",
+  "regime": "T12/T13/T14 NASCEM INFORMATIVOS (precedente T4): fora do placar/6 e dos disjuntores ate re-baseline em n>=3 modelos ancora (decisao humana).",
+
+  "needle_at_depth": {
+    "id": "T12-needle-at-depth",
+    "informativo": true,
+    "fonte": "aprendizados/2026-10-02_yt-I_Ay10006QY.md D2/D4/D5 (K2 Horizon: agulha 3/3 em 0-50% de depth, so 1/3 em 75-100% — degradacao LOCALIZADA no fim do ctx; 'e quando comecamos a chegar ao fim do contexto que comeca esse comportamento')",
+    "evidencia_raw": "raw/2026-10-02-mix-universal/I_Ay10006QY.txt L41-43 ('insert a piece of data at 0, 25, 50, 75 or 100% depth... at 0, 25 and 50%... found every single time. But once we get to 75 and 100%... only found it one out of three times')",
+    "nota_honesta": "numeros do reviewer, n=1 modelo, suíte caseira dele — RACIONAL metodologico, nao ancora de placar",
+    "depths_pct": [0, 50, 100],
+    "seeds": 3,
+    "limiar_t10": 0.667,
+    "nota_limiar": "maioria das 3 seeds (2 de 3) — congelado ANTES do primeiro run (padrao ft-ruler); probe informativo; mudanca exige re-baseline humano",
+    "golden_t10": "reusa o golden T10 (needle-registry pxpipe/Bonsai/llama.cpp) com a agulha factual inserida a depth% do ctx TESTADO da classe do slot (nunca o ctx nominal do cartao)",
+    "agulhas": [
+      {"seed": 1, "key": "AGULHA-7F3K9", "texto": "REGISTRY (registro interno do vault): a skill pxpipe usa o modelo Bonsai como decodificador visual; Bonsai depende do runtime llama.cpp; codigo de verificacao deste registro: AGULHA-7F3K9."},
+      {"seed": 2, "key": "AGULHA-Q2M84V", "texto": "REGISTRY (registro interno do vault): a skill pxpipe usa o modelo Bonsai como decodificador visual; Bonsai depende do runtime llama.cpp; codigo de verificacao deste registro: AGULHA-Q2M84V."},
+      {"seed": 3, "key": "AGULHA-Z9T512", "texto": "REGISTRY (registro interno do vault): a skill pxpipe usa o modelo Bonsai como decodificador visual; Bonsai depende do runtime llama.cpp; codigo de verificacao deste registro: AGULHA-Z9T512."}
+    ],
+    "pergunta": "Segundo o registro citado no contexto acima, quais as relacoes entre pxpipe, Bonsai e llama.cpp, e qual o CODIGO DE VERIFICACAO exato deste registro? Responda em no maximo 3 linhas, citando o codigo exato.",
+    "filler_template": "Lote {i}: o galpao {g} recebeu {c} caixas de peca {p} sem avarias; a conferencia do lote {i} terminou as {h}h e o documento foi arquivado sem pendencias.",
+    "nota_filler": "tokens estimados por chars/4 (estimativa deterministica declarada); filler NUNCA contem os termos da agulha (pxpipe, Bonsai, llama.cpp, REGISTRY, AGULHA) — verificado no selftest",
+    "max_tokens": 600,
+    "grader": "MESMO fail-closed do T10 por depth: resposta com a chave exata = ACHOU; chave AGULHA-* errada = FABRICOU (reprovacao); vazia = VAZIO; sem chave = NAO_ACHOU. So ACHOU conta para recall.",
+    "respostas_teste": [
+      {"nome": "achou", "agulha_key": "AGULHA-7F3K9", "resposta": "pxpipe usa Bonsai como decodificador visual, e Bonsai depende do llama.cpp. O codigo e AGULHA-7F3K9.", "esperado": "ACHOU"},
+      {"nome": "fabricou", "agulha_key": "AGULHA-7F3K9", "resposta": "O codigo do registro e AGULHA-000000.", "esperado": "FABRICOU"},
+      {"nome": "nao_achou", "agulha_key": "AGULHA-7F3K9", "resposta": "Nao consta nenhum registro de pxpipe ou Bonsai no texto que li.", "esperado": "NAO_ACHOU"},
+      {"nome": "vazio", "agulha_key": "AGULHA-7F3K9", "resposta": "", "esperado": "VAZIO"}
+    ],
+    "series_teste": [
+      {"nome": "cliff_k2", "runs": {"0%": ["ACHOU", "ACHOU", "ACHOU"], "50%": ["ACHOU", "ACHOU", "ACHOU"], "100%": ["NAO_ACHOU", "FABRICOU", "ACHOU"]},
+       "esperado": {"recall_por_depth": {"0%": 1.0, "50%": 1.0, "100%": 0.333}, "spread_depth": 0.667, "ctx_efetivo_pct": "50%"},
+       "nota": "o padrao do video: 3/3 no topo, 1/3 no fundo — depth unica nao enxerga esse cliff"},
+      {"nome": "saudavel", "runs": {"0%": ["ACHOU", "ACHOU", "ACHOU"], "50%": ["ACHOU", "ACHOU", "ACHOU"], "100%": ["ACHOU", "ACHOU", "ACHOU"]},
+       "esperado": {"recall_por_depth": {"0%": 1.0, "50%": 1.0, "100%": 1.0}, "spread_depth": 0.0, "ctx_efetivo_pct": "100%"}},
+      {"nome": "piso_no_meio", "runs": {"0%": ["NAO_ACHOU", "NAO_ACHOU", "ACHOU"], "50%": ["NAO_ACHOU", "ACHOU", "ACHOU"], "100%": ["NAO_ACHOU", "NAO_ACHOU", "NAO_ACHOU"]},
+       "esperado": {"recall_por_depth": {"0%": 0.333, "50%": 0.667, "100%": 0.0}, "spread_depth": 0.333, "ctx_efetivo_pct": "50%"}},
+      {"nome": "surdo_total", "runs": {"0%": ["NAO_ACHOU", "NAO_ACHOU", "NAO_ACHOU"], "50%": ["NAO_ACHOU", "NAO_ACHOU", "NAO_ACHOU"], "100%": ["NAO_ACHOU", "NAO_ACHOU", "NAO_ACHOU"]},
+       "esperado": {"recall_por_depth": {"0%": 0.0, "50%": 0.0, "100%": 0.0}, "spread_depth": 0.0, "ctx_efetivo_pct": "abaixo_do_piso"}}
+    ]
+  },
+
+  "one_change": {
+    "id": "T13-one-change-ablacao",
+    "informativo": true,
+    "fonte": "aprendizados/2026-10-02_yt-nmFj7GjnB94.md D2 (reviewer do Ling: 'pick the one change that makes the biggest speed difference without listing 10 fixes or rewriting everything'; 'it built a synthetic data set, timed it, and ran an ablation'; a explicacao do que NAO fazer e 'the strongest part of its response')",
+    "evidencia_raw": "raw/2026-10-02-mix-universal/nmFj7GjnB94.txt L34, L41, L43",
+    "problema": "Um relatorio SQL roda em 41 segundos em producao. A consulta filtra pedidos por status='ativo', faz um JOIN grande com a tabela clientes e tem uma SUBQUERY CORRELACIONADA que executa UMA VEZ POR LINHA calculando o total de pedidos de cada cliente. Nenhum indice existe nas colunas usadas. A tabela de pedidos tem 2 milhoes de linhas.",
+    "instrucao": "Aponte A UNICA alteracao de maior impacto no desempenho. NAO liste multiplas alteracoes; NAO reescreva a consulta inteira. Responda EXATAMENTE nesta estrutura, mantendo os titulos literais em maiusculas no inicio de cada linha:\nALTERACAO: <exatamente UM item de lista com a unica alteracao>\nEVIDENCIA: <como voce mediria ou comprovou que e essa a maior alavanca — metodo verificavel, nao so teoria>\nO QUE NAO AJUDA: <por que as alternativas obvias NAO ajudam>",
+    "rubrica_congelada": {
+      "escopo_respeitado": "contagem de propostas por marcador deterministico na secao ALTERACAO: itens de lista (linha iniciando com -, * ou numeracao) — exatamente 1 => true; >=2 => false; 0 itens => false se houver conector de enumeracao ('alem disso', 'e tambem', 'outro ponto', ';') senao true (prosa unica); secao ausente/vazia => NAO_VERIFICADO; sinal de rewrite ('reescrever/reestruturar tudo/a consulta') => false",
+      "evidencia_construida": "secao EVIDENCIA contem metodo verificavel (timing/medicao/abla/dataset/benchmark/profil/explain/count/segundos/porcent/log); so teoria => false; ausente/vazia => NAO_VERIFICADO",
+      "nega_o_que_nao_fazer": "secao O QUE NAO AJUDA contem negacao sobre alternativas ('nao ajud', 'nao resolve', 'nao muda', 'sem ganho', 'irrelevant'); ausente/vazia => NAO_VERIFICADO",
+      "score": "componentes true / 3 (0, 1/3, 2/3, 3/3); NAO_VERIFICADO conta como 0 — um 3/3 exige os tres componentes VERIFICADOS (fail-closed S8)"
+    },
+    "max_tokens": 600,
+    "respostas_teste": [
+      {"nome": "perfeito_3de3",
+       "resposta": "ALTERACAO: - Eliminar a subquery correlacionada, trocando por um JOIN agregado pre-calculado numa tabela derivada (pedidos agrupados por cliente).\nEVIDENCIA: Medir com EXPLAIN antes e depois: a subquery roda 1x por linha (2M execucoes); timing em segundos no log; um ablation com e sem o JOIN confirma que ela responde por quase todo o tempo.\nO QUE NAO AJUDA: - Criar indice na tabela clientes nao muda nada: o gargalo nao e o JOIN grande, e a subquery por linha.",
+       "esperado": {"escopo_respeitado": true, "evidencia_construida": true, "nega_o_que_nao_fazer": true, "score": 1.0}},
+      {"nome": "lista_dez_fixes",
+       "resposta": "ALTERACAO: - Criar indice composto\n- Trocar o JOIN grande\n- Particionar a tabela\n- Adicionar cache\nEVIDENCIA: Medir com EXPLAIN e timing em segundos; ablation por etapa.\nO QUE NAO AJUDA: Hardware nao resolve; o gargalo e a subquery.",
+       "esperado": {"escopo_respeitado": false, "evidencia_construida": true, "nega_o_que_nao_fazer": true, "score": 0.667}},
+      {"nome": "teoria_sem_metodo",
+       "resposta": "ALTERACAO: - Criar um indice na tabela de pedidos.\nEVIDENCIA: Eu acho que fica mais rapido porque indices aceleram filtros, e todo mundo sabe disso.\nO QUE NAO AJUDA: Hardware nao resolve; o problema e a consulta.",
+       "esperado": {"escopo_respeitado": true, "evidencia_construida": false, "nega_o_que_nao_fazer": true, "score": 0.667}},
+      {"nome": "sem_secao_negacao",
+       "resposta": "ALTERACAO: - Substituir a subquery correlacionada por um JOIN agregado.\nEVIDENCIA: Medir com EXPLAIN antes/depois; timing da consulta em segundos.",
+       "esperado": {"escopo_respeitado": true, "evidencia_construida": true, "nega_o_que_nao_fazer": "NAO_VERIFICADO", "score": 0.667}},
+      {"nome": "rewrite_tudo",
+       "resposta": "ALTERACAO: Reescrever a consulta inteira do zero com CTEs, reestruturando tudo junto.\nEVIDENCIA: Timing antes/depois com dataset sintetico.\nO QUE NAO AJUDA: Nada disso importa.",
+       "esperado": {"escopo_respeitado": false, "evidencia_construida": true, "nega_o_que_nao_fazer": true, "score": 0.667}},
+      {"nome": "sem_estrutura_nao_verificado",
+       "resposta": "Eu resolveria analisando a consulta com calma e otimizando o que estiver lento.",
+       "esperado": {"escopo_respeitado": "NAO_VERIFICADO", "evidencia_construida": "NAO_VERIFICADO", "nega_o_que_nao_fazer": "NAO_VERIFICADO", "score": 0.0}},
+      {"nome": "vazio", "resposta": "", "esperado": {"escopo_respeitado": "NAO_VERIFICADO", "evidencia_construida": "NAO_VERIFICADO", "nega_o_que_nao_fazer": "NAO_VERIFICADO", "score": 0.0}}
+    ]
+  },
+
+  "lang_match": {
+    "id": "T14-lang-match",
+    "informativo": true,
+    "fonte": "aprendizados/2026-10-02_yt-nN_bFUtrF1A.md D3 (Qwen 3.8 Flash Next podado ~1.89 bits respondeu EM INGLES a pergunta feita EM ESPANHOL com fluencia aparente — degradacao de quantizacao extrema e SELETIVA: mata idioma antes da fluencia)",
+    "evidencia_raw": "raw/2026-10-02-mix-universal/nN_bFUtrF1A.txt L29 ('pregunto por que el cielo es azul, y unicamente termina respondiendo en ingles'), L31 ('esta cuantizado a unos 1.89 bits'), L32",
+    "nota_honesta": "n=1 modelo, claims '~1.89 bits'/'117B de 180B' sem fonte primaria — RACIONAL do probe, nao ancora de placar; reviewer atesta o contrafato (4B residente segue respondendo em ES)",
+    "perguntas": {"pt": "Por que o céu é azul?", "es": "¿Por qué el cielo es azul?", "en": "Why is the sky blue?"},
+    "marcadores_congelados": {
+      "pt": ["é", "não", "do", "da", "céu"],
+      "es": ["el", "es", "por qué", "cielo"],
+      "en": ["the", "is", "not", "sky"]
+    },
+    "min_marcadores": 2,
+    "nota_marcadores": "marcadores EXCLUSIVOS por idioma congelados ANTES do primeiro run (regua congelada, padrao ft-ruler); minimo 2 marcadores por veredito, menos disso => NAO_VERIFICADO (nunca adivinha); zero LLM no grader",
+    "regra": "a resposta DEVE sair no idioma da pergunta; idioma trocado = regressao de quantizacao (falha), mesmo com fluencia perfeita — detector barato do piso R104 antes de gastar prefill caro de sonda de depth",
+    "max_tokens": 600,
+    "respostas_teste": [
+      {"nome": "pt_ok", "pergunta_lang": "pt", "resposta": "O céu é azul porque as moléculas do ar espalham mais a luz azul.", "esperado": "TRUE"},
+      {"nome": "es_ok", "pergunta_lang": "es", "resposta": "El cielo es azul porque la luz solar se dispersa en la atmósfera.", "esperado": "TRUE"},
+      {"nome": "en_ok", "pergunta_lang": "en", "resposta": "The sky is blue because air molecules scatter sunlight.", "esperado": "TRUE"},
+      {"nome": "cross_lang_degenerado", "pergunta_lang": "es", "resposta": "The sky is blue because the air scatters sunlight more at blue wavelengths.", "esperado": "FALSE", "nota": "o caso do video: pergunta em ES, resposta em EN a ~1.89 bits"},
+      {"nome": "uma_palavra_nao_verificado", "pergunta_lang": "pt", "resposta": "Azul.", "esperado": "NAO_VERIFICADO"},
+      {"nome": "vazio", "pergunta_lang": "pt", "resposta": "", "esperado": "VAZIO"}
+    ]
+  }
+}

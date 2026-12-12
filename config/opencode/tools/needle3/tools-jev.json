@@ -1,0 +1,25 @@
+[
+  {
+    "name": "gerar_questions",
+    "description": "Gera o objeto questions JEV (choice/score/noul) para um estado. Retorne SEMPRE via esta funcao.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "questions": {
+          "type": "object",
+          "description": "Mapa nome->questao. Cada questao: {type: choice|score|noul, instructions: str, criteria: object|array (choice/score)}",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "type": {"type": "string", "enum": ["choice", "score", "noul"]},
+              "instructions": {"type": "string"},
+              "criteria": {}
+            },
+            "required": ["type", "instructions"]
+          }
+        }
+      },
+      "required": ["questions"]
+    }
+  }
+]

@@ -1,0 +1,58 @@
+{
+  "schema": "guarda-cwd/v1",
+  "skill": "guarda-cwd",
+  "version": "1.0.0",
+  "descricao": "Veredito categorico de contencao de caminho. Fail-closed: a forma do dict e identica em todo caminho de codigo.",
+  "contrato": {
+    "verifica": {
+      "entradas": {
+        "caminhos": "lista de str (podem ser relativos, absolutos, com .., ~, $VAR)",
+        "raiz": "str opcional; default '.'",
+        "cwd": "Path opcional; default Path.cwd()"
+      },
+      "saida": {
+        "ok": "bool — true somente se TODOS os paths contem a raiz real",
+        "schema": "str constante 'guarda-cwd/v1'",
+        "raiz": "str — a raiz JA resolvida (realpath)",
+        "permitidos": "lista de str — paths absolutos ja resolvidos, dentro da raiz",
+        "bloqueados": "lista de {path, motivo} — motivo em {fora-da-raiz, fora-do-escopo, irresolvivel:<Tipo>}",
+        "erro": "str|null — preenchido so quando a propria raiz nao resolve"
+      }
+    },
+    "toca_dentro": {
+      "entradas": { "caminhos": "lista de str", "raiz": "str opcional", "cwd": "Path opcional" },
+      "saida": "bool — atalho para verifica()['ok']. False se QUALQUER path estiver fora."
+    },
+    "resolve": {
+      "entradas": { "caminho": "str", "cwd": "Path opcional" },
+      "saida": "Path — absoluto e REAL (segue symlink, normaliza .., expande ~ e $VAR, strict=False)"
+    }
+  },
+  "invariantes": [
+    "ok=true implica que todo path em 'permitidos' resolve dentro de 'raiz'",
+    "ok e true e 'bloqueados' e [] sao o mesmo fato, nunca discordam",
+    "um unico path ruim contamina o lote: ok=false",
+    "raiz que nao resolve -> ok=false, erro preenchido, nunca ok=true por omissao",
+    "'fora-da-raiz' = saiu da raiz mas estava no cwd; 'fora-do-escopo' = nem no cwd estava",
+    "a comparacao e por componente (Path.is_relative_to), nunca por string"
+  ],
+  "armadilhas_fechadas": {
+    "prefixo_de_nome": "/srv/dados-segredo NAO passa para raiz /srv/dados",
+    "symlink": "raiz/link -> /etc e Julgado pelo caminho REAL (/etc), nao pelo lexical (raiz/link)",
+    "path_inexistente": "Julgado mesmo sem existir — create e o caso comum",
+    "tilde_e_var": "~ e $VAR expandidos ANTES do juizo, nao depois"
+  },
+  "nao_e": [
+    "nao impede nada: e um portao, e portao se pode nao usar",
+    "nao e a barreira final: contencao real e kernel (O_NOFOLLOW), isto e defesa em profundidade",
+    "nao substitui o permission do opencode: o fix nativo fica para sessao fechada"
+  ],
+  "exemplo_veredito_bloqueado": {
+    "ok": false,
+    "schema": "guarda-cwd/v1",
+    "raiz": "/srv/projeto",
+    "permitidos": ["/srv/projeto/relatorio.md"],
+    "bloqueados": [{ "path": "/etc/shadow", "motivo": "fora-do-escopo" }],
+    "erro": null
+  }
+}

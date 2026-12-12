@@ -1,0 +1,26 @@
+# gate-broken-path — envelope do veredito (dialeto GBNF do llama.cpp)
+# PROPOSTA R114 — quarteto R85: toda saida de mecanica.py DEVE casar 100% com
+# `root` (self-check fail-closed no CLI; saida fora da gramatica => exit 3).
+# Compilado pelo mini-compilador Thompson-NFA IMPORTADO de h3-cost-gate (R2).
+# NAO-RECURSIVO por desenho (recursao = gbnf_nao_verificavel_recursao no
+# compilador da casa, ver harness-doctor): arrays via (ws "," ws T)*.
+# Strings sao ASCII puro (sem escapes \uXXXX): chars exclui \x00-\x1F, " e \.
+root ::= "{" ws "\"veredito\"" ws ":" ws veredito "," ws "\"perfil\"" ws ":" ws perfil "," ws "\"duracao_ms\"" ws ":" ws number "," ws "\"alvo\"" ws ":" ws string "," ws "\"cobertura\"" ws ":" ws cobertura "," ws "\"baseline\"" ws ":" ws baseline "," ws "\"refs_total\"" ws ":" ws number "," ws "\"fora_escopo\"" ws ":" ws number "," ws "\"vivos\"" ws ":" ws number "," ws "\"quebrados\"" ws ":" ws quebrado-array "," ws "\"orfaos\"" ws ":" ws orfao-array "," ws "\"nao_verificaveis\"" ws ":" ws nv-array "," ws "\"alertas\"" ws ":" ws str-array "," ws "\"motivo\"" ws ":" ws string ws "}" ws
+veredito ::= "\"PASS\"" | "\"FAIL\"" | "\"PASS_COM_ALERTAS\""
+perfil ::= "\"audit\"" | "\"preflight\""
+cobertura ::= "\"completa\"" | "\"parcial\""
+baseline ::= "\"ausente\"" | "\"ok\"" | "\"stale\""
+quebrado-array ::= "[" ws "]" | "[" ws quebrado (ws "," ws quebrado)* ws "]"
+quebrado ::= "{" ws "\"arquivo\"" ws ":" ws string "," ws "\"linha\"" ws ":" ws number "," ws "\"path\"" ws ":" ws string "," ws "\"status\"" ws ":" ws q-status "," ws "\"motivo\"" ws ":" ws string ws "}"
+q-status ::= "\"quebrado\"" | "\"quebrado_novo\"" | "\"quebrado_preexistente\""
+orfao-array ::= "[" ws "]" | "[" ws orfao (ws "," ws orfao)* ws "]"
+orfao ::= "{" ws "\"arquivo\"" ws ":" ws string "," ws "\"linha\"" ws ":" ws number "," ws "\"path\"" ws ":" ws string "," ws "\"status\"" ws ":" ws "\"orfao_conhecido\"" "," ws "\"motivo\"" ws ":" ws string ws "}"
+nv-array ::= "[" ws "]" | "[" ws nv (ws "," ws nv)* ws "]"
+nv ::= "{" ws "\"arquivo\"" ws ":" ws string "," ws "\"linha\"" ws ":" ws number "," ws "\"path\"" ws ":" ws string "," ws "\"status\"" ws ":" ws "\"nao_verificavel\"" "," ws "\"motivo\"" ws ":" ws string ws "}"
+str-array ::= "[" ws "]" | "[" ws string (ws "," ws string)* ws "]"
+boolean ::= "true" | "false"
+string ::= "\"" chars "\""
+chars ::= ( [^"\\\x00-\x1F] | "\\" esc )*
+esc ::= ["\\/bfnrt]
+number ::= "-"? [0-9]+ ("." [0-9]+)?
+ws ::= [ \t\n]*

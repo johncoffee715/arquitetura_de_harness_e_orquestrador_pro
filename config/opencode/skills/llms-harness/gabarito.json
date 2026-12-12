@@ -1,0 +1,152 @@
+{
+ "skill": "llms-harness",
+ "version": "1.1.0",
+ "feature": "Bundle llms.txt/llms-full.txt one-shot do harness: TODAS as skills (name + description 1-linha + categoria, ordenado R75) + regras do vault (conta-as), rebuild deterministico por sha256 (padrao glossario.py), selfcheck factual (n = ls real + jsonc skills-block + 0 duplicadas + 5 conhecidas)",
+ "descricao": "Gerador do bundle machine-readable para injecao one-shot em LLM novo (onboarding R76) e subagentes frescos. Padrao /llms.txt + /llms-full.txt do Hermes Agent (doc-hermes-agent.md D2/DELTA 2). Fail-closed: buraco de cobertura. Fail-open: frontmatter quebrado (fallback honesto), excede limite (NUNCA trunca).",
+ "conhecidas": [
+  "harness-doctor",
+  "comfy-truth",
+  "crivo-padrao",
+  "bibliotecario",
+  "gari"
+ ],
+ "allow": {
+  "tools": [
+   "read",
+   "glob",
+   "grep",
+   "shell",
+   "edit",
+   "write"
+  ],
+  "paths": [
+   "skills/llms-harness/**",
+   "skills/*/SKILL.md (READ-ONLY - fonte do bundle)",
+   "cerebro com IA/regras/*.md (READ-ONLY - fonte com --regras)",
+   "programas de apoio/opencode/config/opencode/opencode.jsonc (READ-ONLY - skills-block)",
+   "/tmp/opencode/llms-*"
+  ],
+  "apis": [],
+  "formats": [
+   "markdown (llms.txt + llms-full.txt, utf-8, deterministico)",
+   "json (envelope GBNF-tipado em stdout + bundle-manifest.json de cache)"
+  ],
+  "sampling": "sem LLM - stdlib pura, veredito deterministico"
+ },
+ "deny": {
+  "tools": [
+   "browser",
+   "webfetch"
+  ],
+  "paths": [
+   "**/.env",
+   "**/*.key",
+   "**/*.pem",
+   "cerebro com IA/raw/**"
+  ],
+  "mutacoes": [
+   "qualquer arquivo de skill/regra/jsonc - fontes sao READ-ONLY; o build so escreve no proprio --saida-dir (default: skills/llms-harness/)"
+  ]
+ },
+ "provenance": {
+  "gap": {
+   "fonte": "cerebro com IA/decisoes/2026-09-30-forja-ranking-do-dia.md L35 (FORJA R7, #7)",
+   "citacao": "O indice de 100+ skills e escrito a mao e nao existe bundle one-shot para injetar em LLM novo (onboarding R76) ou subagente fresco; mecanico, deterministico (rebuild por sha256 - padrao do glossario.py)"
+  },
+  "delta2_hermes": {
+   "fonte": "cerebro com IA/aprendizados/2026-09-30_doc-hermes-agent.md D2/DELTA 2",
+   "citacao": "'curated index of every doc page with short descriptions' + 'Generated fresh on every deploy' - a casa tem R101 mas o indice vivo e estatico (tabela escrita a mao) e nao ha bundle concatenado one-shot"
+  },
+  "teste_exato": {
+   "fonte": "decisoes/2026-09-30-forja-ranking-do-dia.md L35 coluna 'Teste falsificavel exato'",
+   "citacao": "Rebuild deterministico (sha256 estavel sem mudancas); bundle contem as ~160 skills (1 linha cada) + 78 regras; subagente fresco com bundle responde 'quais skills cobrem X' sem ls do filesystem"
+  },
+  "regras_conta_as": {
+   "medido": "ls cerebro com IA/regras/*.md = 89 notas (30/set/2026) - o piso do contrato era '78 regras' (R101), o bundle conta-as TODAS",
+   "modo": "gate DOCUMENTADO: regras_bundle == regras_disponiveis quando --regras (fail-closed em buraco)"
+  },
+  "n_ls_real": {
+   "medido": "160 dirs com SKILL.md no dia da forja (30/set/2026); o bundle inclui a PROPRIA llms-harness a partir da criacao do SKILL.md (self-referencial, padrao Hermes) - o teste de integracao computa n = ls real dinamico, nunca hardcode",
+   "modo": "skills_bundle == skills_total == n(ls real) - fail-closed"
+  },
+  "marcadores_full": {
+   "medido": "grep '^%%' em 160 SKILL.md + 89 regras = 0 colisoes (30/set/2026) - delimitadores %%llms-harness: skill|regra <nome>%% seguros para o parse factual",
+   "modo": "o selfcheck do full conta entradas pelo marcador, sem heuristica de heading"
+  },
+  "reuse_r2": {
+   "compilador_gbnf": "skills/h3-cost-gate/mecanica.py::compilar_grammar (importlib por arquivo, sem copia) - o envelope e auto-gateado contra schema.gbnf"
+  },
+  "limites_injecao": {
+   "curto_bytes": 262144,
+   "full_bytes": 4194304,
+   "modo": "orcamentos REPORTADOS (dentro_limite) - NUNCA truncam: truncar e mentir por omissao; consumidor decide (R28)"
+  }
+ },
+ "casos": [
+  {
+   "id": "rebuild-deterministico-sha-estavel",
+   "descricao": "CASO EXATO 1 do contrato: rebuild sem mudancas => sha identico (via --forcar, render fresco 2x) e cache_hit com o MESMO sha na 3a via",
+   "entrada": {
+    "skills_dir": "fixture 5 skills",
+    "regras": "--regras (3 notas fixture)"
+   },
+   "esperado": {
+    "sha_curto_1": "== sha_curto_2 == sha_curto_3",
+    "rebuild_1": true,
+    "rebuild_3": false,
+    "cache_hit_3": true
+   }
+  },
+  {
+   "id": "cobertura-n-ls-real",
+   "descricao": "CASO EXATO 2: bundle cobre N skills (n = ls real de SKILL.md), 1 linha cada, + regras conta-as",
+   "entrada": {
+    "skills_dir": "fixture 5 skills (epsilon sem frontmatter de proposito)",
+    "regras": "--regras"
+   },
+   "esperado": {
+    "veredito": "OK_COM_ALERTAS (epsilon = alerta fail-open, cobertura intacta)",
+    "skills_bundle": 5,
+    "regras_bundle": 3,
+    "duplicadas": []
+   }
+  },
+  {
+   "id": "falhas-fail-closed",
+   "descricao": "duplicada (zeta declara name=gamma), skill do jsonc ausente (omega), conhecida ausente, selfcheck sem bundle => FAIL exit 1",
+   "entrada": {
+    "mutacoes": "zeta duplicada | omega no jsonc sem dir | --conhecidas nao-existe | selfcheck sem build previo"
+   },
+   "esperado": {
+    "exit_code": 1,
+    "campos": [
+     "duplicadas",
+     "jsonc_faltantes",
+     "conhecidas_faltantes"
+    ]
+   }
+  },
+  {
+   "id": "query-bm25-ponte-context-selector-r95",
+   "descricao": "CASO EXATO 4 (ponte R95): mecanica.py query 'texto' => top-N skills BM25 stdlib sobre o llms.txt existente; sem bundle => exit 3 'rode build antes'",
+   "entrada": {
+    "query": "subcomando query + texto posicional (sem flag --q) + --top N",
+    "corpus": "llms.txt do --saida-dir (SO skills; linhas [regra] filtradas)"
+   },
+   "esperado": {
+    "orcamento vram llamacpp": "orcamento-llamacpp no top-3",
+    "transcrever audio": "buzz ou skill de audio no top-3",
+    "pre compactacao contexto": "pre-compact-gate no top-3",
+    "veredito_vazio": "so stopwords => {veredito: vazio, top: []}, exit 0",
+    "sem_bundle": "exit 3 'rode build antes' (fail-closed)"
+   }
+  }
+ ],
+ "vereditos": {
+  "OK": "cobertura 100% (n=ls real, jsonc, conhecidas, 0 dup) e nenhum alerta (exit 0)",
+  "OK_COM_ALERTAS": "cobertura 100% com observacoes fail-open - frontmatter quebrado/excede limite/dir invisivel (exit 0)",
+  "FAIL": "buraco de cobertura: n != ls real, duplicada, jsonc/conhecida ausente, jsonc ilegivel (NAO_VERIFICADO), bundle ausente no selfcheck (exit 1)",
+  "ok": "query com matches: top-N skills com score BM25 (exit 0)",
+  "vazio": "query sem matches/tokens: top [] honesto (exit 0, nunca inventa skill)"
+ }
+}

@@ -1,0 +1,31 @@
+# ruler-verdict.gbnf — gramática do veredito categorical R28 (skill fine-tune-oraculo)
+# Origem: helenizado de Sandeco 2026-09-28 (aula fine-tuning, id03d73qImY),
+#          deltas em aprendizados/2026-09-28_hefesto-4videos-deltas.md (D3 — régua congelada).
+# Data: 2026-09-28 · harness: llama.cpp GBNF (validação pós-decode do ft-ruler.py OU
+#        grammar-file quando um LLM emite veredito sobre a régua).
+# Regra de ouro R28: veredito é CATEGÓRICO — nunca adjetivo, nunca prosa.
+# Acoplamento: a ordem de chaves do `root` é a ORDEM_JULGAMENTO do ft-ruler.py
+#        (mudou aqui ⇒ mudou lá; o teste test_saida_json_ordem_de_chaves_fixa trava).
+#
+# Vereditos:
+#   APROVADO_CATEGORICO — 100% do golden aprovado, envelope íntegro
+#   REPROVADO_CATEGORICO — golden íntegro, mas critérios faltando
+#   NAO_VERIFICADO     — envelope incompleto / hash adulterado / evidência faltando (fail-closed)
+#   RECUSA_ESCOPO      — resultado fora do golden congelado (injeção na régua)
+
+root ::= "{" ws "\"veredito\"" ws ":" ws veredito ws "," ws "\"nota_r34\"" ws ":" ws number ws "," ws "\"ts_julgamento\"" ws ":" ws string ws "," ws "\"hash_congelado\"" ws ":" ws string ws "," ws "\"total_itens\"" ws ":" ws integer ws "," ws "\"aprovados\"" ws ":" ws integer ws "," ws "\"reprovados\"" ws ":" ws integer ws "," ws "\"nao_verificados\"" ws ":" ws integer ws "," ws "\"recusas_escopo\"" ws ":" ws integer ws "," ws "\"itens\"" ws ":" ws itens ws "}" ws
+
+veredito ::= "\"APROVADO_CATEGORICO\"" | "\"REPROVADO_CATEGORICO\"" | "\"NAO_VERIFICADO\"" | "\"RECUSA_ESCOPO\""
+
+# Modo solo: quando o LLM deve emitir SOMENTE o veredito (sem envelope JSON),
+# a saída é a palavra crua — um dos quatro, nada mais.
+veredito_solo ::= "APROVADO_CATEGORICO" | "REPROVADO_CATEGORICO" | "NAO_VERIFICADO" | "RECUSA_ESCOPO"
+
+itens ::= "[" ws (item (ws "," ws item)*)? ws "]"
+item ::= "{" ws "\"id\"" ws ":" ws string ws "," ws "\"veredito\"" ws ":" ws veredito ws "," ws "\"criterios_ok\"" ws ":" ws integer ws "," ws "\"criterios_total\"" ws ":" ws integer ws "," ws "\"criterios_faltantes\"" ws ":" ws strings (ws "," ws "\"motivo\"" ws ":" ws string)? ws "}"
+strings ::= "[" ws (string (ws "," ws string)*)? ws "]"
+integer ::= ("0" | [1-9] [0-9]*)
+number ::= "-"? ("0" | [1-9] [0-9]*) ("." [0-9]+)? ([eE] [-+]? [0-9]+)?
+string ::= "\"" char* "\""
+char ::= [^"\\\x7F\x00-\x1F] | "\\" (["\\/bfnrt] | "u" [0-9a-fA-F] [0-9a-fA-F] [0-9a-fA-F] [0-9a-fA-F])
+ws ::= ([ \t\n\r])*

@@ -1,0 +1,690 @@
+{
+  "skill": "aprimoro-video",
+  "versao": "1.1.0",
+  "data": "2026-09-30",
+  "origem": "forja executor-f4, task 'QUARTO DE QUARTETOS — aprimorar output de VIDEO' + 2026-09-30 (pipeline microsolder-producao, E1-E5: beco H3-vídeo REABERTO COM CONDIÇÕES — Q4_K_M PROVADO no teto 608×352 (E2); teto geométrico medido (E1/E3); lição ref_image_size (E5); a antiga parede aritmética era co-residência mal modelada (R5))",
+  "fonte_verificacao": "ComfyUI 127.0.0.1:8189 /object_info ao vivo 2026-09-26; rotas PROVADAS: h3-hybrid-gguf-q2k.json (saida real h3-hybrid-teste_00001_.mp4) e 02-wan22-ti2v-mascote-andando.json (2 renders, ~20min/4s); tamanhos medidos com stat",
+  "quarteto_r85": [
+    "SKILL.md",
+    "gabarito.json",
+    "mecanica.py",
+    "schema.gbnf"
+  ],
+  "doutrina": [
+    "DOCTRINA DO CRIVO: toda medicao declara a variavel isolada. Numero sem variavel isolada declarada NAO e atribuivel.",
+    "FAIL-CLOSED: envelope com campo faltando => veredito negativo, NUNCA excecao.",
+    "Nenhuma constante de qualidade: o que nao foi medido esta sem numero."
+  ],
+  "veredito_r28": [
+    "cabe",
+    "cabe_com_offload",
+    "nao_cabe"
+  ],
+  "veredito_fail_closed": "nao_cabe",
+  "nos": {
+    "allow": [
+      "UnetLoaderGGUF",
+      "UNETLoader",
+      "CLIPLoader",
+      "ClipProjLoader",
+      "CLIPTextEncode",
+      "VAELoader",
+      "KSampler",
+      "KSamplerSelect",
+      "BasicScheduler",
+      "CFGGuider",
+      "RandomNoise",
+      "SamplerCustomAdvanced",
+      "ModelSamplingSD3",
+      "Wan22ImageToVideoLatent",
+      "MiniMaxH3EasyModelAdapter",
+      "MiniMaxH3Easy",
+      "MiniMaxH3EasyOutput",
+      "VAEDecode",
+      "VAEDecodeTiled",
+      "VAEDecodeAudio",
+      "CreateVideo",
+      "SaveVideo",
+      "LoadImage"
+    ],
+    "deny": [
+      "PromptExpander",
+      "PromptPlusPlus",
+      "UltimateSDUpscale",
+      "ImageDetailer"
+    ],
+    "nota_deny": "AUSENTES no /object_info 2026-09-26. VAEDecodeAudio esta no allow (e vivo e e a perna de audio do MESMO latent — provada no workflow minimax_h3_r2v_vega.json) mas a receita de VIDEO nao a emite: a perna de audio e dominio da skill aprimoro-audio."
+  },
+  "samplers": {
+    "allow": [
+      "res_multistep",
+      "uni_pc",
+      "uni_pc_bh2",
+      "euler",
+      "euler_ancestral",
+      "dpmpp_2m",
+      "dpmpp_2m_sde",
+      "dpmpp_3m_sde",
+      "ddim",
+      "ddpm"
+    ],
+    "proven": [
+      "res_multistep",
+      "uni_pc",
+      "euler"
+    ],
+    "nota": "res_multistep = H3 (workflow h3-hybrid provado); uni_pc = Wan 1280×704 (workflow 02 provado 2x); euler = Wan 832×480 CANÔNICO de vídeo (3ª prova, boot canônico, 2026-09-27) E TAMBÉM provado no H3 Q4_K_M 608×352 (E2, recibo_2026_09_30, pipeline microsolder-producao — 20 passos, cfg 1.0, render success 585 s). Os demais: hipotese declarada, SEM numero."
+  },
+  "schedulers": {
+    "allow": [
+      "simple",
+      "sgm_uniform",
+      "karras",
+      "exponential",
+      "ddim_uniform",
+      "beta",
+      "normal",
+      "linear_quadratic",
+      "kl_optimal"
+    ],
+    "proven": [
+      "simple"
+    ],
+    "nota": "simple e o scheduler das DUAS rotas provadas."
+  },
+  "familias": {
+    "h3": {
+      "cenarios": [
+        "h3_hybrid_i2v",
+        "livre_h3"
+      ],
+      "mods": [
+        "minimax_h3_ref2va_pruned-Q2_K.gguf",
+        "minimax_h3_ref2va_pruned-Q3_K.gguf",
+        "MiniMax-H3-Ref2VA-Pruned-Q4_K_M.gguf"
+      ]
+    },
+    "wan": {
+      "cenarios": [
+        "canonico_wan22_ti2v",
+        "mascote_i2v_wan",
+        "livre_wan"
+      ],
+      "mods": [
+        "wan2.2_ti2v_5B_fp16.safetensors",
+        "Wan2.2-TI2V-5B-Q4_K_M.gguf"
+      ]
+    }
+  },
+  "mods": {
+    "minimax_h3_ref2va_pruned-Q2_K.gguf": {
+      "mb_dec": 6678,
+      "loader": "UnetLoaderGGUF",
+      "familia": "h3",
+      "status": "PROVADO",
+      "evidencia": "workflow h3-hybrid-gguf-q2k.json testado com saida real (h3-hybrid-teste_00001_.mp4) na Vega 16GB; rota mais estavel — nenhum passo de requantizacao (README workflows comfyui)"
+    },
+    "minimax_h3_ref2va_pruned-Q3_K.gguf": {
+      "mb_dec": 8716,
+      "loader": "UnetLoaderGGUF",
+      "familia": "h3",
+      "status": "NAO_PROVADO",
+      "evidencia": "CANDIDATO-GEOMETRIA-MAIOR (recibo_2026_09_30): zero medição própria — o datum antigo 'o irmao Q4_K roda mas e CPU-bound (1h+)' caiu com o E2 (era a era da co-residência mal modelada). Com o orçamento LINEAR da FATIA DE ATENÇÃO, os 8,72 GB deixam mais headroom que o Q4_K_M 10,76 GB — agora RELEVANTE p/ geometria acima do teto 608×352 (a antiga 'MOOT pela aritmética do beco' caiu com a reabertura E2)"
+    },
+    "MiniMax-H3-Ref2VA-Pruned-Q4_K_M.gguf": {
+      "mb_dec": 10760,
+      "loader": "UnetLoaderGGUF",
+      "familia": "h3",
+      "status": "PROVADO",
+      "evidencia": "recibo_2026_09_30 (E2, pipeline microsolder-producao): RENDER SUCCESS 585 s na Vega 16 GB — UnetLoaderGGUF + wiring híbrido ClipProj+heretic-4B (livre_h3) + geometria 512×288→snap 608×352 (2,33 s, 56f), 20 passos euler/simple cfg 1.0. PERFIL NOVO: contraste 34,19–35,86 / entropia 6,79–6,89 / laplaciano 9,80–11,06 (7–8× o máx 1,99 do beco) / var_blocos 384–407 (25–50× o máx 18,7) + JUZ (VLM :9188) 3/3 frames COERENTES ('robô manipulando placa de circuito' — a cena do prompt). O BECO CAI: H3-vídeo com qualidade EXISTE na Vega via Q4_K_M + geometria de orçamento. CONDIÇÕES (E1/E3/E5): geometria ≤608×352-class (672×384 = OOM 4,95 GiB na fatia de atenção) + ref_image_size controlado ('match' herda a resolução da referência). Supera o datum 'CPU-bound 1 h+' da era da co-residência mal modelada; runtime LoRA sobre GGUF segue morto (977 s GPU 0%)"
+    },
+    "wan2.2_ti2v_5B_fp16.safetensors": {
+      "mb_dec": 10000,
+      "loader": "UNETLoader",
+      "familia": "wan",
+      "status": "PROVADO",
+      "evidencia": "3 PROVAS: 2x no 1280×704×121 (~20 min/4s, boot seco) e 1x no 832×480×97 CANÔNICO (2026-09-27, boot canônico, euler/simple/20/cfg 6.0/shift 8 + VAEDecodeTiled, 38,84 s/it, 18,03 min, pico 8,10 GB, mp4 655.410 B) — o BACKBONE DE VÍDEO desta máquina"
+    },
+    "Wan2.2-TI2V-5B-Q4_K_M.gguf": {
+      "mb_dec": 3433,
+      "loader": "UnetLoaderGGUF",
+      "familia": "wan",
+      "status": "NAO_PROVADO",
+      "evidencia": "baixado HOJE (2026-09-26 16:49); wiring espelha o 02 provado trocando so o loader — zero mediacao ate agora"
+    }
+  },
+  "mods_recusados": {
+    "minimax_h3_fl2va_pruned-UD-Q2_K_XL.gguf": "baixado hoje (8063 MB dec) mas o modo FL2VA NAO existe no MiniMaxH3Easy desta instalacao — modos verificados AO VIVO 2026-09-26: image/reference/digital_human. Sem no de condicionamento FL2VA provado, ligar seria inventar wiring. RECUSADO ate prova de no.",
+    "minimax_h3_fl2va_pruned-Q2_K.gguf": "modo FL2VA ausente no MiniMaxH3Easy desta instalacao (modos ao vivo 2026-09-26: image/reference/digital_human); sem no de condicionamento provado, ligar seria inventar wiring. RECUSADO ate prova de no."
+  },
+  "rotas_mortas": {
+    "minimax_h3_video_vae_int8_convrot.safetensors": "VAE int8 morre no VAEDecode com 'unexpected keyword argument input_act_weight' (comfy_kitchen 0.2.35 desalinhado do ComfyUI b5cc883) — MEDIDO no README; fp16 e o VAE das rotas provadas",
+    "unet_int8_convrot": "'missing value for argument input_act' no UNET (mesma causa) — MEDIDO; GGUF e a rota",
+    "unet_w4a8_sob_lowvram": "'cat_cuda' not implemented for Float8_e4m3fn no gfx906 sob --lowvram (patch aplicado, mas Q2_K segue mais estavel) — MEDIDO"
+  },
+  "attn_backend_materializante": {
+    "detecta": {
+      "class_type": "ModelAttentionBackend",
+      "input_attention_override": "sdpa"
+    },
+    "veredito": "nao_cabe",
+    "recusa": "recusa_escopo:attn_backend_materializante",
+    "motivo": "OOM 3 MEDIDO 2026-09-26 (2 OOMs seguidos no H3 ref2va Q2_K): atencao dense do unet materializa i²×heads×bytes_por_elemento — 16,6323 GiB (i=8929, 4 refs) e 15,3218 GiB (i=8570, 3 refs), h=56 fp32, contra 16 GB de VRAM (comfyui_8189.log:2299 e :4678). Causa-raiz: o no ModelAttentionBackend chama set_model_optimized_attention (comfy/model_patcher.py:689-695) e o override TEM PRIORIDADE sobre o global (comfy/ldm/modules/attention.py:217-223 roda antes de :233) — o --use-split-cross-attention do boot (attention.py:906-908) NUNCA roda com o no no grafo; sem mem-efficient no ROCm gfx906 (sdp_utils.cpp:505) o ATen usa backend MATH e materializa b·h·i·i em fp32. Alocacao i² nao cabe em nenhum orcamento de 16 GB independente de px/frames: REMOVA o no (ou attention_override=sdpa) ANTES do render."
+  },
+  "recusas_escopo": {
+    "boot_sem_args_canonicos": {
+      "detecta": {
+        "campo_envelope": "argv",
+        "fonte_do_argv": "GET /system_stats -> system.argv (server.py:739 'argv': sys.argv)",
+        "flags": ["--lowvram", "--use-split-cross-attention", "--reserve-vram", "--disable-pinned-memory", "--disable-async-offload"],
+        "argv_aceita": "lista (do /system_stats) OU string crua de report ('Arguments: main.py …') — qualquer outra coisa => fail-closed (TODAS as 5 faltando, nunca assumir)"
+      },
+      "veredito": "nao_cabe",
+      "recusa": "recusa_escopo:boot_sem_args_canonicos",
+      "motivo": "boot sem as 5 flags canônicas: MEDIDO 2026-09-27 08:23:45 (comfyui_8189.prev2.log:30 'Using async weight offloading with 2 streams' = sem --disable-async-offload; :31 'Enabled pinned memory 15514' = sem --disable-pinned-memory; SEM a linha 'Using split optimization for attention' = sem --use-split-cross-attention) — os reports do /system_stats às 08:35:36 e 08:47:24 mostravam 'Arguments: main.py --listen 127.0.0.1 --port 8189' e nada mais. Cada flag tem um porquê MEDIDO no cabeçalho do restart-comfy.sh:5-43: --disable-async-offload = fix do hang de 17 min (model_prefetch.py:174, deadlock 2026-09-26 15:40); --disable-pinned-memory = ROCm 5.7 gfx906 trava em pinned no offload; --reserve-vram 2.5 = o MESMO GPU dirige o monitor do KDE (abaixo disso é troca por mesa congelada); --use-split-cross-attention = fix do OOM 2 no text encoder (attention.py:268, 3,57 GiB); --lowvram = o full-load morre antes de começar. Às 16:56 de 2026-09-27 o servidor estava CAÍDO (nenhum main.py, porta fechada) e o render-2shots.py morreu com URLError [Errno 111] Connection refused DEPOIS de montar o grafo — o preflight do executor agora sai ANTES de qualquer setup. Custo real: ~2 min de GPU por falha + risco de mesa congelada."
+    },
+    "latent_rank_incompativel": {
+      "detecta": {
+        "campos_envelope": ["unet", "no_latent (class_type do nó que alimenta latent_image)"],
+        "rank_por_mod": "ranks_latent_por_mod",
+        "nos_por_rank": "nos_latent_por_rank",
+        "nao_verificado": "nó fora do catálogo OU unet sem rank comprovado => recusa (Bow-tie fail-closed, NUNCA passa por falta de prova)"
+      },
+      "veredito": "nao_cabe",
+      "recusa": "recusa_escopo:latent_rank_incompativel",
+      "motivo": "rank de latent é FORMATO de tensor, não orçamento: nenhum ajuste de VRAM/steps/quantização resolve. MEDIDO 2× em 2026-09-27: 'ValueError: not enough values to unpack (expected 5, got 3)' em comfy/ldm/wan/model.py:693 (bs, c, t, h, w = x.shape) com 'Requested to load WAN22' logo antes (comfy/model_management.py:978, classe WAN22 = comfy/model_base.py:1919) — 08:35:49.329 (comfyui_8189.prev2.log:2306-2408, 113,51 s gastos até descobrir) e 08:47:24 (report; o log da janela foi rotacionado). O Wan 2.2 TI2V SÓ aceita latent 5D; o nó que produz 5D é o Wan22ImageToVideoLatent (comfy_extras/nodes_wan.py:1435: torch.zeros([1, 48, ((length-1)//4)+1, height//16, width//16])); o render de referência que PASSOU usou exatamente Wan22ImageToVideoLatent 832×480×97. Rank 3 vem do latent de ÁUDIO (EmptyLatentAudio, comfy_extras/nodes_audio.py:34: torch.zeros([batch_size, 64, length]) — é IO.Latent e LIGA em qualquer latent_image); rank 4 vem dos latents de imagem (EmptyLatentImage, nodes.py:1273)."
+    },
+    "lora_namespace_nao_casa": {
+      "detecta": {
+        "campos_envelope": ["lora (OPCIONAL — nome/path do safetensors do LoRA)", "unet"],
+        "metodo": "header-ONLY (8 bytes u64 LE + JSON — a técnica provada do harness/tooling/merge-lora-gguf.py:123-129 SafeTensorsFile): ZERO tensor carregado, custa milissegundos",
+        "regra_de_casamento": "módulo LoRA casa com o unet sse começa com o prefixo runtime 'diffusion_model.' E o bloco está no range E o sufixo é um alvo .weight do unet — a mesma regra do runtime (comfy/lora.py:188-198 model_lora_keys_unet; o warning 'lora key not loaded' é comfy/lora.py:93)"
+      },
+      "veredito": "nao_cabe",
+      "recusa": "recusa_escopo:lora_namespace_nao_casa",
+      "motivo": "LoRA de namespace errado é no-op TOTAL descoberto tarde demais: 4× em 2026-09-27 o Qwen-Image-2512-Lightning-4steps-V1.0-fp32 (2160 chaves / 720 módulos transformer_blocks.0..59, SEM o prefixo diffusion_model.) foi aplicado a unets que não têm transformer_blocks (wan: diffusion_model.blocks.0..29 com cross_attn/self_attn/ffn; h3: diffusion_model.blocks.0..49 com attn.qkv_proj/out_proj/mlp.fc1/fc2) => 0 chaves casam => 2160 avisos 'lora key not loaded' por run e o render produz ruído/gradiente MESMO com status=success. O header de um safetensors carrega em milissegundos: a contagem exata de casadas sai ANTES do render. Caso bom medido: minimax_h3_ref2v_turbo_4step (624 chaves / 208 módulos, diffusion_model.blocks.0..49 + token_refiner.blocks.0..1) contra o H3 Q2_K = 208/208 casadas (a mesma contagem do merge-lora-gguf em produção); contra o wan = 0."
+    },
+    "attn_split_oom4": {
+      "detecta": {
+        "familia": "wan",
+        "lei": "i = T_lat×(H//32)×(W//32) com T_lat=((length-1)//4)+1 (comfy_extras/nodes_wan.py:1435, Wan22ImageToVideoLatent) e patchify (1,2,2) (comfy/model_detection.py:744, comfy/ldm/wan/model.py:505); matriz = i²×24×2 B (heads 24 = dim//128 do 5B, model_detection.py:741; fp16)"
+      },
+      "veredito": "nao_cabe",
+      "recusa": "recusa_escopo:attn_split_oom4",
+      "motivo": "OOM 4 MEDIDO 2026-09-27 (Wan 2.2 TI2V fp16, boot canônico): o attention_split só fatia se i % steps == 0 — a linha que degenera é a comfy/ldm/modules/attention.py:446: 'slice_size = q.shape[1] // steps if (q.shape[1] % steps) == 0 else q.shape[1]' — e a ladder interna (steps = 2^ceil(log2(3·matriz/livre)), :421-425; OOM => steps *= 2 até 64, :479-481) só produz POTÊNCIAS DE 2 e só SOBE, CEGA à divisibilidade. 960×544×97 => i=17×30×25=12750: matriz cheia 24×12750²×2 B = 7.803.000.000 B = 7,27 GiB (o alloc exato do OOM) — 2 OOMs idênticos com VRAM limpa (comfyui_8189.prev.log:180-186: 'increasing steps and trying again 8/16/32/64', nenhuma divide 12750=2×6375; só o 2 divide e a ladder nunca desce). 832×480×97 => i=15×26×25=9750: 9750%2==0 com steps inicial 2 => fatia 2,12 GiB => SUCCESS (38,84 s/it, 18,03 min, pico 8,10 GB). REGRA: achatar i não basta — TEM que ser divisível por uma potência de 2 alcançável pela ladder na pressão da própria geometria."
+    },
+    "h3_video_beco_medido": {
+      "detecta": {
+        "cenarios": ["h3_hybrid_i2v"]
+      },
+      "veredito": "nao_cabe",
+      "recusa": "recusa_escopo:h3_video_beco_medido",
+      "motivo": "REABERTO COM CONDIÇÕES (2026-09-30, pipeline microsolder-producao, E1-E5): este CENÁRIO (h3_hybrid_i2v: o plano Q2_K na geometria 672×384) segue recusado, mas o H3-vídeo NÃO é mais beco — E2 provou VIABILIDADE via Q4_K_M + geometria ≤608×352-class + ref_image_size controlado (render success 585 s, 20 passos euler/simple cfg 1.0, JUZ VLM :9188 3/3 frames coerentes; perfil novo laplaciano 9,80–11,06 vs máx 1,99 do beco, var_blocos 384–407 vs máx 18,7 — ver recibo_2026_09_30). O Q2_K segue MORTO com a conta n=3 (três perfis distintos, NENHUM deles uma imagem — 9 frames; a FOLHA DE FRAMES é o veredito, a métrica é só separador de perfis, NÃO decide qualidade): (a) Q2_K a 4 passos = RUÍDO (3 frames: gradiente azul + mancha marrom — renders/2026-09-27-h3-video-beco/h3-nolora-01..03.png); (b) Q2_K a 20 passos = CAMPO LISO LAVADO (3 frames: bolha laranja sobre azul — h3-20steps-01..03.png; laplaciano 4,0–5,4 vs 4,8–7,6 do ruído, contraste 21 vs 29, variância de blocos 433–470 vs 845–955): MAIS PASSOS NÃO RESGATAM a quantização; (c) SUPERADO PELA MEDIÇÃO E2 (2026-09-30): o Q4_K_M (10,76 GB) RENDERIZOU COM QUALIDADE no teto 608×352 — o antigo 'unet 11–12 GB + VAE 5,21 GB + reserve 2,5 GB = 18,9–19,9 GB > 16 GB, aritmeticamente impossível' era co-residência mal modelada (R5: somava encoder+unet+VAE durante TODAS as fases); a verdade medida: o sampling precisa de unet + FATIA DE ATENÇÃO (orçamento LINEAR em tokens: geometria × duração; duração maior ⇒ resolução menor, mesmo budget — o vídeo Skill Destiny UM5-YZDXBxQ formaliza); E1/E3 mediram o TETO: 672×384×3s (72f) = OOM 4,95 GiB na FATIA (einsum q[:,i:end]×k), idêntico com VAE fp16 e int8_convrot ⇒ o VAE NÃO é co-residente no sampling; (d) LoRA sobre GGUF em runtime é INVIÁVEL: ComfyUI-GGUF/nodes.py:44-48 (patch pendurado no peso), ops.py:186 (calculate_weight paga torch.mm out×in fp32 POR FORWARD POR CAMADA), nodes.py:97 (force_patch_weights=True mata o LowVramPatch do core) — MEDIDO: taomate_3step (181,7 MB) carrega em 25 s e roda 977 s sem fechar a 1ª iteração (GPU 0%, 1 thread CPU 101%); o turbo (1,956 GB) nem completa o load; (e) o merge offline (harness/tooling/merge-lora-gguf.py) FOI EXECUTADO e é NUMERICAMENTE CORRETO — 208/208 chaves casadas, saída 6.678.171.744 B (sha256 8a35f2beb856a40594206ac285f54ad636b830f49a429ac196339009849e4291), --validate 3 rel_err_L2 2,16/2,66/2,61% (mesma ordem do 2,02% de re-quantização, contra ~29% de erro intrínseco do Q2_K) — E AINDA ASSIM NÃO SALVA: (f) Q2_K + LoRA taomate fundido offline a 4 passos = GRANULADO (3 frames — h3-merged-01..03.png + mp4 h3_hybrid_i2v_00003_.mp4; render success 240,79 s, 4/4 it a 35,28 s/it (+4,9% vs 33,61 s/it baseline), 0 'lora key not loaded', unet 6.305,31 MB (−148 MB vs baseline); frames inspecionados por visão: gradiente de céu azul com massa marrom de manchas verticais e granulação fina, MAIS energia de alta frequência que o ruído de 4 passos, mas ZERO sujeito/silhueta/braço — o mesmo base com granulado) ⇒ MERGE NUMERICAMENTE CORRETO NÃO RECUPERA QUALIDADE DE VÍDEO: O GARGALO É A QUANTIZAÇÃO A 2 BITS DE UM MODELO DE 20B, NÃO O LORA. Métricas dos 3 perfis (mesma implementação, comparação interna — separa perfis, NÃO decide qualidade): ruído 4 passos contraste 29,20–31,06 / entropia 6,70–6,79 / laplaciano 1,46–1,70 / var_blocos 7,2–9,2; lavado 20 passos 20,97–21,99 / 6,27–6,38 / 1,25–1,53 / 5,9–13,8; granulado fundido 27,73–31,88 / 6,67–6,86 / 1,63–1,99 / 12,1–18,7. VEREDITO REABERTO (2026-09-30): H3-vídeo = VIÁVEL COM CONDIÇÕES via Q4_K_M no livre_h3 (plano explícito) — geometria ≤608×352-class (OOM medido acima, E1/E3) + ref_image_size controlado (E5: 'match' herda a resolução da referência 1344×768 → i fora da ladder → matriz CHEIA 4,95 GiB → OOM com retries 32/64 cegos; em VRAM apertada usar '1k' e/ou referência pré-redimensionada ~0,5–1MP). Este cenário (plano Q2_K morto n=3 + geometria 672×384 OOM com Q4_K_M) segue recusado; runtime LoRA sobre GGUF segue morto (o caminho turbo futuro é o port do quantize_row_q4_K_ref no merge-lora-gguf.py — hoje só sai Q2_K). H3 segue também válido como IMAGEM/áudio acoplado (aprimoro-audio); Wan 2.2 TI2V 832×480 (canonico_wan22_ti2v) segue o backbone canônico p/ geometrias grandes.",
+      "recibo_2026_09_30": {
+        "pipeline": "microsolder-producao",
+        "e2_prova_de_conceito": "MiniMax-H3-Ref2VA-Pruned-Q4_K_M.gguf (10,76 GB) via UnetLoaderGGUF + wiring híbrido ClipProj+heretic-4B (livre_h3) + geometria 512×288→snap 608×352, 2,33 s (56f), 20 passos euler/simple cfg 1.0 = RENDER SUCCESS 585 s. PERFIL NOVO: contraste 34,19–35,86 / entropia 6,79–6,89 / laplaciano 9,80–11,06 (7–8× o máximo 1,99 do beco) / var_blocos 384–407 (25–50× o máximo 18,7). JUZ (VLM :9188): 3/3 frames COERENTES ('robô manipulando placa de circuito' — a cena do prompt). O BECO CAI: H3-vídeo com qualidade EXISTE na Vega via Q4_K_M + geometria de orçamento.",
+        "e1_e3_teto_geometrico": "672×384×3s (72f) = OOM 4,95 GiB na FATIA de atenção (einsum q[:,i:end]×k) — tanto com VAE fp16 quanto int8_convrot: o VAE NÃO é co-residente no sampling (o int8 não mudou nada); o termo faltante era a FATIA DE ATENÇÃO vs headroom do unet 10,76 GB. Teto medido: 608×352-class com Q4_K_M.",
+        "e5_licao_ref_image_size": "mode=reference + media/media_1 (refs do usuário) + ref_image_size='match' HERDOU a resolução da referência (1344×768) → i fora da ladder → matriz CHEIA 4,95 GiB → OOM com retries 32/64 cegos. ref_image_size ∈ [match, 1k, 1.5k, 2k, original] — em VRAM apertada usar '1k' e/ou referência pré-redimensionada (~0,5–1MP; a casa tem ref-cena-0.5mp.png pronta). E5b (retry com 1k) em voo ao escrever.",
+        "r5_conta_revisada": "a antiga 'parede aritmética' do Q4_K_M (18,9–19,9 GB > 16) assumia SOMA co-residente de encoder+unet+VAE durante TODAS as fases — co-residência mal modelada. Verdade medida: o sampling precisa de unet + FATIA DE ATENÇÃO; a fatia escala com tokens (geometria × duração); o orçamento é LINEAR em tokens (o vídeo Skill Destiny UM5-YZDXBxQ formaliza: duração maior ⇒ resolução menor, mesmo budget).",
+        "q2_k_e_lora_seguem_mortos": "Q2_K segue MORTO p/ vídeo (n=3 medido: ruído/lavado/granulado — nenhum é imagem); runtime LoRA sobre GGUF segue morto (recibo 977 s GPU 0%); caminho turbo futuro = port do quantize_row_q4_K_ref no merge-lora-gguf.py (hoje só sai Q2_K).",
+        "pipeline_convergido": "decisão do dono: assets duráveis (avatar + still aprovado) → H3 ref2va (res_multistep/simple @ 14 passos — consenso comunidade + o 03-workflow local) → upscale 4× (4x-UltraSharp.pth; 608×352→2432×1408 = 2,5K) → final; Qwen-Image DESCONTINUADO do pipeline (bootstrap explícito); áudio = pós-produção."
+      }
+    }
+  },
+  "boot_canonico": {
+    "flags": ["--lowvram", "--use-split-cross-attention", "--reserve-vram", "--disable-pinned-memory", "--disable-async-offload"],
+    "reserve_vram_minimo_gb": 2.5,
+    "restart_script": "{{WORKSPACE}}/projetos/video-mascote-30s/restart-comfy.sh",
+    "origem_do_argv": "GET /system_stats -> system.argv (server.py:739)",
+    "evidencia": "restart-comfy.sh:47-48 (ARGS canônicas) + :5-43 (o porquê MEDIDO de cada flag: async offload = deadlock 17 min; pinned memory = trava ROCm 5.7 gfx906; reserve 2,5 GB = o mesmo GPU dirige o KDE; split-cross-attention = OOM 2 do text encoder; lowvram = full-load morre). O boot ruim de 2026-09-27 08:23:45 imprimiu prev2.log:30-31 exatamente os dois males que as flags previnem."
+  },
+  "ranks_latent_por_mod": {
+    "wan2.2_ti2v_5B_fp16.safetensors": {
+      "rank": "5D",
+      "forma": "[b, c, t, h, w]",
+      "evidencia": "comfy/ldm/wan/model.py:693 'bs, c, t, h, w = x.shape' (_forward do WanModel; a classe carregada é WAN22 — comfy/model_base.py:1919-1920, unet_model=comfy.ldm.wan.model.WanModel; o log 'Requested to load WAN22' vem de comfy/model_management.py:978)",
+      "motivo": "Wan 2.2 TI2V só aceita latent 5D — 'ValueError: not enough values to unpack (expected 5, got 3)' MEDIDO 2× (08:35:49.329 prev2.log:2306, 113,51 s perdidos; 08:47:24). Nenhum ajuste de VRAM/steps/quantização resolve: é FORMATO de tensor. Nó que produz 5D: Wan22ImageToVideoLatent (nodes_wan.py:1435)."
+    },
+    "Wan2.2-TI2V-5B-Q4_K_M.gguf": {
+      "rank": "5D",
+      "forma": "[b, c, t, h, w]",
+      "evidencia": "mesma arch WAN22 (é o MESMO modelo TI2V 5B em GGUF): o unpack é o mesmo comfy/ldm/wan/model.py:693",
+      "motivo": "rank comprovado pela arch, não por render: o Q4_K_M ainda é NAO_PROVADO em qualidade, mas o formato esperado é 5D"
+    },
+    "minimax_h3_ref2va_pruned-Q2_K.gguf": {
+      "rank": "par_h3",
+      "forma": "par (video_x 5D [b,c,t,h,w] + audio_x 3D) — x[0] e x[1]",
+      "evidencia": "comfy/ldm/minimax/model.py:605 'video_x, audio_x = x[0], x[1]' + :606 'orig_t, orig_h, orig_w = video_x.shape[2], video_x.shape[3], video_x.shape[4]'; o par é empacotado em custom_nodes/ComfyUI-MiniMaxH3-Easy/nodes.py:3728-3729 ({\"samples\": NestedTensor((video, audio))} / {\"samples\": (video, audio)}) e sai no slot 'latent' do MiniMaxH3EasyOutput (nodes.py:5493-5497 RETURN_NAMES=(positive, latent, video_vae, audio_vae, fps))",
+      "motivo": "o H3 desempacota x[0] (vídeo 5D) e x[1] (áudio): um latent de rank simples (5D/4D/3D solteiro) não fecha o par"
+    },
+    "minimax_h3_ref2va_pruned-Q3_K.gguf": {
+      "rank": "par_h3",
+      "forma": "par (video_x 5D + audio_x 3D)",
+      "evidencia": "mesma arch do Q2_K (mesma família minimax_h3 — model_detection.py:390-392 'MiniMax H3'; o unpack é o mesmo minimax/model.py:605-606)",
+      "motivo": "rank comprovado pela arch"
+    },
+    "MiniMax-H3-Ref2VA-Pruned-Q4_K_M.gguf": {
+      "rank": "par_h3",
+      "forma": "par (video_x 5D [b,c,t,h,w] + audio_x 3D)",
+      "evidencia": "PROVADO POR RENDER (E2, recibo_2026_09_30, pipeline microsolder-producao): render success 585 s via UnetLoaderGGUF + suíte MiniMaxH3Easy — o MiniMaxH3EasyOutput entrega o par (custom_nodes/ComfyUI-MiniMaxH3-Easy/nodes.py:3728-3729); mesma arch minimax_h3 (model_detection.py:390-392), o unpack é o mesmo minimax/model.py:605-606",
+      "motivo": "rank comprovado POR RENDER (E2), não só pela arch"
+    }
+  },
+  "ranks_latent_por_arch_instalacao": {
+    "wan22_ti2v": {
+      "rank": "5D",
+      "pesos": ["wan2.2_ti2v_5B_fp16.safetensors", "Wan2.2-TI2V-5B-Q4_K_M.gguf"],
+      "unpack": "comfy/ldm/wan/model.py:693 'bs, c, t, h, w = x.shape' (classe WAN22, comfy/model_base.py:1919-1920)"
+    },
+    "wan22_t2v": {
+      "rank": "5D",
+      "pesos": [],
+      "unpack": "sem pesos t2v nesta instalação; a arch é a MESMA WAN22 (comfy/supported_models.py:1490-1500 WAN22_T2V -> model_base.WAN22:1919 -> WanModel, cujo _forward desempacota 5D em model.py:693) — rank comprovado pela arch mesmo sem pesos"
+    },
+    "minimax_h3": {
+      "rank": "par(video 5D + audio 3D)",
+      "pesos": ["minimax_h3_ref2va_pruned-Q2_K.gguf", "minimax_h3_ref2va_pruned-Q3_K.gguf", "MiniMax-H3-Ref2VA-Pruned-Q4_K_M.gguf", "minimax_h3_ref2va_pruned_nvfp4.safetensors", "minimax_h3_fl2va_pruned-Q2_K.gguf", "minimax_h3_fl2va_pruned-UD-Q2_K_XL.gguf", "minimax_h3_ref2va_pruned-Q2_K.merged.gguf"],
+      "unpack": "comfy/ldm/minimax/model.py:605-606 'video_x, audio_x = x[0], x[1]' + 'video_x.shape[2], [3], [4]'"
+    },
+    "qwen_image21": {
+      "rank": "4D",
+      "pesos": ["qwen_image_2.1_bf16.safetensors", "qwen-image-2.1-Q2_K.gguf"],
+      "unpack": "comfy/ldm/qwen_image21/model.py:308 'B, C, H, W = x.shape' (model_base.py:2671-2673 QwenImage21 -> qwen_image21.model; detecção model_detection.py:968-986 'Qwen Image 2.1' — o header do 2.1 bf16 tem txt_in.text_norm.weight, MEDIDO 2026-09-27)"
+    },
+    "qwen_image_2512": {
+      "rank": "5D",
+      "pesos": ["qwen_image_2512_fp8_e4m3fn.safetensors"],
+      "unpack": "comfy/ldm/qwen_image/model.py:404 'bs, c, t, h, w = x.shape' (process_img, chamado direto no _forward :455; ramo 'Qwen Image' do model_detection.py:988-1000 — o header do 2512 fp8 TEM txt_norm.weight, MEDIDO 2026-09-27)"
+    }
+  },
+  "nos_latent_por_rank": {
+    "5D": {
+      "nos": ["Wan22ImageToVideoLatent", "WanImageToVideo", "WanFunControlToVideo", "Wan22FunControlToVideo", "WanFirstLastFrameToVideo", "WanVaceToVideo", "WanCameraImageToVideo"],
+      "evidencia": "comfy_extras/nodes_wan.py:1435 Wan22ImageToVideoLatent 'latent = torch.zeros([1, 48, ((length-1)//4)+1, height//16, width//16])'; :44 WanImageToVideo [batch,16,T_lat,H//8,W//8]; :147 Wan22FunControlToVideo; :93 WanFunControlToVideo; :213 WanFirstLastFrameToVideo; :370 WanVaceToVideo; :426 WanCameraImageToVideo — todos [b, C, T_lat, H//s, W//s]",
+      "nota": "o gate confere RANK (número de eixos), não canais: um latent 5D de OUTRA família (16 canais) passa no rank e quebra depois no conv — a recusa de canais é outro erro, com outra mensagem"
+    },
+    "4D": {
+      "nos": ["EmptyLatentImage", "EmptySD3LatentImage"],
+      "evidencia": "nodes.py:1273 EmptyLatentImage 'torch.zeros([batch_size, 4, height // 8, width // 8])' (RETURN_TYPES=(\"LATENT\",) — o nó universal de imagem); comfy_extras/nodes_sd3.py:44+58 EmptySD3LatentImage [batch,16,H//8,W//8]"
+    },
+    "3D_audio": {
+      "nos": ["EmptyLatentAudio"],
+      "evidencia": "comfy_extras/nodes_audio.py:34 'latent = torch.zeros([batch_size, 64, length])' com IO.Latent.Output() em :26 — é LATENT para o grafo e LIGA em qualquer latent_image: foi o 'expected 5, got 3' do WAN22 medido 2×"
+    },
+    "par_h3": {
+      "nos": ["MiniMaxH3EasyOutput"],
+      "evidencia": "custom_nodes/ComfyUI-MiniMaxH3-Easy/nodes.py:5493-5497 RETURN_NAMES ('positive','latent','video_vae','audio_vae','fps') — o slot 'latent' devolve h3_context.latent, o par (video,audio) de nodes.py:3728-3729"
+    }
+  },
+  "lora_namespace_gate": {
+    "regra_casamento": "módulo LoRA casa com o unet sse (a) começa com o prefixo runtime 'diffusion_model.' (comfy/lora.py:188-198 model_lora_keys_unet — as keys do unet em runtime têm esse prefixo; o warning 'lora key not loaded' é comfy/lora.py:93), (b) o bloco está no range do unet e (c) o sufixo é um alvo .weight do unet",
+    "metodo": "header-ONLY: 8 bytes u64 LE + JSON (harness/tooling/merge-lora-gguf.py:123-129) — ZERO tensor carregado",
+    "diretorios_lora": ["{{HOME}}/pesos confyui/loras"],
+    "unets": {
+      "wan2.2_ti2v_5B_fp16.safetensors": {
+        "status": "COMPROVADO",
+        "prefixo_runtime": "diffusion_model.",
+        "blocos": {"blocks.": [0, 29]},
+        "sufixos": ["cross_attn.k", "cross_attn.q", "cross_attn.v", "cross_attn.o", "cross_attn.norm_q", "cross_attn.norm_k", "self_attn.k", "self_attn.q", "self_attn.v", "self_attn.o", "self_attn.norm_q", "self_attn.norm_k", "ffn.0", "ffn.2", "norm3"],
+        "origem": "header do safetensors MEDIDO 2026-09-27: 825 chaves, blocks.0..29, sufixos .weight listados (os .bias não são alvo de LoRA)"
+      },
+      "minimax_h3_ref2va_pruned-Q2_K.gguf": {
+        "status": "COMPROVADO",
+        "prefixo_runtime": "diffusion_model.",
+        "blocos": {"blocks.": [0, 49], "token_refiner.blocks.": [0, 1]},
+        "sufixos": ["attn.qkv_proj", "attn.out_proj", "mlp.fc1", "mlp.fc2"],
+        "origem": "header do nvfp4 FONTE MEDIDO 2026-09-27 (blocks.0..49 + token_refiner.blocks.0..1 com os 4 sufixos) + o merge-lora-gguf casou 208/208 módulos contra o Q2_K em produção"
+      },
+      "minimax_h3_ref2va_pruned-Q3_K.gguf": {
+        "status": "NAO_VERIFICADO",
+        "motivo": "sem medição própria (o Q3_K não tem render nenhum) — com lora no envelope, recusa fail-closed"
+      },
+      "MiniMax-H3-Ref2VA-Pruned-Q4_K_M.gguf": {
+        "status": "NAO_VERIFICADO",
+        "motivo": "sem medição de header própria; runtime LoRA sobre GGUF é rota MORTA medida (977 s GPU 0% — recibo 2026-09-27 VIGENTE pós-reabertura: a reabertura E2 foi SEM LoRA) — com lora no envelope, recusa fail-closed"
+      },
+      "Wan2.2-TI2V-5B-Q4_K_M.gguf": {
+        "status": "NAO_VERIFICADO",
+        "motivo": "GGUF sem leitura de nomes feita; LoRA sobre GGUF em runtime já é rota inviável medida (beco H3, item d) — com lora no envelope, recusa fail-closed"
+      }
+    },
+    "loras_medidos_2026_09_27": {
+      "Qwen-Image-2512-Lightning-4steps-V1.0-fp32.safetensors": {
+        "chaves": 2160, "modulos": 720, "prefixo": "transformer_blocks. (SEM diffusion_model.)", "blocos": [0, 59],
+        "casas": {"minimax_h3_ref2va_pruned-Q2_K.gguf": 0, "wan2.2_ti2v_5B_fp16.safetensors": 0},
+        "alvo_de_fabrica": "qwen_image 2512 (60 blocos transformer_blocks com attn.add_k_proj/add_q_proj/to_q/to_k/to_v/to_add_out/img_mlp.net.0.proj/img_mlp.net.2/txt_mlp.net.0.proj/txt_mlp.net.2 — sufixos MEDIDOS no header do qwen_image_2512_fp8)"
+      },
+      "minimax_h3_ref2v_turbo_4step_v0.1_comfyui_bf16.safetensors": {
+        "chaves": 624, "modulos": 208, "prefixo": "diffusion_model.blocks.0..49 + diffusion_model.token_refiner.blocks.0..1",
+        "casas": {"minimax_h3_ref2va_pruned-Q2_K.gguf": 208, "wan2.2_ti2v_5B_fp16.safetensors": 0}
+      },
+      "minimax_h3_taomate_3step_lora_avg_rank_19_bf16.safetensors": {
+        "chaves": 624, "modulos": 208, "prefixo": "diffusion_model.blocks.0..49 + diffusion_model.token_refiner.blocks.0..1",
+        "casas": {"minimax_h3_ref2va_pruned-Q2_K.gguf": 208}
+      }
+    }
+  },
+  "lora_no_op": {
+    "padrao_log": "lora key not loaded",
+    "min_ocorrencias": 1,
+    "veredito": "lixo",
+    "motivo": "LoRA no-op: >=1 'lora key not loaded' no log significa que o plano amostrado NAO era o plano. Medido 2026-09-26: LoraLoaderModelOnly com Qwen-Image-2512-Lightning-4steps-V1.0-fp32.safetensors (2160 chaves transformer_blocks.0..59) num unet H3 (50 blocos diffusion_model.blocks.0..49, qkv_proj/out_proj/fc1/fc2) — 0 chaves casam, 2160 avisos por run (2 runs = 4320 em comfyui_8189.log). 4 passos sem LoRA efetivo e ruido, nao evidencia: veredito lixo MESMO com status=success e mp4 valido."
+  },
+  "encoder_h3": "qwen3-vl-4b-heretic_fp8_e4m3fn.safetensors",
+  "clip_proj_h3": "mmh3-4b-ClipProj-v3.1.safetensors",
+  "clip_proj_h3_tipo": "krea2",
+  "nota_clipproj": "o encoder 4B e linhagem Krea 2 — ClipProjLoader.type=krea2 (minimax da erro 'is a 4B, but the type is set to minimax'); o ClipProj projeta o espaco de embedding 4B->32B que o unet H3 espera. Sem ele, ValueError. MEDIDO/aprendido 2026-09-25.",
+  "vae_video_h3": "minimax_h3_video_vae_fp16.safetensors",
+  "vae_audio_h3": "minimax_h3_audio_vae_fp32.safetensors",
+  "encoder_wan": "umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+  "vae_wan": "wan2.2_vae.safetensors",
+  "negativo_wan": "色调艳丽，过曝，静态，细节模糊不清，字幕，风格，作品，画作，画面，静止，整体发灰，最差质量，低质量，JPEG压缩残留，丑陋的，残缺的，多余的手指，画得不好的手部，画得不好的脸部，畸形的，毁容的，形态畸形的肢体，手指融合，静止不动的画面，杂乱的背景，三条腿，背景人很多，倒着走",
+  "negativo_wan_canonico": "blurry, distorted, deformed, low quality, artifacts, watermark, text, letters, jittery, flickering, morphing, identity drift, static image, frozen, loop, extra limbs, mutated hands",
+  "regra_prompt_h3": "bloco continuo SEM linha em branco — paragrafos separados por linha vazia sao interpretados como videos diferentes (aprendido, README workflows)",
+  "regra_frames_wan_16x9": "Wan recorta o eixo curto: fonte 1:1 -> 16:9 corta a cabeca. Todo frame inicial ja deve ser 16:9 nativo (MEDIDO no workflow 02 do mascote)",
+  "cenarios": {
+    "h3_hybrid_i2v": {
+      "familia": "h3",
+      "sampler": "res_multistep",
+      "scheduler": "simple",
+      "steps": 4,
+      "cfg": 1,
+      "width": 672,
+      "height": 384,
+      "seconds": 3.0,
+      "fps": 24,
+      "frames": 72,
+      "resolution_label": "360P",
+      "aspect_ratio": "16:9",
+      "exige": [
+        "prompt",
+        "seed"
+      ],
+      "proven": "ESPELHA o h3-hybrid-gguf-q2k.json provado (com saida real). O grafo provado tinha um MiniMaxH3EasyLoader orfao (32B, desconectado) — omitido aqui; nenhum no o consumia.",
+      "nao_medido": [],
+      "variavel_livre": "mod (unet) — para re-midir quantizacao de video SOB este backbone",
+      "nota": "4 passos + cfg 1.0 e o plano provado do hybrid (com CFGGuider); steps diferentes nao foram medidos. RECUSA VIGENTE pós-reabertura (recibo_2026_09_30): o plano Q2_K é o beco MORTO n=3 e a geometria 672×384 é OOM medido com Q4_K_M (E1/E3) — o H3-vídeo reaberto mora no livre_h3 (Q4_K_M + geometria ≤608×352-class + ref_image_size controlado)"
+    },
+    "mascote_i2v_wan": {
+      "familia": "wan",
+      "sampler": "uni_pc",
+      "scheduler": "simple",
+      "steps": 20,
+      "cfg": 6,
+      "width": 1280,
+      "height": 704,
+      "length": 121,
+      "fps": 24,
+      "shift": 8,
+      "exige": [
+        "prompt",
+        "seed",
+        "start_image"
+      ],
+      "proven": "ESPELHA o 02-wan22 provado 2x (fp16 + umt5 + wan2.2_vae + shift 8). Desvio declarado: 02 usava control_after_generate=randomize; a receita usa fixed para reprodutibilidade — impacto nao medido.",
+      "nao_medido": [
+        "seed fixed vs randomize (desvio declarado do 02)"
+      ],
+      "variavel_livre": "mod (unet) — fp16 provado vs Q4_K_M baixado hoje",
+      "nota": "start_image PRECISA ser 16:9 nativo (regra frames_wan_16x9). i=27280 é divisível por 16 — por isto esta geometria fatiou bem nas 2 provas históricas (OOM 4 não morde aqui)",
+      "recibo_2026_09_29": "MEDIDO 2026-09-29 (pipeline microsolder, boot canônico 5 flags, Firefox fechado): 118 s/it na geometria 1280×704×121 — EXPECTADO, não bug: 38,84 × 2,8 (razão de tokens i=27280/9750) ≈ 109 + tax de streaming do offload de 3,2 GB ≈ 118 medidos (3 resets estáveis). O dominante é COMPUTA na geometria 2,8× (custo geométrico LINEAR em tokens); ETA ~40 min de amostragem + decode tiled. PERGUNTA ABERTA: o ~20 min histórico não reproduziu em condição Firefox-fechado/boot canônico — não canonizar número novo sem reprodução"
+    },
+    "canonico_wan22_ti2v": {
+      "familia": "wan",
+      "sampler": "euler",
+      "scheduler": "simple",
+      "steps": 20,
+      "cfg": 6,
+      "width": 832,
+      "height": 480,
+      "length": 97,
+      "fps": 24,
+      "shift": 8,
+      "vae_decode": {
+        "node": "VAEDecodeTiled",
+        "tile_size": 256,
+        "overlap": 32,
+        "temporal_size": 32,
+        "temporal_overlap": 8
+      },
+      "negativo": "negativo_wan_canonico",
+      "exige": [
+        "prompt",
+        "seed",
+        "start_image"
+      ],
+      "proven": "O CANÔNICO DE VÍDEO DESTA MÁQUINA. 3ª prova do fp16 (2026-09-27, BOOT CANÔNICO --lowvram --use-split-cross-attention --reserve-vram 2.5 --disable-pinned-memory --disable-async-offload): 38,84 s/it, 12:56 de amostragem, 18:02 totais ('Prompt executed in 00:18:02', comfyui_8189.log:577-590), pico 8,10 GB, mp4 h264 de 655.410 B em output/aprimoro-video/wan22-ti2v-t1_00001_.mp4. Frames inspecionados (projetos/video-mascote-30s/renders/2026-09-27-wan22-ti2v-832x480/): robô humanóide branco articulado em push-in sobre preto, junta metálica especular, coluna de fumaça no 3º frame — subject coerente, sem colapso. Grafo medido: /tmp/opencode/wan-t1.json (UNETLoader fp16 + umt5 type wan + wan2.2_vae + Wan22ImageToVideoLatent 832×480×97 + ModelSamplingSD3 shift 8 + KSampler euler/simple/20/cfg 6.0 + VAEDecodeTiled 256/32/32/8 + CreateVideo 24 fps).",
+      "attn_oom4": "i = T_lat×(H//32)×(W//32) = 25×15×26 = 9750; 9750%2==0 com steps inicial 2 (3×4563/7502=1,82) => fatia 2,12 GiB => PASSA. ATENÇÃO: 960×544×97 => i=12750 => matriz cheia 7,27 GiB => NÃO (2 OOMs medidos; só o 2 divide e a ladder 4→8→16→32→64 nunca desce — attention.py:446).",
+      "nao_medido": [
+        "prompt positivo do run medido (é do mascote robô — o chamador traz o seu)"
+      ],
+      "variavel_livre": "geometria divisível (width/height/length) — a única variável que o OOM 4 deixa mover com segurança",
+      "nota": "VAEDecodeTiled EXPLÍCITO com os 4 campos (o fallback automático travou 40 min no Q4_K_M — ver correcoes.vae_decode_tiled); 960×544 é NÃO por OOM 4",
+      "recibo_2026_09_29": "38,84 s/it é a REFERÊNCIA de 832×480×97 (i=9750); custo geométrico LINEAR em tokens — a razão prevê geometrias maiores: 1280×704×121 (i=27280, 2,8×) mediu 118 s/it em 2026-09-29 (pipeline microsolder, boot canônico)"
+    },
+    "livre_h3": {
+      "familia": "h3",
+      "exige": [
+        "prompt",
+        "seed",
+        "sampler",
+        "scheduler",
+        "steps",
+        "cfg"
+      ],
+      "proven": "nada por padrão — o chamador é dono do plano; o plano MEDIDO da rota REABERTA é o E2 (Q4_K_M, 512×288→snap 608×352, 20 passos euler/simple cfg 1.0, render success 585 s, JUZ 3/3 coerentes — recibo_2026_09_30)",
+      "nao_medido": [
+        "tudo que o chamador escolher"
+      ],
+      "variavel_livre": "todas",
+      "nota": "escape hatch H3: exige declaracao explicita do plano — É O CAMINHO da rota REABERTA (2026-09-30): Q4_K_M + geometria ≤608×352-class + ref_image_size controlado",
+      "recibo_2026_09_30": "TETO GEOMÉTRICO (E1/E3, pipeline microsolder-producao): 672×384×3s (72f) com Q4_K_M = OOM 4,95 GiB na FATIA de atenção (einsum q[:,i:end]×k) — idêntico com VAE fp16 e int8_convrot (o VAE NÃO é co-residente no sampling; o termo faltante era a FATIA vs headroom do unet 10,76 GB). Teto medido: 608×352-class com Q4_K_M. LIÇÃO ref_image_size (E5): mode=reference + media/media_1 (refs do usuário) + ref_image_size='match' HERDOU a resolução da referência (1344×768) → i fora da ladder → matriz CHEIA 4,95 GiB → OOM com retries 32/64 cegos; ref_image_size ∈ [match, 1k, 1.5k, 2k, original] — em VRAM apertada usar '1k' e/ou referência pré-redimensionada (~0,5–1MP; a casa tem ref-cena-0.5mp.png pronta). E5b (retry com 1k) em voo ao escrever."
+    },
+    "livre_wan": {
+      "familia": "wan",
+      "exige": [
+        "prompt",
+        "seed",
+        "sampler",
+        "scheduler",
+        "steps",
+        "cfg",
+        "start_image"
+      ],
+      "proven": "nada — o chamador e dono do plano sobre o backbone Wan provado",
+      "nao_medido": [
+        "tudo que o chamador escolher"
+      ],
+      "variavel_livre": "todas",
+      "nota": "escape hatch Wan: exige declaracao explicita do plano"
+    }
+  },
+  "pesos_conhecidos_mb_dec": {
+    "minimax_h3_ref2va_pruned-Q2_K.gguf": 6678,
+    "minimax_h3_ref2va_pruned-Q3_K.gguf": 8716,
+    "MiniMax-H3-Ref2VA-Pruned-Q4_K_M.gguf": 10760,
+    "wan2.2_ti2v_5B_fp16.safetensors": 10000,
+    "Wan2.2-TI2V-5B-Q4_K_M.gguf": 3433,
+    "minimax_h3_fl2va_pruned-UD-Q2_K_XL.gguf": 8063,
+    "minimax_h3_fl2va_pruned-Q2_K.gguf": 6724,
+    "qwen3-vl-4b-heretic_fp8_e4m3fn.safetensors": 4831,
+    "mmh3-4b-ClipProj-v3.1.safetensors": 26,
+    "mmh3-4b-ClipProj-celeb-mlp.safetensors": 304,
+    "minimax_h3_video_vae_fp16.safetensors": 5208,
+    "minimax_h3_video_vae_int8_convrot.safetensors": 3172,
+    "minimax_h3_audio_vae_fp32.safetensors": 605,
+    "umt5_xxl_fp8_e4m3fn_scaled.safetensors": 6736,
+    "wan2.2_vae.safetensors": 1409
+  },
+  "geometrias": {
+    "h3": {
+      "width": 672,
+      "height": 384,
+      "frames": 72
+    },
+    "wan": {
+      "width": 1280,
+      "height": 704,
+      "frames": 121
+    }
+  },
+  "util_padrao_mb_dec": 13868,
+  "envelope": {
+    "campos_obrigatorios": [
+      "veredito",
+      "unet",
+      "vae_video",
+      "sampler",
+      "scheduler",
+      "steps",
+      "frames",
+      "fps",
+      "isolados",
+      "motivo",
+      "argv",
+      "no_latent"
+    ],
+    "ordem_canonica": [
+      "veredito",
+      "unet",
+      "vae_video",
+      "sampler",
+      "scheduler",
+      "steps",
+      "frames",
+      "fps",
+      "isolados",
+      "motivo",
+      "argv",
+      "no_latent"
+    ],
+    "tipos": {
+      "veredito": "enum(veredito_r28)",
+      "unet": "enum(chaves de mods)",
+      "vae_video": "enum([minimax_h3_video_vae_fp16.safetensors, wan2.2_vae.safetensors])",
+      "sampler": "enum(samplers.allow)",
+      "scheduler": "enum(schedulers.allow)",
+      "steps": "int 1..1000",
+      "frames": "int 1..10000",
+      "fps": "int 1..120",
+      "isolados": "list[str] — variaveis que ESTE render fixa; [] = confissao de nada isolado",
+      "motivo": "str nao-vazio",
+      "argv": "list[str] OU str — o argv do servidor (GET /system_stats -> system.argv, server.py:739); sem argv => veredito negativo (fail-closed, NUNCA assumir o boot). Com argv, o gate boot_sem_args_canonicos confere as 5 flags canônicas + reserve-vram >= 2,5 GB",
+      "no_latent": "enum(nos_latent_por_rank.*.nos) — class_type do nó que alimenta o latent_image do sampler; com unet, o gate latent_rank_incompativel confere o rank (nó fora do catálogo => NAO_VERIFICADO => recusa Bow-tie)",
+      "lora": "str OPCIONAL — nome (resolvido em lora_namespace_gate.diretorios_lora) ou path do safetensors do LoRA; quando presente, o gate lora_namespace_nao_casa lê SÓ o header e conta as casadas (0 => recusa)"
+    },
+    "fail_closed": "campo faltando / tipo errado / valor fora do allow => veredito nao_cabe + motivo envelope_incompleto:<campo>, SEM excecao",
+    "vae_negado": "minimax_h3_video_vae_int8_convrot.safetensors NUNCA passa: rota morta medida (input_act_weight) — se chegar no envelope, campo_invalido:vae_video"
+  },
+  "correcoes_por_execucao": {
+    "data": "2026-09-26",
+    "comum": {
+      "armadilha_validacao_estatica": {
+        "premissa": "grafo que passa no /object_info roda",
+        "falso": "verificar assinatura != verificar comportamento",
+        "casos_medidos": [
+          "ClipProjLoader device=cuda:0+mode=resident: assinatura valida, OOM em 83,61 s (util 4.548 MB, offload 2.295 MB)",
+          "LoadImage com path absoluto: assinatura valida, /prompt devolve 400 prompt_outputs_failed_validation (ComfyUI 0.37 restringe ao diretorio de input)"
+        ],
+        "regra": "so um POST /prompt com saida real marca um no como funcional. Ate la, 'validado' significa 'assinatura compila'."
+      },
+      "post_executado": {
+        "metodo": "POST /prompt + poll de /history ate saida != {}",
+        "executor": "harness/tooling/render-recipe.py",
+        "por_que_precisa": "a skill monta o grafo e nao renderiza (por desenho do executor: nao ocupar a GPU do agente pai). Sem executor, 'provado' e afirmacao sem render."
+      }
+    },
+    "video": {
+      "clipproj_device": "cpu",
+      "clipproj_mode": "streaming",
+      "clipproj_motivo": "device=cuda:0 + mode=resident era o que a receita montava. Pune 4.607 MB na VRAM; o H3 ja e cabe_com_offload por 1.019 MB, entao o encoder tem de sair. Medido em 2026-09-26: antes usable 4.548 MB / offload 2.295 MB / OOM em 83,61 s; depois usable 6.395 MB / offload 328 MB / render de 242,78 s com mp4 de 3,04 s.",
+      "clipproj_medido": {
+        "antes": {
+          "usable_mb": 4548,
+          "offload_mb": 2295,
+          "resultado": "OOM 83.61 s"
+        },
+        "depois": {
+          "usable_mb": 6395,
+          "offload_mb": 328,
+          "resultado": "sucesso 242.78 s, mp4 3.04 s"
+        }
+      },
+      "loadimage_regra": {
+        "usar": "apenas o NOME do arquivo, relativo ao diretorio de input",
+        "proibido": "path absoluto",
+        "motivo": "ComfyUI 0.37 restringe LoadImage ao input dir; path absoluto e rejeitado no POST /prompt, e a restricao NAO aparece no /object_info.",
+        "receita_wan_mascote_i2v": "mascote-walk-16x9.png"
+      },
+      "vae_decode_tiled": {
+        "quando": "VAE decode estourar a VRAM",
+        "por_que_o_fallback_automatico_nao_serve": "medido 2026-09-26 no Wan Q4_K_M: 'Ran out of memory when regular VAE decoding, retrying with tiled VAE decoding' e depois 0 bytes de log por 40 min — o fallback travou, nao completou.",
+        "regra": "VAE Decode (Tiled) EXPLICITO no grafo, nunca o automatico. E o interrupt deixa thread girando a 799% de CPU que segura a fila do prompt seguinte — reiniciar o ComfyUI e obrigatorio depois de um interrupt."
+      },
+      "fl2va_slot": {
+        "valor": "None",
+        "motivo": "o peso FL2VA existe e o slot aceita, mas o modo nao existe no MiniMaxH3Easy desta instalacao (modos ao vivo: image / reference / digital_human). Deixar o peso selecionado e armadilha: parece valido e nao ha caminho ate ele."
+      },
+      "attn_backend_materializante_oom3": {
+        "sintoma": "2 OOMs seguidos no H3 ref2va Q2_K (20:43 e 20:47 de 2026-09-26): 'HIP out of memory. Tried to allocate 16.63 GiB' (i=8929, 4 refs) e '15.32 GiB' (i=8570, 3 refs), cada um precedido de 2160 avisos 'lora key not loaded' (comfyui_8189.log:121-2280 e :2475-4634)",
+        "causa_raiz": "nó ModelAttentionBackend no workflow 04 (comfy_extras/nodes_model_advanced.py:374-411) chama set_model_optimized_attention (comfy/model_patcher.py:689-695); o override TEM PRIORIDADE sobre o attention global (comfy/ldm/modules/attention.py:217-223 roda antes de :233), logo o --use-split-cross-attention do boot (attention.py:906-908, log:30) NUNCA roda; attention_pytorch (attention.py:600) -> F.scaled_dot_product_attention (comfy/ops.py:63) sem mem-efficient no ROCm 2.3.1 gfx906 (sdp_utils.cpp:505, log:2283) usa backend MATH e materializa b·h·i·i em fp32 (unet GGUF 'manual cast: torch.float32' + ClipProj h.float() em custom_nodes/ComfyUI-ClipProj/clipproj_nodes.py:463); heads=56",
+        "regra": "recusa_escopo ANTES do render: grafo com ModelAttentionBackend (attention pytorch/sdpa/comfy kitchen) ou GGUFLoaderKJ.attention_override=sdpa => nao_cabe — a alocacao e i²xheadsxbytes e nao cabe em 16 GB independente de px/frames (lei no comfyui-jev, OOM 3)"
+      },
+      "lora_no_op_qwen_image": {
+        "sintoma": "2160 avisos 'lora key not loaded: transformer_blocks.N.*' por run (2 runs = 4320 em comfyui_8189.log), com status=success e mp4 valido",
+        "causa_raiz": "LoraLoaderModelOnly carregando Qwen-Image-2512-Lightning-4steps-V1.0-fp32.safetensors (2160 chaves transformer_blocks.0..59) num unet H3 (50 blocos diffusion_model.blocks.0..49 com qkv_proj/out_proj/fc1/fc2 — verificado no header safetensors) — 0 chaves casam, LoRA 100% no-op; o LoRA H3 correto e minimax_h3_ref2v_turbo_4step_v0.1_comfyui_bf16.safetensors (624 chaves diffusion_model.blocks.0..49 + token_refiner)",
+        "regra": "veredito_do_run: >=1 'lora key not loaded' no log => veredito lixo mesmo com status=success e mp4 valido — 4 passos sem LoRA efetivo e ruido, nao evidencia"
+      },
+      "oom4_attn_split_indivisivel": {
+        "sintoma": "2 OOMs IDÊNTICOS no Wan 2.2 TI2V fp16 960×544×97 com VRAM limpa (15,55 GiB livres): 'HIP out of memory. Tried to allocate 7.27 GiB', cada um precedido de 'out of memory error, increasing steps and trying again 8/16/32/64' (comfyui_8189.prev.log:180-186 e :393-397)",
+        "causa_raiz": "comfy/ldm/modules/attention.py:446: slice_size = q.shape[1] // steps if (q.shape[1] % steps) == 0 else q.shape[1] — sem divisor, a fatia É a matriz cheia i²·heads·bytes (o einsum da :453 aloca 24×12750²×2 B = 7.803.000.000 B = 7,27 GiB). i = T_lat×(H//32)×(W//32) = 25×17×30 = 12750 = 2×6375: só o 2 divide, mas a ladder (steps inicial 4 silencioso — 3×7803/7502 = 3,12, attention.py:421-425; OOM => steps *= 2 até 64, :479-481) SÓ SOBE: 8/16/32/64 nenhuma divide, e ela NUNCA desce ao 2",
+        "regra": "OOM 4: com backend split/sub_quad, calcular i e checar a divisibilidade ANTES do render — achatar i não basta, TEM que ser divisível por potência de 2 alcançável pela ladder na pressão da própria geometria. 960×544×97 = NÃO; 832×480×97 (i=9750%2==0, steps inicial 2) = SUCCESS. Lei no comfyui-jev (fatia_attention_split), recusa de grafo nesta skill"
+      },
+      "h3_video_beco_sem_saida": {
+        "sintoma": "Q2_K a 4 passos = RUÍDO (3 frames: gradiente azul + mancha marrom); Q2_K a 20 passos = CAMPO LISO LAVADO (3 frames: bolha laranja sobre azul) — n=2, 6 frames de evidência",
+        "causa_raiz": "(b) mais passos NÃO resgatam a quantização: laplaciano 4,0–5,4 vs 4,8–7,6 do ruído, contraste 21 vs 29, variância de blocos 433–470 vs 845–955 (h3-20steps-01..03.png vs h3-nolora-01..03.png); (c) Q4_K_M ~11–12 GB (interpolação da escada medida Q2_K 6,68 / Q3_K 8,72 GB) + VAE vídeo 5,21 GB MEDIDOS (5.207.808.496 B) + reserve 2,5 GB = 18,9–19,9 GB > 16 GB — aritmeticamente impossível; (d) LoRA sobre GGUF em runtime: ComfyUI-GGUF/nodes.py:44-48 (patch pendurado), ops.py:186 (torch.mm out×in fp32 por forward por camada), nodes.py:97 (force_patch_weights=True mata o LowVramPatch) — medido: taomate_3step (181,7 MB) carrega em 25 s e roda 977 s sem fechar a 1ª iteração (GPU 0%, 1 thread CPU 101%); turbo (1,956 GB) nem completa o load",
+        "regra": "H3 em vídeo = recusa_escopo:h3_video_beco_medido (a qualidade de entrega não existe em NENHUMA configuração alcançável: Q2_K lavado, Q4_K impossível, LoRA inviável — o merge offline merge-lora-gguf.py re-quantiza para Q2_K também). Vídeo = Wan; H3 segue válido como imagem/áudio acoplado (aprimoro-audio) e estudo (livre_h3)"
+      },
+      "h3_video_n3_merge_numero_correto_nao_salva": {
+        "sintoma": "Render com o unet fundido offline (Q2_K + LoRA taomate, 4 passos, SEM LoRA no grafo): success 240,79 s, 4/4 it a 35,28 s/it (+4,9% vs 33,61 s/it do baseline sem LoRA), 'lora key not loaded' = 0, unet 6.305,31 MB loaded (−148 MB vs 6.453,31 MB baseline), 'lowvram patches: 0' nos dois, mp4 h3_hybrid_i2v_00003_.mp4 349.759 B (608×352, 24 fps, 73 frames, 3,0417 s) — mas os 3 frames inspecionados por visão NÃO são vídeo: gradiente de céu azul com massa marrom de manchas verticais e granulação fina, MAIS energia de alta frequência que o ruído de 4 passos, ZERO sujeito/silhueta/braço — o 3º datum (n=3) fecha o beco com o perfil GRANULADO: nenhum dos 3 perfis é uma imagem",
+        "causa_raiz": "o merge offline LoRA→GGUF é NUMERICAMENTE CORRETO (208/208 chaves casadas; saída 'modelos LLM/filtragem/minimax_h3_ref2va_pruned-Q2_K.merged.gguf' 6.678.171.744 B, sha256 8a35f2beb856a40594206ac285f54ad636b830f49a429ac196339009849e4291; --validate 3 rel_err_L2 2,16%/2,66%/2,61% — mesma ordem do 2,02% de re-quantização provado, contra ~29% de erro intrínseco do Q2_K; delta na direção esperada; originais intactos; 99,4 min a 1,07 MiB/s, RSS do dispatcher 0,06 GB, 12 workers ~2,4 GB) E AINDA ASSIM NÃO SALVA ⇒ O GARGALO É A QUANTIZAÇÃO A 2 BITS DE UM MODELO DE 20B, NÃO O LORA. Métricas dos 3 perfis (mesma implementação, comparação interna): ruído 4 passos contraste 29,20–31,06 / entropia 6,70–6,79 / laplaciano 1,46–1,70 / var_blocos 7,2–9,2; lavado 20 passos 20,97–21,99 / 6,27–6,38 / 1,25–1,53 / 5,9–13,8; granulado fundido 27,73–31,88 / 6,67–6,86 / 1,63–1,99 / 12,1–18,7 — a métrica separa os 3 perfis, NÃO decide qualidade; o veredito é a folha de frames inspecionada, e disse NÃO",
+        "regra": "H3 em vídeo = recusa_escopo:h3_video_beco_medido FECHADO COM n=3 (perfis: ruído / lavado / granulado — nenhum é imagem). Merge offline numericamente correto NÃO é contraprova: o gargalo é o Q2_K de 20B, não o LoRA. A FOLHA DE FRAMES é o veredito; a métrica é só separador de perfis e NUNCA decide qualidade. Vídeo = Wan; H3 segue válido como imagem/áudio acoplado (aprimoro-audio) e estudo (livre_h3)",
+        "folha_de_frames": "projetos/video-mascote-30s/renders/2026-09-27-h3-video-beco/ (9 frames: h3-nolora-01..03.png, h3-20steps-01..03.png, h3-merged-01..03.png; 3 mp4: h3_hybrid_i2v_00001..00003_.mp4)"
+      },
+      "wan_turnaround_832x480": {
+        "sintoma": "após os 2 OOMs do 960×544, a MESMA máquina renderizou 832×480×97 em 18,03 min com ZERO avisos de OOM no log (comfyui_8189.log:579-590)",
+        "causa_raiz": "a geometria menor baixa a pressão: matriz 24×9750²×2 = 4563 MB => mem_required 3×4563 = 13689 <= 2×7502 => steps inicial 2 (attention.py:421-425), 9750%2==0 => fatia 2281,5 MB (2,12 GiB) no einsum da :453 — a ladder nem acorda; pico 8,10 GB com VAEDecodeTiled 256/32/32/8 explícito",
+        "regra": "o turnaround foi GEOMETRIA (i divisível e menor pressão), não sorte nem boot: canonizado como canonico_wan22_ti2v. Evidência: renders/2026-09-27-wan22-ti2v-832x480/ (mp4 655.410 B + 3 frames: robô branco articulado em push-in, junta especular, fumaça no 3º frame — subject coerente)"
+      },
+      "boot_sem_args_canonicos": {
+        "sintoma": "2 reports do /system_stats em 2026-09-27 (08:35:36 e 08:47:24) com 'Arguments: main.py --listen 127.0.0.1 --port 8189' SEM as 5 flags; o log do boot 08:23:45 confirma (prev2.log:30 'Using async weight offloading with 2 streams', :31 'Enabled pinned memory 15514', SEM a linha 'Using split optimization for attention'); às 16:56 o servidor estava CAÍDO e o render-2shots.py morreu com URLError [Errno 111] Connection refused DEPOIS de montar o grafo",
+        "causa_raiz": "o servidor subiu sem o restart-comfy.sh (ou com ele editado): sem --disable-async-offload o prefetch volta a existir (comfy/model_prefetch.py:174 — o caminho do hang de 17 min medido em 2026-09-26 15:40); sem --disable-pinned-memory o ROCm 5.7 gfx906 trava em pinned no offload; sem --use-split-cross-attention o OOM 2 do text encoder volta (attention.py:268); sem --reserve-vram 2.5 o KDE disputa a VRAM (mesa congelada); sem --lowvram o full-load morre antes de começar — cada flag é um fix MEDIDO, documentado em restart-comfy.sh:5-43",
+        "regra": "recusa_escopo:boot_sem_args_canonicos ANTES de qualquer montagem: o envelope EXIGE o argv (campo obrigatório; sem argv => negativo, fail-closed nunca assume) e confere as 5 flags + reserve-vram >= 2,5 GB; a recusa lista QUAIS faltam e o caminho do restart-comfy.sh. O executor render-2shots.py ganhou o MESMO preflight (GET /system_stats) e sai com código != 0 sem submeter nada. Fonte do argv: server.py:739 ('argv': sys.argv no /system_stats)",
+        "ocorrencias": ["2026-09-27 08:35:36 (report /system_stats, boot 08:23:45)", "2026-09-27 08:47:24 (report /system_stats, mesmo boot)", "2026-09-27 16:56 (servidor caído — porta fechada, URLError 111 no render-2shots.py)"]
+      },
+      "latent_rank_audio_no_wan_5d": {
+        "sintoma": "'ValueError: not enough values to unpack (expected 5, got 3)' em comfy/ldm/wan/model.py:693 2× em 2026-09-27, cada um precedido de 'Requested to load WAN22' — 08:35:49.329 (comfyui_8189.prev2.log:2306-2408; o run gastou 113,51 s até descobrir: 'Prompt executed in 113.51 seconds') e 08:47:24 (o log da janela foi rotacionado; ocorrência do report). Nenhum ajuste de VRAM, steps ou quantização resolve",
+        "causa_raiz": "comfy/ldm/wan/model.py:693 'bs, c, t, h, w = x.shape' (_forward do WanModel, classe WAN22 = comfy/model_base.py:1919-1920): o Wan 2.2 TI2V SÓ aceita latent 5D [b,c,t,h,w]. O nó que produz 5D é o Wan22ImageToVideoLatent (comfy_extras/nodes_wan.py:1435, torch.zeros([1, 48, ((length-1)//4)+1, height//16, width//16])) — o render de referência que PASSOU usou Wan22ImageToVideoLatent 832×480×97. Rank 3 vem do latent de ÁUDIO (comfy_extras/nodes_audio.py:34, torch.zeros([batch_size, 64, length]) — IO.Latent que liga em qualquer latent_image); rank 4 vem dos latents de imagem (nodes.py:1273 EmptyLatentImage [batch,4,H//8,W//8])",
+        "regra": "recusa_escopo:latent_rank_incompativel: o envelope traz unet + no_latent (class_type do nó que alimenta latent_image); o gate confere o rank do nó (nos_latent_por_rank) contra o rank esperado do unet (ranks_latent_por_mod) e recusa ANTES do render com o esperado e o recebido. Nó fora do catálogo ou unet sem rank comprovado => NAO_VERIFICADO => recusa (Bow-tie fail-closed)"
+      },
+      "lora_namespace_noop_pre_run": {
+        "sintoma": "2160 avisos 'lora key not loaded: transformer_blocks.*' POR RUN (4 runs em 2026-09-27), com status=success — o LoRA era 100% no-op e o render saía como ruído/gradiente mesmo 'com sucesso'",
+        "causa_raiz": "Qwen-Image-2512-Lightning-4steps-V1.0-fp32.safetensors: 2160 chaves / 720 módulos 'transformer_blocks.0..59' SEM o prefixo diffusion_model. (headers MEDIDOS 2026-09-27). Os unets alvo não têm transformer_blocks nenhum: wan = diffusion_model.blocks.0..29 com cross_attn/self_attn/ffn (825 chaves, header medido); h3 = diffusion_model.blocks.0..49 + token_refiner com attn.qkv_proj/out_proj/mlp.fc1/fc2 (header do nvfp4 fonte). 0 das 720 casam — a regra de casamento do runtime exige o nome completo com prefixo (comfy/lora.py:188-198; o warning é lora.py:93)",
+        "regra": "recusa_escopo:lora_namespace_nao_casa: quando o envelope traz lora, o gate lê SÓ o header do safetensors (8B u64 LE + JSON — merge-lora-gguf.py:123-129, ZERO tensor) e conta os módulos que casam com o inventário do unet; 0 casadas => recusa com a contagem exata ANTES de gastar GPU. Caso bom provado no mesmo dia: minimax_h3_ref2v_turbo_4step (624 chaves / 208 módulos) contra o H3 Q2_K = 208/208 casadas; contra o wan = 0"
+      },
+      "h3_video_reaberto_q4km_condicoes": {
+        "sintoma": "REABERTURA POR MEDIÇÃO (recibo_2026_09_30, pipeline microsolder-producao, E1-E5): E2 render success 585 s com o Q4_K_M (10,76 GB) na geometria 512×288→snap 608×352 (2,33 s, 56f), 20 passos euler/simple cfg 1.0 — JUZ (VLM :9188) 3/3 frames COERENTES ('robô manipulando placa de circuito', a cena do prompt); perfil novo: contraste 34,19–35,86 / entropia 6,79–6,89 / laplaciano 9,80–11,06 (7–8× o máx 1,99 do beco) / var_blocos 384–407 (25–50× o máx 18,7). O BECO CAI: H3-vídeo com qualidade EXISTE na Vega via Q4_K_M + geometria de orçamento",
+        "causa_raiz": "a antiga 'parede aritmética' do Q4_K_M (18,9–19,9 GB > 16 GB) era co-residência mal modelada (R5): assumia SOMA co-residente de encoder+unet+VAE durante TODAS as fases. Verdade medida: o sampling precisa de unet + FATIA DE ATENÇÃO; a fatia escala com tokens (geometria × duração); o orçamento é LINEAR em tokens (o vídeo Skill Destiny UM5-YZDXBxQ formaliza: duração maior ⇒ resolução menor, mesmo budget). E1/E3 mediram o TETO: 672×384×3s (72f) = OOM 4,95 GiB na FATIA (einsum q[:,i:end]×k) tanto com VAE fp16 quanto int8_convrot — o VAE NÃO é co-residente no sampling e o int8 não mudou nada; o termo faltante era a FATIA vs headroom do unet 10,76 GB. E5: mode=reference + ref_image_size='match' herda a resolução da referência (1344×768) → i fora da ladder → matriz CHEIA 4,95 GiB → OOM com retries 32/64 cegos",
+        "regra": "H3 em vídeo = REABERTO COM CONDIÇÕES (recibo_2026_09_30): VIÁVEL via Q4_K_M + geometria ≤608×352-class (OOM medido acima) + ref_image_size controlado ('1k' e/ou referência pré-redimensionada ~0,5–1MP; ref-cena-0.5mp.png na casa) — o caminho mora no livre_h3 com plano explícito; o cenário h3_hybrid_i2v segue recusado (plano Q2_K MORTO n=3 + geometria 672×384 OOM com Q4_K_M); Q2_K segue MORTO; runtime LoRA sobre GGUF segue morto (turbo futuro = port do quantize_row_q4_K_ref no merge-lora-gguf.py, hoje só sai Q2_K). Pipeline convergido (decisão do dono): assets duráveis → H3 ref2va res_multistep/simple @ 14 passos → upscale 4× (4x-UltraSharp.pth; 608×352→2432×1408 = 2,5K); Qwen-Image DESCONTINUADO do pipeline; áudio = pós-produção",
+        "supera": "h3_video_beco_sem_saida (item c) e o datum 'Q4_K CPU-bound 1 h+' do Q3_K — ambos da era da co-residência mal modelada"
+      },
+      "status_mods_apos_execucao": {
+        "minimax_h3_ref2va_pruned-Q2_K.gguf": "RECUSADO para VÍDEO (beco medido 2026-09-27: 4 passos = ruído, 20 passos = campo lavado; o render de 2026-09-26 'funcionou' no eixo VRAM mas o conteúdo é lixo de quantização) — PROVADO no eixo existência de arquivo; segue MORTO p/ vídeo pós-reabertura (n=3)",
+        "MiniMax-H3-Ref2VA-Pruned-Q4_K_M.gguf": "PROVADO (E2, recibo_2026_09_30, pipeline microsolder-producao): render success 585 s na geometria 512×288→snap 608×352 (2,33 s/56f), 20 passos euler/simple cfg 1.0; perfil novo laplaciano 9,80–11,06 e var_blocos 384–407 (vs máx 1,99/18,7 do beco Q2_K) + JUZ (VLM :9188) 3/3 frames coerentes — o caminho REABERTO do H3-vídeo; CONDIÇÕES: geometria ≤608×352-class (672×384 = OOM 4,95 GiB na fatia de atenção, E1/E3) + ref_image_size controlado (E5)",
+        "Wan2.2-TI2V-5B-Q4_K_M.gguf": "PARCIAL — 20/20 passos a 135,96 s/it (43,07 min) contra 9,76 s/it de referencia, e OOM no VAE decode. NAO substitui o fp16 ainda.",
+        "wan2.2_ti2v_5B_fp16.safetensors": "PROVADO 3x: 2x 1280×704×121 (boot seco) + 1x 832×480×97 NO BOOT CANÔNICO (38,84 s/it, 18,03 min, pico 8,10 GB) — o BACKBONE DE VÍDEO",
+        "minimax_h3_ref2va_pruned-Q3_K.gguf": "CANDIDATO-GEOMETRIA-MAIOR (recibo_2026_09_30): nunca medido, agora RELEVANTE — com o orçamento LINEAR da fatia de atenção, os 8,72 GB deixam mais headroom que o Q4_K_M 10,76 GB p/ geometria acima do teto 608×352 (a 'MOOT pela aritmética do beco' caiu com a reabertura E2)"
+      }
+    }
+  }
+}

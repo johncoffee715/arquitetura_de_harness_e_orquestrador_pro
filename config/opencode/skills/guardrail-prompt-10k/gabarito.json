@@ -1,0 +1,64 @@
+{
+  "feature": "guardrail-prompt-10k",
+  "version": "1.0.0",
+  "descricao": "Regra universal R110 do dono (2026-10-09, canonizacao pre-autorizada): o input prompt inicial NAO passa de 10k caracteres; acima do teto, hefesto, bibliotecario, secretario, cientista, aprendiz e gari devem otimizar as INSTRUCOES (extrair requisitos-chave, citar por path, fatiar sub-instrucoes, declarar o comprimido) ate caber <=10k — aperfeicoando o first shot e maximizando o tempo investido entre input e output. NUNCA resumo cego: requisito nao se descarta, fatia-se; truncamento silencioso = violacao. Motor deterministico stdlib mede chars reais (len) e devolve veredito tipado auto-gateado contra schema.gbnf (compilador IMPORTADO de h3-cost-gate, R2).",
+  "mecanismo": {
+    "subcomandos": ["medir <arquivo|-> (chars reais + veredito tipado)", "protocolo (checklist tipado de 8 passos)", "smoke (fixture /tmp: fronteiras 9900/10000/10001/10100/50000, stdin, exit2, exit3, determinismo)"],
+    "teto": 5000,
+    "metrica": "len() do conteudo bruto decodificado UTF-8 (errors=replace) — caracteres, NAO tokens; zero LLM no veredito",
+    "escopo": "teto vale para o prompt INICIAL do usuario; packets/delegacoes seguem a mesma disciplina; 'nao deve PASSAR de 10k' => teto inclusivo (10000 passa, 10001 estoura)",
+    "protocolo_8_passos": ["extrair-requisitos", "citar-por-path", "fatiar-sub-instrucoes", "declarar-comprimido", "preservar-requisitos", "medir-novamente", "rotear-corretores", "first-shot"],
+    "corretores": ["hefesto (examinar/intervir: fatiar em packets forjaveis)", "bibliotecario (estudar: dump -> path do vault, catalogo primeiro R8)", "secretario (gerenciar: triagem e despacho das sub-instrucoes)", "cientista (analisar: variavel principal isolada)", "aprendiz (otimizar: requisitos-chave como deltas R108)", "gari (corrigir: ruido expurgado SEM tocar requisitos)"],
+    "gate": "toda stdout e validada pelo espelho stdlib + schema.gbnf ANTES de imprimir; invariantes estourou == chars > teto e excedente == max(0, chars-teto); passos so em acao de protocolo e SEMPRE o checklist canonico — auto-aprovacao impossivel"
+  },
+  "allow": {
+    "tools": ["read", "glob", "grep", "shell", "write"],
+    "paths": [
+      "skills/guardrail-prompt-10k/**",
+      "cerebro com IA/regras/r110-*.md (a regra deste guardrail)",
+      "/tmp/opencode/gp10k-* (fixtures do smoke)"
+    ],
+    "apis": [],
+    "formats": ["json (stdout 1 linha, auto-gateada contra schema.gbnf)"],
+    "sampling": "sem LLM — contagem len() deterministica, veredito reproduzivel"
+  },
+  "deny": {
+    "tools": ["browser", "webfetch", "edit"],
+    "paths": ["**/.env", "**/*.key", "**/*.pem", "skills/*/ (qualquer outra skill)"],
+    "mutacoes": [
+      "truncar prompt silenciosamente para caber no teto (omissao = mentira)",
+      "descartar requisito para caber (resumo cego = NAO_PASSOU categorico)",
+      "mutar o TETO=10000 (a lei do dono e imutavel no validador)",
+      "imprimir JSON fora do schema.gbnf (exit 3, nada solto)",
+      "medir com LLM (contagem de chars e len(), deterministica)"
+    ]
+  },
+  "exits": {
+    "0": "ok (medir dentro/estourou, protocolo, smoke verde)",
+    "1": "assert do smoke falhou (motivo assert:<nome> na stdout tipada)",
+    "2": "uso sem fonte ou fonte ausente/ilegivel (veredito tipado ok:false, acao:erro)",
+    "3": "violacao do proprio schema.gbnf ou compilador R2 indisponivel (fail-closed, nada na stdout)"
+  },
+  "provenance": {
+    "gap": "nenhuma skill do catalogo mede o prompt INICIAL do usuario contra um teto ou roteia protocolo de correcao dos 6 corretores (guardrail-llm-fitragem = ciclo de vida de LLM; pre-compact-gate = contexto INTERNO pos-ingestao; context-selector = selecao de tools por turno) — GAP confirmado contra catalogo (R8)",
+    "regra": "R110 — cerebro com IA/regras/r110-guardrail-universal-prompt-first-shot-10k-caracteres.md (ordem expressa do dono 2026-10-09, canonizacao pre-autorizada)",
+    "reuse_r2": "skills/h3-cost-gate/mecanica.py::compilar_grammar (importlib por arquivo, sem copia) — toda stdout auto-gateada contra schema.gbnf",
+    "padroes": "pre-compact-gate (fail-safe duvida=>manter, nunca descartar requisito) + context-selector (pointer vs dump) + SKILL_GUIDELINES (quarteto R85) + gran-mestre F2 (gate de clareza)"
+  },
+  "casos": [
+    {"id": "fronteira-4900", "descricao": "ACEITE: prompt de 4900 chars", "entrada": "medir fixture-9900.txt", "esperado": "exit 0; chars 9900; estourou false; excedente 0; acao dentro_do_teto; SEM passos"},
+    {"id": "fronteira-5000", "descricao": "ACEITE: exatamente o teto ('nao deve PASSAR de 5k')", "entrada": "medir fixture-10000.txt", "esperado": "exit 0; chars 10000; estourou false — teto inclusivo"},
+    {"id": "fronteira-10001", "descricao": "ACEITE: 1 char acima do teto", "entrada": "medir fixture-10001.txt", "esperado": "exit 0; estourou true; excedente 1; acao protocolo_compressao; checklist 8 passos"},
+    {"id": "fronteira-50000", "descricao": "ACEITE: input gigante de 50k", "entrada": "medir fixture-50000.txt", "esperado": "exit 0; estourou true; excedente 40000"},
+    {"id": "stdin", "descricao": "medir via stdin", "entrada": "pipe | medir -", "esperado": "exit 0; fonte stdin; chars contados do pipe"},
+    {"id": "fonte-ausente", "descricao": "arquivo inexistente", "entrada": "medir /caminho/que/nao/existe", "esperado": "exit 2; ok false; acao erro; motivo fonte_ausente"},
+    {"id": "barreira-gbnf", "descricao": "saida fora da gramatica", "entrada": "objeto com campo desconhecido via emitir", "esperado": "exit 3, NADA impresso na stdout (campo_desconhecido:<nome>)"},
+    {"id": "smoke-exit-0", "descricao": "ACEITE: python3 mecanica.py smoke", "entrada": "fixture em /tmp/opencode", "esperado": "exit 0, acao smoke_ok, motivo smoke_ok:<N>_asserts_verdes"}
+  ],
+  "limites": [
+    "contagem = len() do bruto decodificado UTF-8 (errors=replace): arquivo binario conta caracteres do replace, nao bytes",
+    "metrica e CARACTERES (lei do dono), nao tokens — estimativa em tokens fica fora deste guardrail",
+    "o motor mede e roteia o protocolo; a compressao assistida em si e trabalho dos 6 corretores (LLM), nao deste CLI",
+    "teto imutavel: TETO=5000 e lei no validador — mudanca exige ordem expressa do dono (10k->5k por ordem do dono em 2026-10-17)"
+  ]
+}

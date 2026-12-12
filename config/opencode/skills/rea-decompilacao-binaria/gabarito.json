@@ -1,0 +1,33 @@
+{
+  "feature": "rea-decompilacao-binaria",
+  "version": "1.0.0",
+  "descricao": "Wrapper deterministico (stdlib, zero LLM) do CLI REA 6.4.0 staged para decompilacao/analise LOCAL de binarios com evidencia — Fase 1 do Hefesto. Gates fail-closed: alvo-local-apenas, capabilities check ANTES, saida auto-gateada contra schema.gbnf (exit 3 nada solto). MCP 'rea' registrado no opencode.jsonc via stdio (rea --mcp).",
+  "allow": {
+    "tools": ["bash", "read", "grep"],
+    "paths": ["/mnt/dados/**", "/tmp/opencode/**"],
+    "apis": [],
+    "formats": ["json", "texto"],
+    "sampling": ["deterministico (stdlib pura, zero LLM no veredito)"],
+    "comandos_rea": ["capabilities", "analyze", "analyze-javascript-application", "extract-artifact", "compare", "build-reconstruction-obligation-ledger"]
+  },
+  "deny": {
+    "tools": ["instalar_ghidra_ida_hopper", "npx_rea-agents_setup_global"],
+    "paths": ["/etc/**", "/root/**", "http://**", "https://**", "ftp://**", "ssh://**"],
+    "behaviors": ["alvo_remoto_ou_url", "analise_sem_capabilities_check", "saida_fora_do_schema", "upload_do_alvo", "executar_postinstall_do_pacote"]
+  },
+  "provenance": {
+    "pacote": "rea-agents@6.4.0 (npm, github.com/morluto/rea, MIT)",
+    "integrity": "sha512-Vj1zWfSlna5bphGoaoI/TcVBuYvze9u+OyPC3Shz8YkBqaCTqB4COnnRoX7XDwMpwI24ZlFEel2yEj0k8LTWEQ==",
+    "install": "--ignore-scripts (zero postinstall), prefix isolado 'modelos LLM/rea-agents' (guardrail-llm-fitragem: candidato NUNCA na raiz)",
+    "bin": "{{WORKSPACE}}/modelos LLM/rea-agents/node_modules/.bin/rea",
+    "absorcao": "cerebro com IA/pending_review/hefesto-leva2-15/REA-absorcao.md (proposta F2)",
+    "mcp_entry": "opencode.jsonc mcp.rea = stdio rea --mcp — handshake REAL provado 2026-10-13 (serverInfo rea 6.4.0, protocol 2024-11-05)",
+    "compilador_gbnf": "IMPORTADO de skills/h3-cost-gate/mecanica.py (R2 — recurso unico global)",
+    "reversivel": "remover entry mcp.rea do opencode.jsonc (backup /tmp/opencode/forge-rea-backup/) + rm -rf 'modelos LLM/rea-agents'"
+  },
+  "casos": [
+    {"id": "c1-alvo-remoto-recusado", "descricao": "CASO FALSIFICAVEL 1: URL => recusa fail-closed, nada analisado", "entrada": {"comando": "analisar", "alvo": "https://exemplo.com/app.exe"}, "esperado": {"exit_status": 1, "acao": "recusado_alvo_remoto"}},
+    {"id": "c2-alvo-ausente-recusado", "descricao": "CASO FALSIFICAVEL 2: path inexistente => recusa nomeando o gate", "entrada": {"comando": "analisar", "alvo": "/mnt/dados/nao-existe.bin"}, "esperado": {"exit_status": 1, "acao": "recusado_alvo_ausente"}},
+    {"id": "c3-smoke-ok", "descricao": "CASO FALSIFICAVEL 3: smoke fecha gbnf_compilado + gabarito_parseavel + bin_presente + capabilities_reais", "entrada": {"comando": "smoke"}, "esperado": {"exit_status": 0, "acao": "smoke_ok"}}
+  ]
+}

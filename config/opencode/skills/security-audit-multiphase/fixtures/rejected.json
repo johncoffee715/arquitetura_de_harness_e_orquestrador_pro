@@ -1,0 +1,33 @@
+[
+ {
+  "verdict": "rejected",
+  "fingerprint": "crypto/timing-compare-token",
+  "title": "Comparação de token suscetível a timing attack",
+  "description": "Candidato alegava que o token de sessão era comparado de forma não constante.",
+  "claimed_root_cause": "Token comparado com igualdade direta em vez de comparação de tempo constante.",
+  "trace": [
+   {
+    "kind": "entrypoint",
+    "file": "src/auth/session.py",
+    "line": 15,
+    "scope": "validate_session(token)",
+    "description": "Token de sessão extraído do cabeçalho."
+   },
+   {
+    "kind": "sink",
+    "file": "src/auth/session.py",
+    "line": 22,
+    "scope": "hmac.compare_digest",
+    "description": "Comparação delegada à função de tempo constante."
+   }
+  ],
+  "evidence": [
+   {
+    "file": "src/auth/session.py",
+    "line": 22,
+    "description": "A função usa hmac.compare_digest, comparação de tempo constante."
+   }
+  ],
+  "reason": "A fonte refuta a alegação: a comparação usa hmac.compare_digest, que é de tempo constante."
+ }
+]

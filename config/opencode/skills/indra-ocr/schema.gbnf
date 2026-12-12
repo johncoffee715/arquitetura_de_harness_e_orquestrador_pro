@@ -1,0 +1,4 @@
+root ::= "{" ws "\"arquivo\"" ws ":" ws string ws "," ws "\"exit\"" ws ":" ws int ws "," ws "\"cores\"" ws ":" ws int ws "}" ws
+string ::= "\"" [^"]* "\""
+int ::= [0-9]+
+ws ::= [ \t\n]*

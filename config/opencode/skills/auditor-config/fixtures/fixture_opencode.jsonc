@@ -1,0 +1,75 @@
+{
+  // FIXTURE DE TESTE — auditor-config (newsletter proposta 10, FORJA #10)
+  // 8 fugas plantadas (P1..P8) + iscas benignas (C1..C4). NUNCA carregar como config real.
+  "$schema": "https://opencode.ai/config.json",
+  "model": "local-thalamus/ingestor",
+  "small_model": "local-thalamus/ingestor",
+  "instructions": [
+    "{{WORKSPACE}}/cerebro com IA/regras/nucleo-irredutivel.md",
+    "/opt/orfao/instrucoes-externas.md"
+  ],
+  "hooks": {
+    "session.start": [
+      "python3 {{WORKSPACE}}/programas de apoio/opencode/config/opencode/hooks/kronjob-talamus-filter.py"
+    ]
+  },
+  "permission": {
+    "edit": "allow",
+    "read": {
+      "*": "allow",
+      "*.env": "deny"
+    },
+    "bash": {
+      "*": "allow",
+      "sudo *": "deny",
+      "rm -rf /*": "deny"
+    },
+    "mcp": {
+      "*": "allow"
+    },
+    "external_directory": {
+      "/mnt/dados/**": "allow",
+      "/run/media/johncoffee/VENTOY-USB/**": "allow"
+    }
+  },
+  "mcp": {
+    "comfy-cloud": {
+      "type": "remote",
+      "url": "https://cloud.comfy.org/mcp",
+      "headers": {
+        "X-API-Key": "{env:COMFY_API_KEY}"
+      },
+      "enabled": false
+    },
+    "civitai-orchestration": {
+      "type": "remote",
+      "url": "https://orchestration.civitai.com/mcp",
+      "headers": {
+        "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.K7p1_dummy_sig"
+      },
+      "enabled": true
+    }
+  },
+  "providers": {
+    "local-thalamus": {
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "http://127.0.0.1:9084/v1",
+        "apiKey": "${PROVIDER_API_KEY}"
+      },
+      "models": {
+        "ingestor": { "name": "role:ingestor" }
+      }
+    },
+    "cloud-titular": {
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "https://api.exemplo-titular.com/v1",
+        "apiKey": "${PROVIDER_API_KEY}"
+      },
+      "models": {
+        "titular": { "name": "role:proposer" }
+      }
+    }
+  }
+}

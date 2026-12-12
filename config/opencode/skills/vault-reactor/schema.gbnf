@@ -1,0 +1,39 @@
+# vault-reactor — schema.gbnf da SAÍDA do CLI (quarteto R85)
+# Toda stdout de mecanica.py casa 100% com `root` (o CLI espelha esta gramática
+# em _validar_resumo; violação => exit 3, nada de JSON solto).
+# Formatos: resumo de ciclo (--once/--daemon) · produtor agenda · emit-fixture.
+root ::= resumo_ciclo | resumo_agenda | resumo_fixture
+
+resumo_ciclo ::= "{" ws "\"modo\"" ws ":" ws modo_cycle ws ","
+                  ws "\"lidos\"" ws ":" ws num ws ","
+                  ws "\"invalidos\"" ws ":" ws num ws ","
+                  ws "\"processados\"" ws ":" ws num ws ","
+                  ws "\"por_rota\"" ws ":" ws rotas ws ","
+                  ws "\"criticos_primeiro\"" ws ":" ws bool ws ","
+                  ws "\"ordem\"" ws ":" ws strs ws ","
+                  ws "\"pendentes\"" ws ":" ws num ws ","
+                  ws "\"resultados\"" ws ":" ws num ws ","
+                  ws "\"fail_closed\"" ws ":" ws bool ws ","
+                  ws "\"alerta\"" ws ":" ws (str | "null") ws "}"
+
+modo_cycle ::= "\"once\"" | "\"daemon\""
+
+rotas ::= "{" ws "\"ignorar\"" ws ":" ws num ws ","
+           ws "\"delta_aprendiz\"" ws ":" ws num ws ","
+           ws "\"catalogar_bibliotecario\"" ws ":" ws num ws ","
+           ws "\"medir_cientista\"" ws ":" ws num ws "}"
+
+resumo_agenda ::= "{" ws "\"modo\"" ws ":" ws "\"agenda_due\"" ws ","
+                   ws "\"emitidos\"" ws ":" ws num ws ","
+                   ws "\"duck_error\"" ws ":" ws (str | "null") ws "}"
+
+resumo_fixture ::= "{" ws "\"modo\"" ws ":" ws "\"emit_fixture\"" ws ","
+                    ws "\"dir\"" ws ":" ws str ws ","
+                    ws "\"eventos\"" ws ":" ws num ws ","
+                    ws "\"nota\"" ws ":" ws str ws "}"
+
+str ::= "\"" [^"\\]* "\""
+strs ::= "[" ws (str (ws "," ws str)*)? ws "]"
+bool ::= "true" | "false"
+num ::= [0-9]+
+ws ::= [ \t\n]*

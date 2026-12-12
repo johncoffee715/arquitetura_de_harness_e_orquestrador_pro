@@ -1,0 +1,42 @@
+{"skill": "orcamento-llamacpp",
+ "quarteto": {"arquivos": ["SKILL.md", "gabarito.json", "mecanica.py", "schema.gbnf", "tests/test_orcamento_llamacpp.py"], "regra": "R91: nao ignita incompleto; R85: saida tipada GBNF validada pelo proprio CLI"},
+ "provenance": {
+  "piso_margem_mb": {"valor": 2048, "fonte": "harness/llama_budget.py HEADROOM_GB=2.0 ('sistema + compute buffers nao modelados') + R60-v3 (2026-08-24: compute buffers DINAMICOS estouram headroom com KV+pesos cabendo; 'teoria KV+pesos sem margem de compute = OOM escondido')"},
+  "ram_headroom_mb": {"valor": 2048, "fonte": "gm-vWGhX3aeFcg D5 ('modelo+KV-cache devem caber na RAM COM headroom ANTES de subir o job') + R60-v3 ('RAM 29/31GB + swap 16GB usado')"},
+  "vram_total_mb": {"valor": 16368, "fonte": "comfyui-jev inventario medido Vega Pro VII 16GB (gfx906)"},
+  "reserve_mb": {"valor": 2500, "fonte": "comfyui-jev doutrina: reserve intocavel (o GPU dirige o monitor KDE)"},
+  "baseline_desktop_mb": {"valor": 913, "fonte": "comfyui-jev MEDIDO 2026-09-29 boot canonico, Firefox fechado (comfyui-toggle.log)"},
+  "ram_disponivel_mb": {"valor": 29000, "fonte": "R60-v3: 'RAM 29/31GB + swap 16GB usado' (pressao dos slots CPU + desktop)"},
+  "overhead_mb": {"valor": 900, "status": "ESTIMATIVA calibrada e falsificavel", "fonte": "b4-m6vE0iLzDec D6: delta-acima-do-baseline medido 12.31 GB (27B IQ3XXS @32k/Q4-KV/MTP3, RTX 5090); pesos 10.34 + KV 0.60 + MTP 0.49 => overhead implicito ~0.89 GB; teste F3 fixa +-5% contra a ancora"},
+  "kv_formula": {"valor": "2 x kv_layers x n_embd_kv x ctx x bytes_kv", "fonte": "contrato de forja R4 (ranking 2026-09-30 #4); bytes_kv derivados da tabela ggml (q4_0=18/32, q8_0=34/32, f16=2.0)"},
+  "kv_quant_default": {"valor": "q4_0", "fonte": "b4-m6vE0iLzDec D3: KV Q8 vs Q4 = +2% score por +13% VRAM ('I would start with Q4') => default canonico R66"},
+  "veredito_no_board": {"valor": "budget util = vram_total - reserve - baseline (nao o delta)", "fonte": "b4-m6vE0iLzDec D6: 'for a 16 gig candidate, the 14.33 board peak is the more useful starting point'"},
+  "classe_slot": {"valor": "reflexo|dense|throughput", "fonte": "gm-vWGhX3aeFcg D4 (TTFT ~45s oversize NUNCA qualifica reflexo/triagem; 'decode 35 t/s NAO qualifica o slot para reflexo') + D6 ('dense models always resolve to the fused mechanism'); casa: prefill 86K ~9min MEDIDO no 27B IQ2_XXS (manifesto_llm.json decisao_orquestrador)"},
+  "reflexo_teto": {"valor": "params_B<=4 ou pesos<=2400 MB", "fonte": "slots reflexo VIVOS da casa: LFM2.5-230M :9086, QwenGram-0.8B, Llama-3.2-1B, granite-4.2-3b Q4_K_M 2.24GB (maior); modo-jev/nu-prefilter orcam <60ms"},
+  "mtp_modelo": {"valor": "n_camadas_draft x (pesos/n_layers)", "status": "ESTIMATIVA conservadora -> claims_sem_evidencia", "fonte": "b4-m6vE0iLzDec D7 (MTP3 na config de eval; 'disable MTP and probably get it to fit, but quite a bit slower') + skill llama-mtp (MTP = camadas draft integradas)"},
+  "bpw_tabela": {"valor": "IQ3_XXS=3.0625, IQ3_S=3.4375, IQ2_XXS=2.0625, Q4_K_M=4.85 (mistura), ...", "fonte": "ggml block table (drift validado em 3 GGUFs reais) + CONFIRMACAO da casa: manifesto_llm.json substituicoes_2026_09_04 ('IQ3_XXS 3.0625bpw', 'IQ3_S 3.44bpw')"},
+  "arquiteturas": {
+    "qwen3.8-27b": {"n_layers": 64, "kv_layers": 16, "n_embd_kv": 1024, "fonte": "config.json OFICIAL Qwen/Qwen3.8-27B (HF): num_hidden_layers=64, full_attention_interval=4 (híbrida Gated DeltaNet: so 16 camadas full-attn pagam KV O(ctx)), num_key_value_heads=4 x head_dim=256=1024"},
+    "qwen3.6-35b-a3b": {"n_layers": 41, "kv_layers": 11, "n_embd_kv": 512, "fonte": "HEADER REAL do arquivo local Qwen_Qwen3.6-35B-A3B-IQ2_XXS.gguf (2026-09-30): block_count=41, full_attention_interval=4, head_count_kv=2, key_length=256"}},
+  "gguf_header_tecnica": {"fonte": "harness/tooling/merge-lora-gguf.py:123-129 (prologo + parse estrutural, zero tensor); aqui generalizada p/ binario GGUF v2/v3 (magic+counts+KVs tipados+tensor infos); pesos exatos = file_size - data_start"},
+  "compilador_gbnf": {"fonte": "IMPORTADO de skills/h3-cost-gate/mecanica.py via importlib (R2 recurso unico global; padrao harness-doctor); indisponivel => exit 3 fail-closed"},
+  "r8_vizinhos": {"comfyui-jev": "orcamento de DIFUSAO (o espelho desta skill e' o lado textual)", "llama_budget.py": "legacy MI50: 4 modelos HARDCODED p/ launcher, sem header GGUF, sem MTP, sem veredito tipado - absorveu o headroom 2GB", "scheduler-admission": "politica de fila/admissao de jobs, nao fit de VRAM", "crivo-padrao": "mede DEPOIS que o slot existe; aqui e' ANTES do serve", "guardrail-llm-fitragem": "CONSUMIDOR: 27B-class so sai da fitragem com veredito de fit + smoke tiny (ranking #12 gateado por #4)"}
+ },
+ "casos": [
+  {"id": "f1-caso-contrato-27b", "descricao": "CASO EXATO da forja R4: Qwen3.8-27B IQ3XXS @32k/Q4-KV/MTP3 na Vega 16GB",
+   "entrada": {"params_B": 27, "quant": "IQ3_XXS", "arch": "qwen3.8-27b", "ctx": 32768, "kv_quant": "q4_0", "mtp": 3},
+   "esperado": {"veredito": "cabe_margem_estreita", "classe_slot": "throughput", "kv_mb": 603.98, "ram_gate": "passa", "alavanca": "MTP (D7)", "conta": "pesos 10335.9 + KV 604.0 (2x16x1024x32768x0.5625) + MTP 484.5 + overhead 900 = 12324.4 vs util 12955.0 => margem 630.6 < piso 2048 => estreita; classe throughput (D4: estreita NUNCA e' System-1)"}},
+  {"id": "f2-header-gguf-real", "descricao": "header de GGUF REAL local, zero tensor: bytes exatos + kv_layers hibrido do header",
+   "esperado": {"arquitetura": "qwen35moe", "block_count": 41, "kv_layers": 11, "n_embd_kv": 512, "drift_tabela_max": 0.02, "pesos_mb_35b": 10665.15}},
+  {"id": "f3-ancora-terceiro", "descricao": "a calibracao e' falsificavel: total do caso F1 fecha no delta MEDIDO 12.31 GB (b4-m6vE0iLzDec D6) em +-5% (medido: 12324.41 MB = +0.1%)",
+   "esperado": {"tolerancia": 0.05}},
+  {"id": "f4-gbnf", "descricao": "todo envelope casa com schema.gbnf; envelope mutado (veredito 'cabe!') NAO casa",
+   "esperado": {"self_check": "exit 3 se a propria saida violar a gramatica"}},
+  {"id": "f5-fail-closed", "descricao": "spec sem n_embd_kv => exit 2 nomeando o campo; quant desconhecido => exit 2; GGUF inexistente => exit 2; nenhum GGUF real p/ prova de header => teste FALHA (a prova e' obrigatoria)"},
+  {"id": "f6-classes", "descricao": "pequeno residente => reflexo; 8B residente com folga => dense; 35B F16 @262k => nao_cabe (RAM estoura); MoE oversize IQ2_XXS @262k/KV-f16 => cabe_com_offload + throughput (doutrina FreeToken D1/D5)"}
+ ],
+ "contrato_forja": {"ranking": "cerebro com IA/decisoes/2026-09-30-forja-ranking-do-dia.md #4",
+  "fontes": ["b4-m6vE0iLzDec D3/D6/D7", "b4-_TqziCObVAk D4", "gm-vWGhX3aeFcg D4/D5"],
+  "teste_exato": "Qwen3.8-27B IQ3XXS @32k/Q4-KV/MTP3 na Vega 16GB => cabe_margem_estreita pela conta + header de >=1 GGUF REAL local",
+  "retorno": "veredito justificado pela conta; claims sem medida propria ficam em claims_sem_evidencia (R79: a casa nao constroi sobre hipotese)"}
+}

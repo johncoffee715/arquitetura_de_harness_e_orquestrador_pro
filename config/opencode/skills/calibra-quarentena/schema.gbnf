@@ -1,0 +1,24 @@
+# schema.gbnf — barreira física do envelope de abstenção (FORJA #7; R81/R82)
+# Qualquer LLM consumidor que EMITA ou PARSEIE o envelope do middleware obedece
+# EXATAMENTE esta gramática — prosa fora do contrato = rejeitada antes do motor.
+root        ::= "{" ws template ws "," ws veredito ws "," ws motivo ws "," ws acuracia ws "," ws ncal ws "," ws rot ws "," ws limiar ws "," ws nmin ws "," ws conf ws "," ws decisao ws "," ws fonte ws "," ws sha ws "," ws exit ws "}"
+template    ::= "\"template\"" ws ":" ws string
+veredito    ::= "\"veredito\"" ws ":" ws ("\"PROSSEGUE\"" | "\"ABSTENCAO\"")
+motivo      ::= "\"motivo\"" ws ":" ws ("\"ok_calibrado\"" | "\"acuracia_abaixo_limiar\"" | "\"n_insuficiente\"" | "\"sem_calibracao_rotulada\"" | "\"template_sem_calibracao\"")
+acuracia    ::= "\"acuracia_empirica\"" ws ":" ws (zero-um | "null")
+ncal        ::= "\"n_calibracao\"" ws ":" ws (number | "null")
+rot         ::= "\"rotulados\"" ws ":" ws (number | "null")
+limiar      ::= "\"limiar\"" ws ":" ws zero-um
+nmin        ::= "\"n_min\"" ws ":" ws number
+conf        ::= "\"confianca_original\"" ws ":" ws (zero-um | "null")
+decisao     ::= "\"decisao_original\"" ws ":" ws value          # ABSTENCAO nunca silencia: sempre preservada
+fonte       ::= "\"tabela_fonte\"" ws ":" ws string
+sha         ::= "\"evidencia_sha256\"" ws ":" ws string
+exit        ::= "\"exit_status\"" ws ":" ws ("\"ok\"" | "\"failed\"")
+zero-um     ::= "0" ("." [0-9]+)? | "1" ("." "0"+)?
+number      ::= "-"? ([0-9]+ ("." [0-9]+)?)
+string      ::= "\"" ([^"\\] | "\\" ["\\/bfnrt])* "\""
+value       ::= "null" | "true" | "false" | string | number | object | array
+object      ::= "{" (ws string ws ":" ws value (ws "," ws string ws ":" ws value)*)? ws "}"
+array       ::= "[" (ws value (ws "," ws value)*)? ws "]"
+ws          ::= [ \t\n]*

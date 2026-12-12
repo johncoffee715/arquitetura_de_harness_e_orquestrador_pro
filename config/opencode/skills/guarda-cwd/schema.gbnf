@@ -1,0 +1,8 @@
+root ::= "{" ws "\"ok\":" ws bool "," ws "\"raiz\":" ws string "," ws "\"permitidos\":" ws arr_str "," ws "\"bloqueados\":" ws arr_bloq "}"
+bool ::= "true" | "false"
+arr_str ::= "[" ws (string (ws "," ws string)*)? ws "]"
+arr_bloq ::= "[" ws bloq (ws "," ws bloq)* ws "]"
+bloq ::= "{" ws "\"path\":" ws string "," ws "\"motivo\":" ws motivo "}"
+motivo ::= "\"fora-da-raiz\"" | "\"fora-do-escopo\"" | "\"irresolvivel:"
+string ::= "\"" ([^"\\] | "\\" .)* "\""
+ws ::= [ \t\n]*

@@ -1,0 +1,269 @@
+{
+  "skill": "harness-doctor",
+  "version": "1.0.0",
+  "feature": "Pre-voo unificado do harness: quarteto R91 por skill + portas vivas + paths R102 + versao ComfyUI em UM comando <60s, ANTES de run longo/kronjob",
+  "descricao": "Doctor de pre-flight (FORJA R2, ranking 2026-09-30 #2). Fail-closed: quarteto R91 (.md/.json/.py/.gbnf), frontmatter minimo, gabarito parseavel, gbnf compilavel (compilador IMPORTADO de h3-cost-gate, R2), paths canonicos. Fail-open: porta morta, ComfyUI unreachable, versao sem semantica - observacao, NUNCA aborta. Zero mutacao fora do proprio dir.",
+  "allow": {
+    "tools": [
+      "read",
+      "glob",
+      "grep",
+      "shell",
+      "edit",
+      "write"
+    ],
+    "paths": [
+      "skills/harness-doctor/**",
+      "/tmp/opencode/hd-*"
+    ],
+    "apis": [
+      "http://127.0.0.1:8189/system_stats (via comfy-truth)",
+      "tcp://127.0.0.1:PORTAS_DOCUMENTADAS (probe connect)"
+    ],
+    "formats": [
+      "json (envelope GBNF-tipado em stdout)"
+    ],
+    "sampling": "sem LLM - stdlib pura, veredito deterministico"
+  },
+  "deny": {
+    "tools": [
+      "browser",
+      "webfetch"
+    ],
+    "paths": [
+      "**/.env",
+      "**/*.key",
+      "**/*.pem",
+      "cerebro com IA/raw/**"
+    ],
+    "mutacoes": [
+      "qualquer arquivo FORA de skills/harness-doctor/ - o doctor e READ-ONLY no alvo do scan (fixture-first)"
+    ]
+  },
+  "provenance": {
+    "gap": {
+      "fonte": "cerebro com IA/decisoes/2026-09-30-forja-ranking-do-dia.md L30 (FORJA R2)",
+      "citacao": "comfy-truth=ComfyUI, auditor-config=jsonc, synclink=regras - NADA audita quarteto R91 por skill + GBNF parseavel + portas vivas + paths canonicos + versao ComfyUI ANTES de run longo/kronjob"
+    },
+    "delta3_nwoj": {
+      "fonte": "cerebro com IA/aprendizados/2026-09-30_gm-NWoJdKNGJ3Y.md D3+C1",
+      "citacao": "doctor de instalacao: 'uma analise para ver se esta tudo certo' ([105.64-109.88]); a casa tem auditores POR DOMINIO mas NAO um doctor unico de pre-vo"
+    },
+    "delta5_lbp1": {
+      "fonte": "cerebro com IA/aprendizados/2026-09-30_gm-LbP1OUCOTZQ.md D5",
+      "citacao": "pre-requisito duro nao-verificado quebra o pipeline NO MEIO - preflight fail-closed no inicio"
+    },
+    "piso_comfyui_h3": {
+      "valor": "0.30.0",
+      "fonte": "cerebro com IA/aprendizados/2026-09-30_doc-minimax-h3.md D2 (doc oficial: 'Update ComfyUI to version 0.30.0 or later')",
+      "modo": "gate DOCUMENTADO de observacao (alerta) - o doctor e generico, o piso e H3-especifico"
+    },
+    "portas_documentadas": [
+      {
+        "porta": 8083,
+        "servico": "local-orchestrator (gran-mestre)",
+        "fonte": "harness/features-inventory.md tabela providers"
+      },
+      {
+        "porta": 8189,
+        "servico": "ComfyUI canonico (comfy-truth)",
+        "fonte": "skills/comfy-truth/SKILL.md (porta medida, nao suposta)",
+        "modo": "on_demand",
+        "modo_fonte": "DECRETO do dono 17/10: ComfyUI e invocada conforme regra. Desligada e estado esperado."
+      },
+      {
+        "porta": 9084,
+        "servico": "local-thalamus/ingestor RWKV7 1M (cortex-sensorial)",
+        "fonte": "harness/features-inventory.md"
+      },
+      {
+        "porta": 9085,
+        "servico": "local-judge (juiz-limbico)",
+        "fonte": "harness/features-inventory.md",
+        "modo": "sempre_on",
+        "modo_fonte": "INFERIDO por adjacency: juiz do limbico (R28), papel de validacao que o dono nao isentou na lista on_demand. DECLARADO como inferencia."
+      },
+      {
+        "porta": 9086,
+        "servico": "local-reflexo (reflexo-r42)",
+        "fonte": "harness/features-inventory.md"
+      },
+      {
+        "porta": 9088,
+        "servico": "local-forge/proposer (executor-f4)",
+        "fonte": "harness/features-inventory.md"
+      },
+      {
+        "porta": 9090,
+        "servico": "local-ternary/refuter (refutador-limbico)",
+        "fonte": "harness/features-inventory.md"
+      },
+      {
+        "porta": 9091,
+        "servico": "Needle (acelerador deterministico)",
+        "fonte": "harness/decision-log.jsonl:378 ('needle :9091 esta VIVO')"
+      },
+      {
+        "porta": 9092,
+        "servico": "Gemma-2-2B refutador-agil (escalao juiz)",
+        "fonte": "system prompt subagentes (juiz-limbico)"
+      },
+      {
+        "porta": 9094,
+        "servico": "Qwen3-Embedding-0.6B (secretario)",
+        "fonte": "skills/secretario/SKILL.md:12"
+      },
+      {
+        "porta": 9098,
+        "servico": "Noema-2B Q4_K_S executor-cego CPU",
+        "fonte": "harness/decision-log.jsonl:407 (CANONIZAR em CPU :9098)"
+      },
+      {
+        "porta": 9099,
+        "servico": "Needle2 secretario-tools",
+        "fonte": "skills/secretario/SKILL.md:12",
+        "modo": "sempre_on",
+        "modo_fonte": "DECRETO do dono 17/10: deve estar SEMPRE on. Elo da cascata (needle2_3) e del Tools."
+      },
+      {
+        "porta": 9187,
+        "servico": "jev-adapter HA (motor JEV backup)",
+        "fonte": "skills/jev-adapter + canary-golden SKILL.md",
+        "modo": "sempre_on",
+        "modo_fonte": "DECRETO do dono 17/10: deve estar SEMPRE on. E o HA (motor JEV backup); sem ele o canario-golden fica cego."
+      },
+      {
+        "porta": 9188,
+        "servico": "VLM edge (visao-guardrail)",
+        "fonte": "skills/visao-guardrail SKILL.md",
+        "modo": "on_demand",
+        "modo_fonte": "DECRETO do dono 17/10: VLM edge e invocado conforme regra (gate visual pre-entrega). Desligada e esperado."
+      },
+      {
+        "porta": 9198,
+        "servico": "malha JEV edge (/v1/decisions)",
+        "fonte": "skills/canary-golden + jev-mesh SKILL.md"
+      }
+    ],
+    "reuse_r2": {
+      "compilador_gbnf": "skills/h3-cost-gate/mecanica.py::compilar_grammar (importlib por arquivo, sem copia)",
+      "versao_comfyui": "skills/comfy-truth/mecanica.py::consultar_object_info (importlib por arquivo, sem copia)"
+    },
+    "paths_canonicos_r102": [
+      {
+        "path": "programas de apoio",
+        "regra": "R102 raiz canonica"
+      },
+      {
+        "path": "programas de apoio/opencode/config/opencode/skills",
+        "regra": "R91 dir de skills"
+      },
+      {
+        "path": "programas de apoio/opencode/config/opencode/llm-inventory.json",
+        "regra": "R52 inventario global"
+      },
+      {
+        "path": "cerebro com IA/regras",
+        "regra": "R101 constituicao"
+      },
+      {
+        "path": "cerebro com IA/aprendizados",
+        "regra": "R108 deltas aprendiz"
+      }
+    ],
+    "portas_decreto": {
+      "data": "2026-10-17",
+      "ordem": "dono: ':8189 ComfyUI, :9188 VLM == sob demanda, invocado conforme regra; :9099 Needle, :9187 JEV-HA = devem sempre estar on'",
+      "consequencia": "Antes as 5 eram iguais: morta era so alerta, sem separar falha de estado normal. Agora sempre_on morta = FALHA; on_demand morta = informacao.",
+      "inferidas_nao_decretadas": [
+        9085
+      ]
+    },
+    "papel_de_validacao": {
+      "data": "2026-10-17",
+      "decreto": "papel de validacao = JEV + LAYA + MAKEMORE e algum LLM disponivel para auditar ou o proprio user",
+      "consequencia": "A porta :9085 (LLMJudge-Qwen2.5-3B) foi DESCOMISSIONADA e o papel reatribuido a uma constelacao. Por isso o modo 'retirada' existe: ausencia de :9085 e o estado CORRETO, nao falha.",
+      "constelacao": [
+        "JEV :9198",
+        "LAYA",
+        "makemore",
+        "um LLM disponivel",
+        "o user (ultimo elo)"
+      ],
+      "nota": "sempre_on nao significa 'tem modelo dedicado': significa 'a malha que cobre este papel tem de estar de pe'. E por isso :9187 (jev-adapter HA) e sempre_on — o papel 'decisao JEV' tem DOIS motores e perder um nao pode cegar a casa.",
+      "nota_do_texto": "a nota deste arquivo tem um typo herdado ('umBCM automatico'); corrigir."
+    }
+  },
+  "casos": [
+    {
+      "id": "fixture-integro-pass",
+      "descricao": "CASO EXATO 2 do contrato: fixture integro (quarteto completo + frontmatter) => PASS, exit 0, <60s",
+      "entrada": {
+        "fixture": "1 skill sintetica completa (4 pecas + frontmatter name/description)",
+        "portas": "[]",
+        "comfyui": "skip"
+      },
+      "esperado": {
+        "veredito": "PASS",
+        "exit_code": 0,
+        "skills_ignitas": 1,
+        "por_skill_vazio": true
+      }
+    },
+    {
+      "id": "quarteto-incompleto-fail",
+      "descricao": "CASO EXATO 1 do contrato: remover 1 schema.gbnf de uma skill => FAIL 'quarteto incompleto (R91)' nomeando a peca + exit!=0",
+      "entrada": {
+        "fixture": "1 skill completa + 1 skill sem schema.gbnf",
+        "portas": "[]",
+        "comfyui": "skip"
+      },
+      "esperado": {
+        "veredito": "FAIL",
+        "exit_code": 1,
+        "falta_deve_conter": [
+          "schema.gbnf"
+        ],
+        "motivo_deve_conter": [
+          "R91",
+          "quarteto"
+        ]
+      }
+    },
+    {
+      "id": "porta-on-demand-morta-alerta",
+      "descricao": "CASO EXATO 3 do contrato: porta on_demand morta => alerta de observacao, veredito PASS_COM_ALERTAS, exit 0 (fail-open). ATUALIZADO em 17/10 pelo DECRETO DO DONO: porta morta so e alerta se for on_demand. Antes, morta era sempre alerta e o veredito nunca mudava.",
+      "entrada": {
+        "fixture": "1 skill completa",
+        "portas": "[porta on_demand garantidamente morta]",
+        "comfyui": "skip"
+      },
+      "esperado": {
+        "veredito": "PASS_COM_ALERTAS",
+        "exit_code": 0,
+        "alerta_contem_numero_da_porta": true
+      },
+      "modo_requerido": "on_demand",
+      "nota": "O caso original era ambiguo: usava porta morta sem declarar modo, e o default agora e sempre_on — o que a faria FALHAR. Tornado explicito em vez de relaxado."
+    },
+    {
+      "id": "porta-sempre-on-morta-fail",
+      "descricao": "CASO 4 (NOVO, 17/10): porta sempre_on morta => problema global e veredito FAIL. E o outro lado do decreto do dono: :9099 Needle e :9187 JEV-HA DEVEM estar sempre on.",
+      "entrada": {
+        "fixture": "1 skill completa",
+        "portas": "[porta sempre_on morta]",
+        "comfyui": "skip"
+      },
+      "esperado": {
+        "veredito": "FAIL",
+        "exit_code": 1
+      },
+      "modo_requerido": "sempre_on"
+    }
+  ],
+  "vereditos": {
+    "PASS": "tudo verde - preflight liberado (exit 0)",
+    "PASS_COM_ALERTAS": "estrutura integra; observacoes de porta/ComfyUI - run pode seguir ciente (exit 0, fail-open)",
+    "FAIL": "quarteto/frontmatter/parse/paths quebrados - preflight ABORTA antes do run longo (exit 1, fail-closed)"
+  }
+}

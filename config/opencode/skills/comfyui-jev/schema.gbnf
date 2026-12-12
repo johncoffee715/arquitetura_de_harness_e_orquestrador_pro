@@ -1,0 +1,25 @@
+%schema.gbnf — comfyui-jev: envelope do orçamento de VRAM (R28 categórico), JSON estrito (fonte: gabarito.json)
+root ::= "{" ws orcamento "," ws alavancas "," ws jev ws "}"
+orcamento ::= "\"orcamento\"" ws ":" ws "{" ws "\"skill\"" ws ":" ws string ws "," ws veredito "," ws motivo "," ws attn-backend "," ws medidas "," ws pressao "," ws "\"avisos\"" ws ":" ws str-arr "," ws "\"pesos\"" ws ":" ws num-map "," ws geometria "," ws "\"estimativas\"" ws ":" ws str-map "," ws "\"faltando\"" ws ":" ws str-arr "," ws "\"invalidos\"" ws ":" ws str-arr "," ws "\"fonte_medicoes\"" ws ":" ws string ws "}"
+veredito ::= "\"veredito\"" ws ":" ws ("\"cabe\"" | "\"cabe_com_offload\"" | "\"nao_cabe\"")
+motivo ::= "\"motivo\"" ws ":" ws ("\"entrada_incompleta\"" | "\"entrada_invalida\"" | "\"util_nao_positiva\"" | "\"offload_nao_cabe_na_ram\"" | "\"attn_backend_materializante_sem_tokens\"" | "\"atencao_unet_materializada_excede_vram\"" | "\"attn_split_degenerado_i_indivisivel\"" | "\"attn_split_steps_iniciais_excedem_64\"" | "\"atencao_encoder_excede_vram\"" | "\"ativacao_amostragem_excede_vram\"" | "\"tudo_cabe_sem_offload\"" | "\"pesos_ultrapassam_util_ram_ok\"" | "\"pico_exige_offload_parcial\"")
+attn-backend ::= "\"attn_backend\"" ws ":" ws (string | "null")
+medidas ::= "\"medidas\"" ws ":" ws ("{}" | "{" ws "\"vram_total_mb\"" ws ":" ws number "," ws "\"reserve_efetivo_mb\"" ws ":" ws number "," ws "\"util_mb\"" ws ":" ws number "," ws "\"pesos_mb\"" ws ":" ws number "," ws "\"deficit_mb\"" ws ":" ws number "," ws "\"ativacao_amostragem_mb\"" ws ":" ws number "," ws "\"atencao_encoder_mb\"" ws ":" ws (number | "null") "," ws "\"atencao_unet_mb\"" ws ":" ws (number | "null") "," ws "\"attn_split_k\"" ws ":" ws (number | "null") "," ws "\"attn_split_matriz_cheia_mb\"" ws ":" ws (number | "null") "," ws "\"vram_livre_atencao_mb\"" ws ":" ws (number | "null") "," ws "\"ram_disponivel_mb\"" ws ":" ws number ws "}")
+pressao ::= "\"pressao_0_100\"" ws ":" ws (number | "null")
+geometria ::= "\"geometria\"" ws ":" ws ("{}" | "{" ws "\"width\"" ws ":" ws number "," ws "\"height\"" ws ":" ws number "," ws "\"frames\"" ws ":" ws number "," ws "\"prompt_tokens\"" ws ":" ws (number | "null") "," ws "\"attn_heads\"" ws ":" ws (number | "null") "," ws "\"attn_tokens_video\"" ws ":" ws (number | "null") "," ws "\"attn_tokens_ref\"" ws ":" ws (number | "null") "," ws "\"attn_tokens_text\"" ws ":" ws (number | "null") "," ws "\"attn_heads_unet\"" ws ":" ws (number | "null") "," ws "\"attn_dtype_bytes\"" ws ":" ws (number | "null") "," ws "\"familia_unet\"" ws ":" ws (string | "null") "," ws "\"attn_tokens_unet\"" ws ":" ws (number | "null") ws "}")
+alavancas ::= "\"alavancas\"" ws ":" ws "[" ws (alavanca-item (ws "," ws alavanca-item)*)? ws "]"
+alavanca-item ::= "{" ws "\"ordem\"" ws ":" ws number "," ws "\"alavanca\"" ws ":" ws string "," ws "\"custo_qualidade\"" ws ":" ws string "," ws "\"aplicavel\"" ws ":" ws bool "," ws "\"bytes_poupados_mb\"" ws ":" ws (number | "null") "," ws "\"alvo\"" ws ":" ws alvo ("," ws "\"bytes_por_frame_mb\"" ws ":" ws number)? "," ws "\"detalhe\"" ws ":" ws string ws "}"
+alvo ::= "null" | "{}" | "{" ws pair-num (ws "," ws pair-num)* ws "}"
+jev ::= "\"jev\"" ws ":" ws "{" ws "\"backend\"" ws ":" ws string "," ws "\"aplicado\"" ws ":" ws bool "," ws "\"laminas\"" ws ":" ws object "," ws "\"nota\"" ws ":" ws string ("," ws "\"erro\"" ws ":" ws string)? ws "}"
+pair-num ::= string ws ":" ws number
+pair-str ::= string ws ":" ws string
+num-map ::= "{}" | "{" ws pair-num (ws "," ws pair-num)* ws "}"
+str-map ::= "{}" | "{" ws pair-str (ws "," ws pair-str)* ws "}"
+str-arr ::= "[" ws (string (ws "," ws string)*)? ws "]"
+bool ::= "true" | "false"
+string ::= "\"" ([^"\\] | "\\" ["\\/bfnrt])* "\""
+number ::= "-"? ([0-9]+ ("." [0-9]+)?)
+value ::= "null" | "true" | "false" | string | number | object | array
+object ::= "{" (ws string ws ":" ws value (ws "," ws string ws ":" ws value)*)? ws "}"
+array ::= "[" (ws value (ws "," ws value)*)? ws "]"
+ws ::= ([ \t\n\r])*

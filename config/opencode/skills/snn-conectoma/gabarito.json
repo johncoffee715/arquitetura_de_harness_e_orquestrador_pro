@@ -1,0 +1,32 @@
+{
+  "$comment": "Gabarito R77 da skill snn-conectoma v2.1 (motor kiaza + plasticidade Hige E-306) — firewall de tipos do CLI.",
+  "comandos": {
+    "extrair": {
+      "args": {"--parquet": "path (default: repos-cache/loteF/fly-brain/data/2025_Connectivity_783.parquet)", "--tsv": "path (default: repos-cache/loteF/flywire_annotations.tsv)", "--sem-correcoes": "flag: desliga chaves nt_ground_truth+moduladores (reproduz o bug original)"},
+      "saida": {"n_neurons": "int", "n_synapses": "int", "dt_ms": "float", "chaves": "string[]", "neuronios_corrigidos_sinal": "int", "sinapses_moduladas_zeradas": "int", "sha256_parquet": "string", "wall_s": "float"}
+    },
+    "simular": {
+      "entrada": {
+        "estimulos": [{"populacao": "string (sugar_left|sugar_right|LPLC2_left|LPLC2_right|il3ln6_left|il3ln6_right|proboscis|descending|kenyon|mbon)", "indices": "int[] (alternativo a populacao)", "taxa_hz": "float 0-400"}],
+        "duracao_ms": "float>0 (default 250)",
+        "seed": "int (default 42)",
+        "plasticidade": "opcional {tipo:'hige', eta:float>0, tau_pre_ms:float, tau_post_ms:float, passo_update:int, embaralhar_pre:bool}",
+        "da_janelas": "opcional [{inicio_ms:float, fim_ms:float, amplitude:float}] — gate do sinal DA (recompensa)"
+      },
+      "saida": {"exit_status": "ok", "spikes_totais": "int", "neuronios_ativos": "int", "wall_s": "float", "ativos_readout": "object<string,int>"}
+    },
+    "gates": {
+      "gates": {"g1_looming_descendente": {"real_descendentes_ativos": "int", "shuffled_descendentes_ativos": "int", "veredito": "PASSOU|FALHOU"}, "g2_sugar_proboscis": {"proboscis_mn_ativas_com_sugar": "int", "baseline_sem_estimulo": "int", "veredito": "PASSOU|FALHOU"}, "g3_paridade_lr": {"ativos_esq": "int", "ativos_dir": "int", "razao_max_min": "float", "veredito": "PASSOU se <2.0|FALHOU"}, "g4_determinismo": {"spikes_a": "int == spikes_b", "veredito": "PASSOU|FALHOU"}, "g5_orcamento_cpu": {"wall_s_250ms": "float", "veredito": "PASSOU se <30s|FALHOU"}},
+      "veredito_final": "PASSOU_CATEGORICO se 5/5|PARCIAL"
+    },
+    "salvar": {"args": {"path": "path.npz"}, "fmt": "flytok.save.v2 (v/g/refr/buf/buf_t/seed/rng_state + estado plástico opcional)"},
+    "carregar": {"args": {"path": "path.npz"}, "recusa": "estado incompatível ⇒ exceção, nunca ler como lixo (shapes divergentes, rng divergente, sinapses KC→MBON divergentes do conectoma)"},
+    "e306": {
+      "args": {"--braco": "pareado|sem_da|conectoma_shuffled|eligibilidade_shuffled", "--seeds": "'100-129' (inclusivo) ou '1,2,3'", "--eta": "float>0 (congelado pós-calibração)", "--saida": "jsonl append-only", "--calibrar": "flag: grid η × seeds_calibracao", "--determinismo": "flag: 2 corridas bitwise", "--persistencia": "flag: salvar→carregar bitwise", "--estado": "path npz do estado", "--analisar": "jsonl... → estatísticas + κ + veredito"},
+      "experimento": "E-306 Plasticidade Hige (pré-registrado 2026-10-22, R117): probe→N pairings odor+DA→probe; régua |Δresposta MBON| ≥ 20%; κ≥0,4 n≥30"
+    }
+  },
+  "invariantes": ["gpu_zero", "seed_obrigatoria", "populacao_desconhecida_fail_closed", "correcoes_somente_por_chave", "plasticidade_sem_rng (R84)", "quem_liga_plasticidade_copia_w"],
+  "allow": ["extrair", "simular", "gates", "salvar", "carregar", "e306"],
+  "deny": ["executar_gpu", "mutar_parquet_ou_tsv_originais", "hardcode_de_flywire_ids", "rede_no_runtime", "plasticidade_sem_gate_da (a regra Hige só age com DA>0)"]
+}

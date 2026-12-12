@@ -1,0 +1,28 @@
+{
+  "feature": "security-audit-multiphase",
+  "allow": {
+    "ra_mode": ["guidance", "full_audit"],
+    "verdicts": ["confirmed", "needs_validation", "rejected"],
+    "agents": ["recon", "hunter", "verifier"],
+    "sampling": {
+      "temp": 0.2,
+      "top_p": 0.9,
+      "max_tokens": 12000
+    },
+    "files": ["findings.json", "coverage-ledger.json", "REPORT.md", "FINDINGS-DETAIL.md", "NEEDS-VALIDATION.md"],
+    "execution": {
+      "sandbox_required": true,
+      "network": false,
+      "write_root": "scratch/",
+      "data_policy": "dummy_only"
+    }
+  },
+  "deny": {
+    "copy_literal_source": true,
+    "severity_on_needs_validation": true,
+    "severity_on_rejected": true,
+    "prose_before_validation": true,
+    "untrusted_execution_without_sandbox": true,
+    "outside_paths": true
+  }
+}

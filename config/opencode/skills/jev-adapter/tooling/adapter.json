@@ -1,0 +1,11 @@
+{
+  "_nota": "jev-adapter — motor JEV LLM-backed (drop-in do contrato :9198). Slot llama.cpp via POST <slot_url> com grammar GBNF estrito (R81/R82) + logprobs no ponto de divergencia (modo-jev). Sem logprobs => prob_source verbal (nunca finge calibracao). Env overrides: JEV_ADAPTER_SLOT_URL/HOST/PORT/TEMPERATURE/TIMEOUT_S/MAX_RETRIES/LOGPROBS.",
+  "slot_url": "http://127.0.0.1:9086/completion",
+  "host": "127.0.0.1",
+  "port": 9187,
+  "temperature": 0.0,
+  "timeout_s": 20,
+  "max_retries": 3,
+  "logprobs_requested": true,
+  "n_probs": 20
+}

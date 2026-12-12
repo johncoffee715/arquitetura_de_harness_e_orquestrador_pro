@@ -1,0 +1,54 @@
+{
+  "feature": "hefesto-forja",
+  "version": "1.0.0",
+  "descricao": "Firewall do Selador — valida byte-level e persiste; proibido saída não-validada, schema frouxo ou veredito sem evidência.",
+  "allow": {
+    "tools": ["read", "grep", "glob", "write", "bash", "tool-calling"],
+    "tool_calls": ["validate_schema", "write_artifact", "upsert_vault", "emit_manifest"],
+    "paths": [
+      "{{WORKSPACE}}/programas de apoio/opencode/config/opencode/**",
+      "{{WORKSPACE}}/programas de apoio/opencode/scripts/**",
+      "{{WORKSPACE}}/programas de apoio/opencode/tools/**",
+      "{{WORKSPACE}}/programas de apoio/opencode/tests/**",
+      "{{WORKSPACE}}/programas de apoio/opencode/state/**",
+      "{{WORKSPACE}}/programas de apoio/opencode/bin/**",
+      "{{WORKSPACE}}/programas de apoio/opencode/templates/**",
+      "{{WORKSPACE}}/programas de apoio/opencode/data/**",
+      "{{WORKSPACE}}/cerebro com IA/**",
+      "/tmp/opencode/**",
+      "{{HOME}}/.opencode/**",
+      "{{HOME}}/.config/opencode/**"
+    ],
+    "formats": ["json", "md", "yaml", "yml"],
+    "sampling": {
+      "temp": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0
+    }
+  },
+  "deny": {
+    "tools": ["edit"],
+    "paths": [
+      "/etc/**",
+      "/usr/**",
+      "**/.env",
+      "**/*.key",
+      "**/*.pem",
+      "{{WORKSPACE}}/programas de apoio/opencode/repos/**",
+      "{{WORKSPACE}}/programas de apoio/opencode/cactus-build/**",
+      "{{WORKSPACE}}/programas de apoio/opencode/llama.cpp/**",
+      "{{WORKSPACE}}/programas de apoio/opencode/cache/**",
+      "{{WORKSPACE}}/projetos/**",
+      "{{WORKSPACE}}/tranqueiras/**"
+    ],
+    "behaviors": [
+      "saída não-validada",
+      "schema frouxo",
+      "persistir sem validação",
+      "score default alto sem evidência",
+      "aprovação burocrática (ok, passou)",
+      "impressão simulada"
+    ]
+  }
+}

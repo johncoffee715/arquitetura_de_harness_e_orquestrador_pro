@@ -1,0 +1,52 @@
+{
+ "projeto": "maula",
+ "versao": "1.0.0",
+ "data": "2026-10-23",
+ "papel": "Órgão-motivação (degrau 2 do roadmap senciente, lacuna 1 'DRIVE ENDOGÊNO'): heartbeat diário que gera 1 goal endógeno a partir da espinha de eventos de ontem. Decisão = PROPOSTA, nunca ação (doutrina decisao-continua) — o único efeito no mundo é o evento GOAL_ENDOGENO na espinha, no formato agenda.py do secretário (R98/R106). Zero LLM, zero rede, zero GPU: regras determinísticas pré-registradas NESTE gabarito.",
+ "spec": "cerebro com IA/cientista/2026-10-23-roadmap-senciente-autonomo.md (degrau 2) + cerebro com IA/cientista/2026-10-23-regua-senciente-degraus-2-3.md (régua R117 pré-registrada, commit ddb4a3ad5a — ANTES do primeiro heartbeat) + skills/event-spine (órgão A, publicação duck-typed R8).",
+ "codename": "makemore seed 306 (honra E-306): primeiro nome 4-6 letras, consoante inicial, terminação em vogal pura => maula (regra registrada na nota de régua).",
+ "invariantes": [
+  "1 goal/dia, idempotente por dia: evento GOAL_ENDOGENO origem maula já existente no arquivo de HOJE => skip, zero evento novo",
+  "decisão=proposta, nunca ação: NÃO EXISTE caminho executável no código; payload acao=proposta_nunca_acao SEMPRE",
+  "fonte = espinha de ONTEM (events/<ontem>.jsonl) + inbox de deltas (aprendizados/inbox/*.md) — nada mais é lido",
+  "zero aleatoriedade: mesma data + mesmos sinais => mesmo goal (id = md5(data|descricao)[:8])",
+  "energia: os.nice(19), 1 thread, <5s, CPU pura — o heartbeat NUNCA é gated (a régua precisa de 7 dias seguidos; casa quente não impede o batimento)",
+  "telemetria duck-typed: event-spine emit CLI → vault-io-lock evento → append direto COM AVISO (R8, espelha sono-cognitivo)",
+  "self-gate: a própria saída JSON é validada contra schema.gbnf (compilador importado de h3-cost-gate, R2); violação => exit 3",
+  "stderr NUNCA engolido; paths com espaço sempre entre aspas"
+ ],
+ "regras": {
+  "prioridade_fixa": ["fome", "manutencao", "curiosidade"],
+  "fome": "sinais.inbox_md + sinais.delta_eventos_ontem >= 1 => goal motivo=fome: 'triar/promover os deltas pendentes do inbox e os DELTA_* da espinha de ontem — execução pertence ao aprendiz/GM com gate R108; o órgão só propõe'",
+  "manutencao": "espinha de ontem ausente OU 0 eventos => goal motivo=manutencao: 'auditar emitters da espinha (percepção cega é debilidade de primeira classe)'",
+  "curiosidade": "fome=0 E espinha de ontem saudável (fila vazia de acionáveis) => goal motivo=curiosidade: 'explorar lacuna N/6 do roadmap senciente: {nome} — 1º passo: {primeiro_passo}' com N = toordinal(data) % 6 (rotação determinística por dia)",
+  "acionaveis_para_fila_vazia": "tipo startswith DELTA · tipo == FALHA_CRITICA · tipo == agenda_due",
+  "delta_eventos_ontem": "eventos de ontem com tipo startswith DELTA",
+  "inbox_md": "arquivos *.md em aprendizados/inbox/ (notas-candidato R108 aguardando gate)",
+  "lacunas_roadmap": [
+   {"nome": "DRIVE ENDOGÊNO", "primeiro_passo": "heartbeat no sono-cognitivo gera 1 goal/dia da espinha de eventos (curiosidade=fila vazia; fome=deltas pendentes)", "status": "FECHANDO — este órgão (degrau 2, forja 2026-10-23)"},
+   {"nome": "AUTO-MODELO VIVO", "primeiro_passo": "nota viva eu.md (capacidades/debilidades/compromissos) atualizada pelo reactor a cada fecho (L-e como artefato)", "status": "FECHANDO — degrau 3 da mesma forja (eu.py + hook do reactor)"},
+   {"nome": "MEMÓRIA DE TRABALHO PERSISTENTE", "primeiro_passo": "rascunho persistente consultável por turnos (prótese R70)", "status": "ABERTA"},
+   {"nome": "RECOMPENSA FECHANDO O LOOP", "primeiro_passo": "reactor detecta recorrência e propõe a skill à forja sozinho (ponte-delta-skill automática)", "status": "ABERTA"},
+   {"nome": "PERCEPÇÃO CONTÍNUA DO MUNDO", "primeiro_passo": "ciclo agendado percepção→espinha→JEV→ação (R118 é a via de entrada manual)", "status": "ABERTA"},
+   {"nome": "CONTINUIDADE DE SI ENTRE SESSÕES", "primeiro_passo": "lacuna 2 + espinha = cola (identidade dispersa em 84 sessões)", "status": "ABERTA"}
+  ]
+ },
+ "payload_formato": "agenda.py do secretário (R98/R106): {id: md5(data|descricao)[:8], descricao, quando: data-do-goal, criada_em: ts, feita: false} + campos do órgão {motivo, acao: proposta_nunca_acao, regras, sinais:{eventos_ontem, delta_eventos_ontem, inbox_md, espinha_ontem_existe, fila_vazia}}",
+ "regua_d2": {
+  "pre_registro": "cerebro com IA/cientista/2026-10-23-regua-senciente-degraus-2-3.md (commit ddb4a3ad5a, ANTES do 1º heartbeat)",
+  "janela_dias": 7,
+  "passa_se": "≥5 goals GOAL_ENDOGENO (origem maula) na janela E zero ações (nenhum evento origem maula fora {GOAL_ENDOGENO} e todo goal com acao=proposta_nunca_acao)",
+  "verificador": "python3 skills/maula/mecanica.py regua --dias 7 (exit 1 = refutada, com contagem)"
+ },
+ "agendamento": {
+  "nota": "systemd user timer (04:10 diário, Persistent=true) instalado por ORDEM EXPLÍCITA do packet da forja (roadmap degrau 2 + task do orquestrador 2026-10-23) — a skill em si nunca se auto-registra; o registro fica no SKILL.md como fonte no repo",
+  "unit_service": "maula-heartbeat.service (oneshot, Nice=19, OMP_NUM_THREADS=6, TimeoutStartSec=120)",
+  "unit_timer": "maula-heartbeat.timer (OnCalendar=*-*-* 04:10:00, Persistent=true, WantedBy=timers.target)"
+ },
+ "permissoes": {
+  "allow": ["ESCREVER: events/*.jsonl via duck-typed event-spine/vault-io-lock (apenas tipo GOAL_ENDOGENO)", "LER (read-only): espinha de ontem, aprendizados/inbox/*.md, gabarito próprio", "python3 stdlib apenas; subprocess nas skills irmãs (R8)"],
+  "deny": ["executar AÇÃO qualquer (não existe caminho — decisão=proposta)", "editar/deletar nota de conteúdo do vault", "registrar a si mesma em cron/systemd (instalação é ordem explícita, já cumprida)", "rede externa", "GPU/LLM"]
+ },
+ "testes": "tests/test_maula.py (m1-m10, stdout real, /tmp/opencode/maula-tdd): fome/curiosidade/manutencao, idempotência, formato agenda R98/R106, proposta-nunca-ação, envelope+schema órgão A, regua passa/refuta, determinismo, self-gate GBNF."
+}

@@ -1,0 +1,77 @@
+{
+  "skill": "gate-broken-path",
+  "version": "1.0.0",
+  "feature": "gate-preflight-path-quebrado",
+  "descricao": "Gate de deteccao de broken path em script EXECUTAVEL, rodando em MODO SOMBRA no preflight. Extrai refs absolutas de .sh/.py/.jsonc/.toml/.service e mede se o alvo existe. Tri-estado (ok/quebrado/orfao) porque o booleano ingenuo e 96% ruido. O discriminador orfao x quebrado e o GIT HISTORY da FONTE. CONTROLE POSITIVO OBRIGATORIO: o gate prova que enxerga antes de afirmar zero pendidas.",
+  "allow": [
+    "skills/gate-broken-path/mecanica.py",
+    "skills/gate-broken-path/schema.gbnf",
+    "skills/gate-broken-path/SKILL.md",
+    "skills/gate-broken-path/gabarito.json"
+  ],
+  "deny": [],
+  "provenance": {
+    "origem": "Duo Aprendiz+Cientista metabolizada 17/10/2026 (R114)",
+    "escopo": "somente os proprios arquivos do dir + leitura do alvo",
+    "mutacao": "ZERO em producao; leitura pura",
+    "compilador": "mini-compilador Thompson-NFA IMPORTADO de h3-cost-gate (R2)",
+    "notas": [
+      "2026-10-17 BUG: bool do schema tinha aspas (\"\\\"true\\\"\") — bool JSON e nu. Smoke reprovava.",
+      "2026-10-17 BUG: _auto_gate serializava ensure_ascii=True e a impressao usava False — o gate validava string diferente da saida (teatro).",
+      "2026-10-17 BUG: cmd_scan emitia BLOCKER/WARN/INFO e cmd_smoke blocker/warn/info — duas formas do mesmo campo; um dos dois comandos era reprovado. Unificado em _resumo().",
+      "2026-10-17 BUG: glob (/mnt/dados/**) era tratado como path literal e virava BLOCKER quebrado. Medido: 5/57 (8,8% do ruido). Agora orfao/INFO declarado.",
+      "2026-10-17 schema reescrito no dialeto canonico da casa (harness-doctor): ':' fora do literal, separador ',' ws, boolean nu, esc sem \\u."
+    ]
+  },
+  "casos": [
+    {
+      "nome": "controle_positivo",
+      "esperado": "3/3 achados",
+      "medido": "3/3",
+      "nota": "a prova de que a busca enxerga"
+    },
+    {
+      "nome": "tri_estado",
+      "esperado": "orfao != quebrado",
+      "medido": "ok",
+      "nota": "booleano ingenuo seria 96% ruido"
+    },
+    {
+      "nome": "read_only",
+      "esperado": "zero escrita",
+      "medido": "ok",
+      "nota": "gate nao toca no alvo"
+    },
+    {
+      "nome": "auto_gate_vazio",
+      "esperado": "reprova saida invalida",
+      "medido": "ok",
+      "nota": "gate que nunca rejeita nao e gate"
+    },
+    {
+      "nome": "scan_canonico",
+      "esperado": "auto-gate passa",
+      "medido": "exit 0",
+      "nota": "317 refs, 57 pendentes, BLOCKER 0"
+    }
+  ],
+  "vereditos": {
+    "escopo": {
+      "choices": [
+        "amplo",
+        "canonico"
+      ],
+      "default": "canonico"
+    },
+    "modo": {
+      "choices": [
+        "sombra",
+        "preflight"
+      ],
+      "default": "sombra",
+      "nota": "sombra NUNCA bloqueia. BLOCKER exige fonte canonica + caller vivo + sem guard + alvo morto <14d"
+    },
+    "dias_recent": 14,
+    "policy": "MODO SOMBRA por padrao; promocao a BLOCKER exige revisao humana"
+  }
+}

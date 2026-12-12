@@ -1,0 +1,51 @@
+# cruzamento-asr — schema.gbnf (R81/R85)
+# Relatório JSON de uma correção — espelho byte-exato de mecanica.py (Relatorio).
+# Toda saída --json da tooling/glossario.py é travada neste formato: consumidor
+# LLM que resuma o log não alucina campo (R81 constrained decoding).
+# V1.3: titulo_fonte (ligação arquivo↔titles.tsv) + termo_nao_resolvido[] +
+# op "titulo" (distancia 2 só nela — proper nouns do título do próprio vídeo).
+root ::= relatorio
+relatorio ::= "{" ws "\"ferramenta\"" ws ":" ws ferramenta ws "," ws
+               "\"arquivo\"" ws ":" ws string ws "," ws
+               "\"titulo_fonte\"" ws ":" ws string ws "," ws
+               "\"substituicoes\"" ws ":" ws "[" ws (substituicao (ws "," ws substituicao)*)? ws "]" ws "," ws
+               "\"termo_nao_resolvido\"" ws ":" ws "[" ws (termo-nao-resolvido (ws "," ws termo-nao-resolvido)*)? ws "]" ws "," ws
+               "\"metricas\"" ws ":" ws metricas ws "}"
+substituicao ::= "{" ws "\"linha\"" ws ":" ws int-ge1 ws "," ws
+                 "\"antes\"" ws ":" ws string ws "," ws
+                 "\"depois\"" ws ":" ws string ws "," ws
+                 "\"op\"" ws ":" ws op ws "," ws
+                 "\"distancia\"" ws ":" ws distancia ws "}"
+termo-nao-resolvido ::= "{" ws "\"linha\"" ws ":" ws int-ge1 ws "," ws
+                        "\"segmento\"" ws ":" ws string ws "," ws
+                        "\"motivo\"" ws ":" ws motivo ws "," ws
+                        "\"ocorrencias\"" ws ":" ws int-ge1 ws "," ws
+                        "\"alvo_sugerido\"" ws ":" ws string ws "}"
+metricas ::= "{" ws "\"tokens_lidos\"" ws ":" ws number ws "," ws
+              "\"substituicoes\"" ws ":" ws number ws "," ws
+              "\"regressoes_estimadas\"" ws ":" ws number ws "," ws
+              "\"termos\"" ws ":" ws number ws "," ws
+              "\"linhas\"" ws ":" ws number ws "," ws
+              "\"glossario_reconstruido\"" ws ":" ws boolean ws "," ws
+              "\"idioma_detectado\"" ws ":" ws idioma ws "," ws
+              "\"modo\"" ws ":" ws modo ws "}"
+ferramenta ::= "\"glossario\""
+# L1/L4 (V3, language-gate): idioma dominante detectado + modo aplicado
+# ('inseguro' => modo pt conservador; 'en' => ultra-conservador exato)
+idioma ::= "\"pt\"" | "\"en\"" | "\"inseguro\""
+modo ::= "\"pt\"" | "\"en\""
+# op = qual das 4 operações aplicou a substituição ('titulo' = pass titles.tsv)
+op ::= "\"merge\"" | "\"normaliza\"" | "\"proximidade\"" | "\"titulo\""
+# conservadorismo: d<=1 nas ops clássicas; d<=3 SOMENTE na op titulo
+distancia ::= "0" | "1" | "2" | "3"
+# V1.3: por que o segmento ficou suspeito no corrigido (lista de revisão)
+motivo ::= "\"quase_termo\"" | "\"maiusculo_desconhecido\"" | "\"repetido_desconhecido\""
+int-ge1 ::= [1-9] [0-9]*
+boolean ::= "true" | "false"
+number ::= "-"? [0-9]+ ("." [0-9]+)?
+# V1.3: escape pós-barra como classe printable-ASCII ([ -~]) — o padrão
+# "\\" . (any-char) quebrava o mini-compilador Thompson-NFA da casa
+# (achado pré-existente da V1.2, corrigido para o quarteto ser auditável
+# pelo harness-doctor); cobre \" \\ \n \t \uXXXX do json.dumps.
+string ::= "\"" ([^"\\] | "\\" [ -~])* "\""
+ws ::= [ \t\n]*

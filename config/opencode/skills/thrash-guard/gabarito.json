@@ -1,0 +1,58 @@
+{
+  "feature": "thrash-guard",
+  "version": "1.0.0",
+  "descricao": "Watcher de ABORTO <10min em swap-thrash (FORJA #4): detecta taxa swap-in/out (vmstat) + %mem do alvo + tempo desde o inicio do swap intenso; aborta SOMENTE processo com THRASH_GUARD_TAG=1 no environ (fail-closed por identidade) e SOMENTE no perfil execute; perfil audit (default) NUNCA mata. Fundamento: 3x >1h perdidos (aprendizados/2026-08-31-35b-swap-thrash.md).",
+  "defaults": {
+    "profile": "audit",
+    "poll_s": 15,
+    "window_s": 240,
+    "swap_rate_mb_s": 4,
+    "mem_pct": 20,
+    "tag_env": "THRASH_GUARD_TAG",
+    "tag_value": "1",
+    "log": "/tmp/opencode/thrash-guard.jsonl",
+    "budget_s": 600,
+    "max_runtime_s": 0,
+    "lesson_ref": "cerebro com IA/aprendizados/2026-08-31-35b-swap-thrash.md"
+  },
+  "allow": {
+    "tools": [
+      "read /proc/vmstat,/proc/meminfo,/proc/<pid>/status,/proc/<pid>/environ",
+      "os.kill(SIGTERM) somente em pid com tag re-verificada no instante da decisao",
+      "scan /proc/*/environ para eleger alvo com tag",
+      "subprocess daemon audit via --hook-session-start"
+    ],
+    "paths": [
+      "/proc/**",
+      "/tmp/opencode/**",
+      "{{WORKSPACE}}/programas de apoio/opencode/config/opencode/skills/thrash-guard/**"
+    ],
+    "apis": [],
+    "formats": ["jsonl", "json", "md"],
+    "sampling": {
+      "profile_default": "audit",
+      "sinal": "SIGTERM",
+      "escalation_sigkill": false,
+      "bound_pior_caso_s": "window + 2*poll = 270 < budget 600"
+    }
+  },
+  "deny": {
+    "tools": ["SIGKILL", "sudo", "kill -9", "ptrace"],
+    "paths": ["**/.env", "**/*.key", "**/*.pem", "/etc/**", "{{WORKSPACE}}/modelos LLM/**"],
+    "behaviors": [
+      "matar processo sem THRASH_GUARD_TAG=1 no environ (fail-closed por identidade)",
+      "matar QUALQUER coisa no perfil audit",
+      "matar pid<=1 ou o proprio watcher",
+      "escaladar para SIGKILL",
+      "escrever fora de /tmp/opencode/**",
+      "estressar a maquina real em teste — fixture e 100% fake-/proc via env (orcamento 512MB, uso real ~0)",
+      "decidir sem os 3 sinais na linha causal (taxa swap, %mem, duracao)",
+      "logar linha JSONL sem validacao pydantic previa"
+    ]
+  },
+  "provenance": {
+    "lesson": "cerebro com IA/aprendizados/2026-08-31-35b-swap-thrash.md",
+    "wan_log_canonico": "/tmp/opencode/render-microsolder2/vigia-wan9.log",
+    "medicoes_2026_08_31": "si~4MB/s, so pico 69MB/s, RSS 213MB, pesos 18GB+KV 8.6GB em swap, RAM 31GB"
+  }
+}

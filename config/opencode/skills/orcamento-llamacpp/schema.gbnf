@@ -1,0 +1,17 @@
+# orcamento-llamacpp — envelope de orçamento de slot llama.cpp (dialeto GBNF llama.cpp)
+# Quarteto R85: toda saida de mecanica.py DEVE casar 100% com `root`
+# (self-check fail-closed no CLI; saida fora da gramatica => exit 3).
+# Strings sao ASCII puro (mecanica imprime ensure_ascii=True): chars exclui
+# \x00-\x1F, " e \.
+root ::= "{" ws "\"veredito\"" ws ":" ws veredito "," ws "\"classe_slot\"" ws ":" ws classe "," ws "\"pesos_mb\"" ws ":" ws number "," ws "\"kv_mb\"" ws ":" ws number "," ws "\"mtp_mb\"" ws ":" ws number "," ws "\"overhead_mb\"" ws ":" ws number "," ws "\"total_mb\"" ws ":" ws number "," ws "\"vram_util_mb\"" ws ":" ws number "," ws "\"margem_mb\"" ws ":" ws number "," ws "\"ram_gate\"" ws ":" ws ramgate "," ws "\"fonte_pesos\"" ws ":" ws fonte "," ws "\"alavanca_recomendada\"" ws ":" ws string "," ws "\"justificativa\"" ws ":" ws string "," ws "\"avisos\"" ws ":" ws str-array "," ws "\"claims_sem_evidencia\"" ws ":" ws str-array ws "}" ws
+veredito ::= "\"cabe\"" | "\"cabe_com_offload\"" | "\"cabe_margem_estreita\"" | "\"nao_cabe\""
+classe ::= "\"reflexo\"" | "\"throughput\"" | "\"dense\""
+ramgate ::= "\"passa\"" | "\"estoura\""
+fonte ::= "\"gguf_header\"" | "\"spec_bpw\""
+boolean ::= "true" | "false"
+str-array ::= "[" ws "]" | "[" ws string (ws "," ws string)* ws "]"
+string ::= "\"" chars "\""
+chars ::= ( [^"\\\x00-\x1F] | "\\" esc )*
+esc ::= ["\\/bfnrt]
+number ::= "-"? [0-9]+ ("." [0-9]+)?
+ws ::= [ \t\n]*

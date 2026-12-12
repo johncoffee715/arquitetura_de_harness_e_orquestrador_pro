@@ -1,0 +1,76 @@
+{
+ "projeto": "vault-reactor",
+ "versao": "1.0.0",
+ "data": "2026-09-30",
+ "pipeline": "forja órgão C — pipeline 2026-09-30-mente-coletiva-vault (SPEC seção C + gap-map §3 GAP #3)",
+ "papel": "loop reativo do vault: consome a espinha (órgão A) com checkpoint persistido, classifica (RWKV7), decide rota via JEV, executa e devolve evento-resultado — plasticidade por evento, loop fechado auditável",
+ "gap_motivador": "órgão C medido ~25%: neurônios 100% vivos, cron-guard é protótipo de 1 rota (evento de timer → JEV urgência → systemctl → sense.jsonl), mas sem fila, sem loop por evento, detector morto+travado. Nenhuma das rotas da malha era acionada POR EVENTO",
+ "spec_invariantes": {
+  "1_aprendiz_sem_evidencia": "rota delta grava nota-candidato em aprendizados/inbox/ citando fonte (path+ref) por construção; promoção a delta é gate do aprendiz (R108)",
+  "2_urgencia_limbica": "tipo FALHA_CRITICA ⇒ prioridade imediata na fila (ordenado ANTES das chamadas, determinístico); JEV 'urgente' registrado no evento-resultado",
+  "3_stdlib_first_gpu_fora_do_loop_quente": "motor stdlib puro; RWKV7/JEV/Needle são chamadas HTTP curtas, zero GPU no loop",
+  "4_fail_closed": "JEV offline/decisão inválida ⇒ NADA é marcado processado: evento FICA na fila (nunca drop) + alerta (reactor_alerta na espinha + alerts.jsonl)"
+ },
+ "endpoints": {
+  "jev_mesh": "http://127.0.0.1:9198/v1/decisions",
+  "rwkv7_ingestor_1m": "http://127.0.0.1:9084/completion",
+  "needle2": "http://127.0.0.1:8097/complete",
+  "nota_drift": "gap-map L18: :8097 é o Needle 2 VIVO; :9091 é drift da spec antiga (:9091 reservado à forja). Contrato HTTP do :8097 não documentado no vault ⇒ consulta sombra, stdlib é o parse autoritativo (anti-alucinação)"
+ },
+ "rotas": {
+  "ignorar": "nenhuma ação; evento-resultado com acao=ignorado",
+  "delta_aprendiz": "grava nota-candidato em <vault>/aprendizados/inbox/{data}_{sha1(eid)}.md — R108: raw de delta, NÃO é delta final; dedupe por fingerprint",
+  "catalogar_bibliotecario": "delega a bibliotecario/tooling/catalogar.py via subprocess; tags registradas no evento-resultado",
+  "medir_cientista": "incrementa counters.medir_cientista (commit atômico com o done-map); contador vai no evento-resultado p/ cientista (R106)"
+ },
+ "espinha": {
+  "formato": "órgão A (skill event-spine): obrigatórios ts/origem/tipo; opcionais path/ref/payload/run_id; 1 arquivo por dia YYYY-MM-DD.jsonl",
+  "consumo": "apenas arquivos diários (ilha crua no mesmo dir, ex.: nu-prefilter.jsonl, NÃO é consumida); linha parcial (sem newline) espera; ordem de arquivos por nome (data)",
+  "escrita_de_resultados": "delegada duck-typed ao órgão B (vault-io-lock anexar_linha: flock per-alvo + dedupe por linha canônica) quando presente; senão append stdlib"
+ },
+ "checkpoint": {
+  "state": "<skill>/data/reactor-state.json — {files: offset-bytes por arquivo, done: mapa eid→rota (máx 5000, FIFO), counters}",
+  "semantica": "offset avança só sobre prefixo CONTÍGUO de eventos done (processar crítico primeiro nunca corrompe offsets); commit por evento (write-through, tmp+rename atômico)",
+  "state_fresco_sem_from_start": "lê do FINAL (tail) — spec C 'lê do FINAL com checkpoint persistido'",
+  "from_start": "reprocessa a LEITURA, nunca a AÇÃO (done-map impede re-execução)"
+ },
+ "eventos_self": "origem=vault-reactor (reactor_resultado, reactor_alerta, SPINE_BOOTSTRAP) são auditoria: consumidos/skipados sem JEV — o reactor NÃO re-age ao próprio resultado (evita regressão infinita)",
+ "envelope_invalido": "rejeitado COM auditoria (evento-resultado rejeitado_envelope_invalido + alerta), marcado done (nunca bloqueia a fila com poison-pill); a linha fica na espinha append-only — nada é apagado",
+ "modes": {
+  "once": "default — drena e sai; exit 1 se fail_closed ou pendentes>0",
+  "daemon": "loop com debounce (--interval, default 15s); DOCUMENTADO NO SKILL.md, NÃO registrado em timer/serviço/systemd/cron nenhum"
+ },
+ "agenda_integration": "--agenda-due: produtor duck-typed — subprocess 'agenda.py due' → cada item vira evento agenda_due na espinha (origem secretario-agenda); agenda ausente/incompreensível ⇒ duck_error, nunca crash; a agenda NÃO é reescrita",
+ "permissoes": {
+  "allow": [
+   "escrita APENAS em: skills/vault-reactor/data/ (state, alerts.jsonl), <vault>/aprendizados/inbox/ (notas-candidato), <spine-dir> (eventos-resultado/alerta), /tmp (fixtures de teste)",
+   "POST localhost :9198/:9084/:8097 (decisão, classificação, consulta sombra)",
+   "subprocess SOMENTE-LEITURA: bibliotecario/tooling/catalogar.py, secretario/tooling/agenda.py due",
+   "IMPORT duck-typed de vault-io-lock/vault_lock.py (escrita serializada da espinha, spec B)"
+  ],
+  "deny": [
+   "configs compartilhadas (opencode.jsonc, crontab, systemd, hooks) — o daemon é DOCUMENTADO, NUNCA registrado",
+   "reescrever agenda.py ou qualquer tooling de outra skill (integração é chamada de subprocess/import, zero mutação)",
+   "drop de evento: JEV offline ⇒ fila preserva 100%",
+   "inventar rota fora das 4 (decisão inválida ⇒ fail-closed)",
+   "rede externa (só localhost)"
+  ]
+ },
+ "provas": {
+  "suite": "test_reactor.py — 67 checks, stdout real, exit 0/1; fixture 8 eventos (2 FALHA_CRITICA, 3 deltaáveis, 1 catalogável, 2 ignoráveis) + fakes determinísticos de JEV/RWKV/Needle",
+  "t1": "roteamento por categoria + críticos primeiro (ordem E001,E002,...)",
+  "t2": "evento-resultado por ação (rota/acao/detalhe/tags/contador) + 4 notas R108 no inbox",
+  "t3": "checkpoint: 2ª rodada lê só resultados (processados 0), 3ª rodada lidos 0, inbox continua 4",
+  "t4": "fail-closed: JEV morto ⇒ pendentes 8, offset 0, done vazio, original intacto byte-a-byte, alerta na espinha; JEV volta ⇒ drena 100%",
+  "t5": "RWKV morto ⇒ classificador heuristica-fallback, processamento segue (fail-open documentado)",
+  "t6": "agenda due vira evento (ref fix1); agenda ausente ⇒ duck_error exit 0",
+  "t7": "--emit-fixture materializa o formato (8 envelopes, 2 críticos)",
+  "t8": "Needle vivo ⇒ l0=needle8097+stdlib + hint de grafo registrado",
+  "t9": "alinhamento órgão A: envelope sem path/ref válido (run_id ok); ilha crua no mesmo dir intocada"
+ },
+ "limitacoes_honestas": [
+  "2 reactors concorrentes sobre o MESMO state file podem duplicar processamento entre commits (single-consumer por design; serialização multi-sessão de CONSUMO é trabalho futuro)",
+  "executor falho (ex.: path de catalogar inexistente) registra falha_executora + alerta e marca done — não bloqueia a fila (poison-pill)",
+  "urgência JEV é registrada no evento-resultado; a ORDENAÇÃO usa o tipo FALHA_CRITICA determinístico (ordenável antes das chamadas)"
+ ]
+}

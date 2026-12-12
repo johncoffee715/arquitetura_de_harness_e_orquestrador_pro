@@ -1,0 +1,10 @@
+# porta-modelo — decisao tipada dos 4 gates de integridade (dialeto GBNF do llama.cpp)
+# Quarteto R85: toda saida de mecanica.py DEVE casar 100% com `root`
+# (self-check fail-closed no CLI; saida fora da gramatica => exit 3).
+# Strings sao ASCII puro (sem escapes \uXXXX): chars exclui \x00-\x1F, " e \.
+root ::= "{" ws "\"gate\"" ws ":" ws string "," ws "\"veredito\"" ws ":" ws string "," ws "\"itens\"" ws ":" ws str-array "," ws "\"motivo\"" ws ":" ws string "," ws "\"fonte\"" ws ":" ws string ws "}" ws
+str-array ::= "[" ws "]" | "[" ws string (ws "," ws string)* ws "]"
+string ::= "\"" chars "\""
+chars ::= ( [^"\\\x00-\x1F] | "\\" esc )*
+esc ::= ["\\/bfnrt]
+ws ::= [ \t\n]*

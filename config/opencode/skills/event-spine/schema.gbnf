@@ -1,0 +1,33 @@
+# event-spine — schema.gbnf do envelope canônico (dialeto GBNF do llama.cpp)
+# Quarteto R85: toda linha da espinha DEVE casar 100% com `root` (emit()
+# auto-gateia; linha fora da gramática => exit 3, NADA escrito).
+# Compilado pelo mini-compilador Thompson-NFA IMPORTADO de h3-cost-gate (R2)
+# — que é NÃO-RECURSIVO por design (recursão => gbnf_nao_verificavel, fail-closed,
+# ver harness-doctor): por isso cada nível de payload é uma regra explícita.
+# Profundidade medida das ilhas (gap-map + amostra real 2026-09-30):
+#   nu-prefilter payload→jev_results→aceitavel→prims = 3 níveis de objeto;
+#   canary/agenda/thrash = plano. Aqui: 3 níveis de objeto + arrays por nível.
+# Obrigtórios: ts (ISO-8601), origem, tipo. Opcionais (0..4): path, ref,
+# payload, run_id. Campo estranho NUNCA no topo — vai dentro de payload.
+root ::= "{" ws "\"ts\"" ws ":" ws string ws "," ws "\"origem\"" ws ":" ws string ws "," ws "\"tipo\"" ws ":" ws string ws opts ws "}"
+opts ::= (ws "," ws campo)*
+campo ::= "\"path\"" ws ":" ws string | "\"ref\"" ws ":" ws string | "\"payload\"" ws ":" ws obj1 | "\"run_id\"" ws ":" ws string
+obj1 ::= "{" ws "}" | "{" ws par1 ws (ws "," ws par1)* ws "}"
+par1 ::= string ws ":" ws valor1
+valor1 ::= obj2 | arr-obj2 | arr-prim | string | number | bool | null
+obj2 ::= "{" ws "}" | "{" ws par2 ws (ws "," ws par2)* ws "}"
+par2 ::= string ws ":" ws valor2
+valor2 ::= obj3 | arr-prim | string | number | bool | null
+obj3 ::= "{" ws "}" | "{" ws par3 ws (ws "," ws par3)* ws "}"
+par3 ::= string ws ":" ws prim
+valor3 ::= prim
+prim ::= string | number | bool | null
+arr-prim ::= "[" ws "]" | "[" ws prim ws (ws "," ws prim)* ws "]"
+arr-obj2 ::= "[" ws "]" | "[" ws obj2 ws (ws "," ws obj2)* ws "]"
+bool ::= "true" | "false"
+null ::= "null"
+string ::= "\"" chars "\""
+chars ::= ( [^"\\\x00-\x1F] | "\\" esc )*
+esc ::= ["\\/bfnrt]
+number ::= "-"? [0-9]+ ("." [0-9]+)? (("e" | "E") ("+" | "-")? [0-9]+)?
+ws ::= [ \t\n]*

@@ -1,0 +1,20 @@
+# comfy-truth/v1 — envelope estrito (R81/R82: LLM travado não alucina campo).
+# O core tipado da forja é obrigatório na raiz: fonte, verdade_confiavel,
+# divergencias[{campo,esperado,medido,fonte_viva}] e node_exato (opcional).
+root ::= "{" ws "\"skill\":" ws "\"comfy-truth\"" "," ws "\"schema\":" ws "\"comfy-truth/v1\"" "," ws "\"fonte\":" ws fonte "," ws "\"verdade_confiavel\":" ws bool "," ws "\"divergencias\":" ws arr_div "," ws "\"node_exato\":" ws node "," ws "\"object_info\":" ws obj_oi "," ws "\"log\":" ws obj_log "," ws "\"arquivo\":" ws obj_arq "," ws "\"tempo_ms\":" ws number "," ws "\"erro\":" ws node "}"
+fonte ::= "\"object_info+log\"" | "\"object_info\"" | "\"log\"" | "\"NENHUMA\""
+bool ::= "true" | "false"
+arr_div ::= "[" ws (divergencia (ws "," ws divergencia)*)? ws "]"
+divergencia ::= "{" ws "\"campo\":" ws string "," ws "\"esperado\":" ws string "," ws "\"medido\":" ws string "," ws "\"fonte_viva\":" ws string "}"
+obj_oi ::= "{" ws "\"url\":" ws string "," ws "\"estado\":" ws estado_oi "," ws "\"ms\":" ws node "," ws "\"n_nodes\":" ws node "," ws "\"versao\":" ws node "," ws "\"node_presente\":" ws (bool | "null") "," ws "\"argv\":" ws (arr_str | "null") "}"
+estado_oi ::= "\"VIVA\"" | "\"UNREACHABLE\""
+obj_log ::= "{" ws "\"path\":" ws node "," ws "\"estado\":" ws estado_log "," ws "\"boots\":" ws node "," ws "\"versao_ultimo_boot\":" ws node "," ws "\"vram_mb_ultimo_boot\":" ws node "," ws "\"modulos\":" ws node "}"
+estado_log ::= "\"PRESENTE\"" | "\"AUSENTE\"" | "\"SEM_BOOT\""
+obj_arq ::= "{" ws "\"path\":" ws node "," ws "\"bytes\":" ws node "," ws "\"parseavel\":" ws (bool | "null") "," ws "\"erro_ast\":" ws node "," ws "\"nodes_declarados\":" ws arr_str "," ws "\"git_status\":" ws node "," ws "\"git_diff_stat\":" ws node "}"
+arr_str ::= "[" ws (string (ws "," ws string)*)? ws "]"
+node ::= string | "null"
+string ::= "\"" strchar* "\""
+strchar ::= [^"\\] | "\\" esc
+esc ::= [\\"nrt]
+number ::= "-"? ([0-9]+ ("." [0-9]+)?)
+ws ::= [ \t\n]*

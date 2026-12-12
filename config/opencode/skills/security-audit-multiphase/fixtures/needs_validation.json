@@ -1,0 +1,39 @@
+[
+ {
+  "verdict": "needs_validation",
+  "fingerprint": "upload/size-limit-unenforced",
+  "title": "Limite de tamanho de upload pode não ser aplicado fora do código",
+  "description": "A rota de upload aceita corpos sem limite explícito na fonte; o controle de tamanho pode existir apenas na configuração de deploy.",
+  "claimed_root_cause": "O handler de upload não limita o corpo da requisição; o único limite visível pertence à configuração do proxy reverso, ausente do repositório.",
+  "trace": [
+   {
+    "kind": "entrypoint",
+    "file": "src/routes/upload.py",
+    "line": 8,
+    "scope": "POST /api/upload",
+    "description": "Corpo lido em streaming sem checagem de tamanho."
+   },
+   {
+    "kind": "sink",
+    "file": "src/storage/writer.py",
+    "line": 30,
+    "scope": "store(stream)",
+    "description": "Stream gravado por completo no armazenamento."
+   }
+  ],
+  "evidence": [
+   {
+    "file": "src/routes/upload.py",
+    "line": 8,
+    "description": "Nenhum limite de bytes é aplicado na rota."
+   }
+  ],
+  "blockers": [
+   "O limite real de corpo é definido pela configuração do proxy reverso, que não está no repositório."
+  ],
+  "validation_plan": {
+   "local": "Renderizar a configuração de deploy localmente com valores dummy e medir a rejeição de corpo grande.",
+   "deployment": "Dono observa o limite de corpo vigente no proxy de produção (configuração, não tráfego)."
+  }
+ }
+]

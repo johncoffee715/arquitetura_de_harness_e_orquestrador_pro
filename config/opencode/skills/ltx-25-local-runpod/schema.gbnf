@@ -1,0 +1,11 @@
+# ltx-25-local-runpod — decisao tipada (dialeto GBNF do llama.cpp)
+# Quarteto R85: toda saida de mecanica.py DEVE casar 100% com `root`
+# (self-check fail-closed no CLI; saida fora da gramatica => exit 3).
+# Strings sao ASCII puro (sem escapes \uXXXX).
+root ::= "{" ws "\"veredito\"" ws ":" ws veredito "," ws "\"modo\"" ws ":" ws string "," ws "\"pesos_ok\"" ws ":" ws boolean "," ws "\"motivo\"" ws ":" ws string ws "}" ws
+veredito ::= "\"receita_ok\"" | "\"recusa_escopo\""
+boolean ::= "true" | "false"
+string ::= "\"" chars "\""
+chars ::= ( [^"\\\x00-\x1F] | "\\" esc )*
+esc ::= ["\\/bfnrt]
+ws ::= [ \t\n]*

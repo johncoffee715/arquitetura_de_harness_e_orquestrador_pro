@@ -1,0 +1,63 @@
+{
+  "feature": "vigia-gpu",
+  "version": "2.0.0",
+  "descricao": "Watchdog de GPU (AMD Vega Pro VII) — lê hwmon sysfs (temp/freq/power/voltage) + rocm-smi (VRAM) + journalctl/dmesg (PCI/UMC/SMU errors), detecta 5 modos de falha ANTES de causarem crash. Perfil audit (default): só reporta, NUNCA mata. Resolve o gap 'hwmon existe no driver, mas ninguém lê'. Quarteto R85 completo (SKILL.md + gabarito.json + mecanica.py + schema.gbnf).",
+  "contrato": {
+    "sinais": ["hwmon_sysfs", "rocm-smi_vram", "journalctl_dmesg_pci"],
+    "perfis": ["audit", "execute"],
+    "default_perfil": "audit",
+    "exit_codes": {"0": "normal", "1": "erro", "2": "hwmon_nao_encontrado", "42": "alerta_critico_execute"},
+    "leituras": ["temp_edge_c", "temp_junction_c", "temp_mem_c", "sclk_mhz", "mclk_mhz", "vddgfx_v", "power_w", "power_cap_w", "fan_rpm", "vram_total_gb", "vram_used_gb", "vram_pct", "gpu_use_pct", "pci_errors[]", "umc_smu_count"],
+    "modos_falha": ["vcore_dip", "thermal", "thermal_edge", "thermal_mem", "vram_saturation", "power_vs_cap", "umc_smu_journal"]
+  },
+  "thresholds": {
+    "sclk_min_mhz": 1000.0,
+    "power_carga_min_w": 50.0,
+    "temp_junction_warn_c": 90.0,
+    "temp_junction_crit_c": 100.0,
+    "temp_edge_crit_c": 95.0,
+    "temp_mem_crit_c": 90.0,
+    "vram_sat_pct": 80.0,
+    "power_warn_w": 300.0,
+    "power_crit_w": 340.0,
+    "power_vs_cap_aviso_pct": 95.0,
+    "umc_smu_flood_limiar": 10
+  },
+  "slots": {
+    "9085": {"estado": "DESCOMISSIONADA — judge-3B removido por ordem do dono (manifesto: nao re-adicionar); porta SEM binding desde 17/10; renasce APENAS com LLM barato cabivel em CPU (candidatos no disco: LFM2.5-230M-Q4_0, Qwen3.5-0.8B-Q4_K_M)", "re_adicionar_judge_3b": false},
+    "9088": {"modelo": "Llama-3.2-1B-IQ4_XS", "papel": "proposer", "placement": "GPU -ngl 999 (UNICO slot GPU real, /proc medido 17/10)"},
+    "9084": {"modelo": "RWKV7-0.4B", "papel": "ingestor", "placement": "CPU -ngl 0"},
+    "9090": {"modelo": "Llama-3.2-3B-IQ3_XXS", "papel": "refuter", "placement": "CPU -ngl 0"},
+    "9094": {"modelo": "Qwen3-Embedding-0.6B", "papel": "embedder", "placement": "CPU -ngl 0 (on-demand)"},
+    "9098": {"modelo": "Noema-2B", "papel": "indeterminado", "placement": "CPU -ngl 0"},
+    "9086": {"modelo": "LFM2.5-1.2B-Thinking-ToMoE-Q4_K_M", "papel": "reflexo", "placement": "CPU -ngl 0"},
+    "9092": {"modelo": "smollm2-1.7b", "papel": "refutador-ágil", "placement": "CPU -ngl 0"},
+    "9093": {"modelo": "SmolLM2-360M", "papel": "indeterminado", "placement": "CPU -ngl 0"},
+    "9085": {"modelo": "INEEXISTENTE (descomissionado)", "papel": "N/A", "placement": "DOWN (REQ-3 — sem binding)"},
+    "9187": {"modelo": "jev-adapter", "papel": "HA", "placement": "MORTO"},
+    "9188": {"modelo": "VLM edge", "papel": "visao-guardrail", "placement": "MORTO"},
+    "9198": {"modelo": "JEV/LAYA edge", "papel": "decisao", "placement": "edge (fora do escopo feature)"},
+    "8083": {"modelo": "orchestrator", "papel": "orquestrador", "placement": "CPU (irredutível — R1/R39/R93)"}
+  },
+  "umc_smu": {
+    "patterns": ["correctable", "uncorrectable", "UMC", "SMU", "Failed to send message", "PCI error", "slot reset", "GPU.*reset", "amdgpu.*hang", "ring.*timeout"],
+    "fonte_primaria": "journalctl -k -b 0",
+    "fonte_fallback": "dmesg",
+    "ambos_inacessiveis": "fonte_indisponivel: true (nunca silêncio)"
+  },
+  "envelope": {
+    "obrigatorios": ["ts", "origem", "tipo", "perfil", "alertas", "veredito"],
+    "opcionais": ["payload", "run_id"],
+    "regra": "campo estranho NUNCA no topo — vai dentro de payload; rejeição SEMPRE nomeia o campo; violação schema.gbnf => exit 3 sem escrever",
+    "schema": "schema.gbnf (não-recursivo por limitação do compilador da casa — profundidade fixa de 3 níveis de objeto no payload)"
+  },
+  "donos": {
+    "fonte": "fuser /dev/dri/* × /proc/<pid>/cmdline reconciliado com mapa slots acima",
+    "atribuicao": "residente_gpu: true/false por processo; papel: do mapa slots ou 'desconhecido' (nunca inventado)"
+  },
+  "relacionados": {
+    "espec": "docs/plans/spec.md (F-A vigia-gpu) + docs/plans/design.md",
+    "event-spine": "skills/event-spine/mecanica.py (emit na espinha real, fallback --jsonl local)",
+    "h3-cost-gate": "skills/h3-cost-gate/mecanica.py (importlib compilador GBNF, R2)"
+  }
+}

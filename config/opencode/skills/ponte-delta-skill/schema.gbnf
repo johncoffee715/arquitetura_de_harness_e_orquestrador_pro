@@ -1,0 +1,30 @@
+# ponte-delta-skill — schema.gbnf do envelope tipado (dialeto GBNF do llama.cpp)
+# Quarteto R85: TODA stdout de mecanica.py (varrer | propor | aplicar | smoke)
+# DEVE casar 100% com `root`; violação => exit 3 e NADA solto na stdout.
+# Compilado pelo mini-compilador Thompson-NFA IMPORTADO de h3-cost-gate (R2,
+# recurso único global) — que é NÃO-RECURSIVO por design (recursão => gbnf_nao_
+# verificavel, fail-closed no harness-doctor); por isso cada regra é explícita
+# e acíclica. Comentários só ANTES da primeira regra (o parser de h3-cost-gate
+# funde linhas de uma regra com espaço — '#' no meio de uma regra comeria o resto).
+# Obrigatórios, NESTA ordem: comando, ok, limiar, total_analisados, candidatos.
+# Opcionais (0..5, qualquer ordem): fontes, proposta_path, motivo, linter, detalhes.
+# candidatos[].paths = paths REAIS das ocorrências (matéria-prima da hefesto-forja);
+# candidatos[].titulos = títulos crus (datas preservadas — a normalização é entrada,
+# nunca perde evidência). Campo estranho => fora da gramática => exit 3.
+root ::= "{" ws "\"comando\"" ws ":" ws string ws "," ws "\"ok\"" ws ":" ws bool ws "," ws "\"limiar\"" ws ":" ws number ws "," ws "\"total_analisados\"" ws ":" ws number ws "," ws "\"candidatos\"" ws ":" ws arr-cand ws opts ws "}"
+opts ::= (ws "," ws campo)*
+campo ::= "\"fontes\"" ws ":" ws arr-fonte | "\"proposta_path\"" ws ":" ws str-null | "\"motivo\"" ws ":" ws str-null | "\"linter\"" ws ":" ws arr-prim | "\"detalhes\"" ws ":" ws arr-prim
+str-null ::= string | null
+arr-cand ::= "[" ws "]" | "[" ws cand ws (ws "," ws cand)* ws "]"
+cand ::= "{" ws "\"assinatura\"" ws ":" ws string ws "," ws "\"ocorrencias\"" ws ":" ws number ws "," ws "\"titulos\"" ws ":" ws arr-prim ws "," ws "\"paths\"" ws ":" ws arr-prim ws "}"
+arr-fonte ::= "[" ws "]" | "[" ws fonte ws (ws "," ws fonte)* ws "]"
+fonte ::= "{" ws "\"nome\"" ws ":" ws string ws "," ws "\"arquivos\"" ws ":" ws number ws "}"
+arr-prim ::= "[" ws "]" | "[" ws prim ws (ws "," ws prim)* ws "]"
+prim ::= string | number | bool | null
+bool ::= "true" | "false"
+null ::= "null"
+string ::= "\"" chars "\""
+chars ::= ( [^"\\\x00-\x1F] | "\\" esc )*
+esc ::= ["\\/bfnrt]
+number ::= "-"? [0-9]+ ("." [0-9]+)? (("e" | "E") ("+" | "-")? [0-9]+)?
+ws ::= [ \t\n]*

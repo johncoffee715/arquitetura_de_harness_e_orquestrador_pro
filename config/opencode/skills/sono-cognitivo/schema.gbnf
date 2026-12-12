@@ -1,0 +1,19 @@
+# sono-cognitivo — órgão E: cognição inerte (mente-coletiva-vault, SPEC-SONO.md)
+# Quarteto R85: toda saida de mecanica.py DEVE casar 100% com `root`
+# (self-check fail-closed no CLI; saida fora da gramatica => exit 3, nada de JSON solto).
+# Strings UTF-8 real (ensure_ascii=False); \uXXXX aceito por robustez.
+root ::= "{" ws "\"exit_status\"" ws ":" ws status "," ws "\"skill\"" ws ":" ws string "," ws "\"modo\"" ws ":" ws modo "," ws "\"run_id\"" ws ":" ws string "," ws "\"ocioso\"" ws ":" ws boolean "," ws "\"motivos\"" ws ":" ws strings "," ws "\"duracao_s\"" ws ":" ws number "," ws "\"budget_s\"" ws ":" ws number "," ws "\"status_corrida\"" ws ":" ws corrida "," ws "\"etapas\"" ws ":" ws etapas "," ws "\"relatorio_md\"" ws ":" ws string "," ws "\"telemetria\"" ws ":" ws telemetria "," ws "\"pares_sonho\"" ws ":" ws number "," ws "\"motivo\"" ws ":" ws string ws "}" ws
+status ::= "\"ok\"" | "\"failed\""
+modo ::= "\"gate\"" | "\"ciclo\"" | "\"sonho\"" | "\"selftest\""
+corrida ::= "\"completa\"" | "\"completa_com_falhas\"" | "\"budget_excedido\"" | "\"adiado_nao_ocioso\"" | "\"falha_operacional\"" | "\"na\""
+etapas ::= "[" ws "]" | "[" ws etapa (ws "," ws etapa)* ws "]"
+etapa ::= "{" ws "\"nome\"" ws ":" ws string "," ws "\"status\"" ws ":" ws string "," ws "\"duracao_s\"" ws ":" ws number "," ws "\"resumo\"" ws ":" ws string ws "}"
+telemetria ::= "{" ws "\"evento\"" ws ":" ws string "," ws "\"rota\"" ws ":" ws string "," ws "\"aviso\"" ws ":" ws string ws "}"
+strings ::= "[" ws "]" | "[" ws string (ws "," ws string)* ws "]"
+string ::= "\"" chars "\""
+chars ::= ( [^"\\\x00-\x1F] | "\\" esc )*
+esc ::= ["\\/bfnrt] | "u" hex hex hex hex
+hex ::= [0-9a-fA-F]
+number ::= "-"? [0-9]+ ("." [0-9]+)?
+boolean ::= "true" | "false"
+ws ::= [ \t\n]*

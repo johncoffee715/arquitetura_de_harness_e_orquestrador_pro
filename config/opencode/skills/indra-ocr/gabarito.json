@@ -1,0 +1,7 @@
+{
+  "caso": "smoke-indra-2026-10-21",
+  "input": "PNG 600x200 com 2 linhas de texto conhecido (INDRA OCR SMOKE TEST / Gran-Mestre 2026-10-21 Vega16GB)",
+  "esperado": {"linhas": 2, "texto_exato": true, "source": "ocr", "vr MB": 0},
+  "prova": "mecanica.py: CLI reproduziu 2/2 linhas exatas; SDK 52.7ms quente; primeiro run 7.3s c/ download 76MB",
+  "cap": "vcores default 4 — nunca all-cores (vcore cut, ordem do dono 2026-10-21)"
+}

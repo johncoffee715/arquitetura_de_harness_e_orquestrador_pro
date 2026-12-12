@@ -1,0 +1,99 @@
+{
+  "schema": "template-miner/v1",
+  "skill": "template-miner",
+  "version": "1.0.0",
+  "descricao": "Cruza templates OFICIAIS do ComfyUI instalado com o inventario de pesos local e devolve, por query tipada, o JSON do template + lista de pesos FALTANTES. Fail-closed: sem ComfyUI, sem pacote de templates ou sem match => erro preenchido, nunca sucesso vazio.",
+  "contrato": {
+    "descobre_comfyui": {
+      "entradas": {
+        "raiz_busca": "Path opcional — se dado, SO ele e consultado (hermetico p/ teste)",
+        "config_ini": "Path opcional — default ~/.config/comfy-cli/config.ini"
+      },
+      "saida": {
+        "ok": "bool — true se ha ao menos um candidato com marker folder_paths.py",
+        "candidatos": "lista de {path, como} — 'como' documenta a estrategia que achou",
+        "escolhido": "str|null — primeiro candidato que resolve templates, senao o primeiro valido",
+        "erro": "str|null — preenchido quando nenhum candidato e valido"
+      },
+      "estrategias_em_ordem": [
+        "raiz_busca explícita (teste/override)",
+        "comfy-cli config.ini default_workspace",
+        "glob case-insensitive ~/ComfyUI* e /mnt/dados/ComfyUI*",
+        "scan R102: programas de apoio/ConfyUI*"
+      ]
+    },
+    "resolve_templates": {
+      "entradas": { "comfyui_root": "Path da raiz validada" },
+      "saida": {
+        "ok": "bool",
+        "dirs": "lista de str — dirs com *.json oficiais",
+        "fonte": "'venv do servidor' | 'pacote do python3 global' | null",
+        "erro": "str|null — 'falha honesta' quando nenhum pacote existe"
+      }
+    },
+    "inventario": {
+      "entradas": {
+        "comfyui_root": "Path opcional — default: descobre_comfyui()['escolhido']",
+        "sha_full": "bool — false: sha256(head 1 MiB)[:8] (fingerprint rapido p/ 190 GB); true: hash integro"
+      },
+      "saida": {
+        "ok": "bool",
+        "n": "int — total de pesos",
+        "outros_arquivos": "int — arquivos sem extensao de peso (configs, inputs)",
+        "pesos": "lista de {arquivo, categoria, bytes, sha8, caminho}"
+      }
+    },
+    "query": {
+      "entradas": {
+        "consulta": "str — tokens separados por espaco/hifen/underline, casados em AND",
+        "comfyui_root": "Path opcional",
+        "templates_dir": "Path opcional — bypass da resolucao (teste)"
+      },
+      "saida": {
+        "ok": "bool",
+        "template_id": "str|null — melhor match; literal=1.0, alias=0.5, id mais curto desempata",
+        "template_path": "str|null — caminho do JSON oficial no disco",
+        "template": "objeto|null — o JSON do template inteiro",
+        "pesos": "lista de {esperado, categoria, no_id, presente, caminho, bytes, sha8}",
+        "faltantes": "lista de str — esperados SEM basename exato (casefold) no inventario",
+        "outros_candidatos": "ate 5 {template_id, path} — ranqueados abaixo do vencedor",
+        "n_inventario": "int — pesos no inventario consultado",
+        "erro": "str|null"
+      }
+    }
+  },
+  "invariantes": [
+    "presenca de peso = basename EXATO casefold contra o inventario — nunca substring/prefixo",
+    "todos os tokens da consulta tem de bater (AND); alias nao substitui token ausente",
+    "sem ComfyUI valido => ok=false com erro preenchido — nunca lista vazia como sucesso",
+    "sem pacote de templates (venv E python3 global) => falha honesta, nao catalogo inventado",
+    "assets de input (.png/.mp4/.webp/.wav) nunca entram em 'pesos' — filtro por EXT_PESOS",
+    "sha curto e fingerprint de IDENTIFICACAO (head 1 MiB), nao hash de integridade",
+    "query sem match em nenhum template => ok=false, template_id=null — nada e inventado"
+  ],
+  "armadilhas_fechadas": {
+    "prefixo_de_nome": "minimax_h3_ref2va_outro.safetensors NO disco NAO satisfaz minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+    "typo_do_dir": "glob case-insensitive + config.ini + scan R102 pegam o 'ConfyUI' local que o glob 'ComfyUI*' perde",
+    "case_do_arquivo": "QWEN3VL... no disco satisfaz qwen3vl... no template (casefold), sem virar match frouxo",
+    "png_de_input": "LoadImage h3_frame_ref_1.png fica fora da lista de pesos"
+  },
+  "aliases_documentados": {
+    "reference": ["reference", "ref2v", "r2v"],
+    "i2v": ["i2v", "image2video"],
+    "t2v": ["t2v", "text2video"],
+    "flf2v": ["flf2v", "firstlast"]
+  },
+  "nao_e": [
+    "nao baixa peso: gap reportado, decisao de download e do orquestrador (porta-modelo)",
+    "nao julga VRAM: orcamento de render e com o comfyui-jev, nunca assumido aqui",
+    "nao edita workflow nem toca config do servidor — miner so le",
+    "nao e indice semantico: match e por token/alias documentado, sem embedding"
+  ],
+  "exemplo_veredito_real": {
+    "consulta": "minimax reference",
+    "ok": true,
+    "template_id": "video_minimax_h3_multiframe_reference",
+    "faltantes": ["minimax_h3_ref2va_pruned_int8_convrot.safetensors"],
+    "n_inventario": 38
+  }
+}

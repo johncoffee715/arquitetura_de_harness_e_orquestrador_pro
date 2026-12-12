@@ -1,0 +1,27 @@
+# conectoma-vault — órgão F: cérebro sintético do próprio comportamento
+# (mente-coletiva-vault, SPEC-CEREBRO.md — a refutação é o coração).
+# Quarteto R85: toda saída de mecanica.py DEVE casar 100% com `root`
+# (self-check fail-closed no CLI; saída fora da gramática => exit 3,
+# nada de JSON solto). Strings UTF-8 real (ensure_ascii=False).
+root ::= "{" ws "\"exit_status\"" ws ":" ws status "," ws "\"skill\"" ws ":" ws string "," ws "\"modo\"" ws ":" ws modo "," ws "\"run_id\"" ws ":" ws string "," ws "\"data\"" ws ":" ws string "," ws "\"grafo\"" ws ":" ws grafo "," ws "\"snapshot_path\"" ws ":" ws string "," ws "\"rebuild_byte_identico\"" ws ":" ws boolean "," ws "\"duracao_s\"" ws ":" ws number "," ws "\"query\"" ws ":" ws queryout "," ws "\"refutacao\"" ws ":" ws refutacao "," ws "\"telemetria\"" ws ":" ws telemetria "," ws "\"motivo\"" ws ":" ws string ws "}" ws
+status ::= "\"ok\"" | "\"failed\""
+modo ::= "\"extrair\"" | "\"query\"" | "\"refutar\"" | "\"selftest\""
+grafo ::= "{" ws "\"n_nos\"" ws ":" ws number "," ws "\"n_arestas\"" ws ":" ws number "," ws "\"por_tipo\"" ws ":" ws por_tipo "," ws "\"n_pares_unicos\"" ws ":" ws number "," ws "\"componentes\"" ws ":" ws number "," ws "\"densidade\"" ws ":" ws number "," ws "\"nos_isolados\"" ws ":" ws number "," ws "\"grupos_coevidencia\"" ws ":" ws number "," ws "\"grupos_capados\"" ws ":" ws number ws "}" ws
+por_tipo ::= "{" ws "\"REFERENCIA\"" ws ":" ws number "," ws "\"SUPERSEDES\"" ws ":" ws number "," ws "\"CONTRADIZ\"" ws ":" ws number "," ws "\"COEVIDENCIA\"" ws ":" ws number "," ws "\"VALIDA\"" ws ":" ws number ws "}" ws
+queryout ::= "{" ws "\"texto\"" ws ":" ws string "," ws "\"termos\"" ws ":" ws strings "," ws "\"n_sementes\"" ws ":" ws number "," ws "\"modo_motor\"" ws ":" ws modo_motor "," ws "\"tempo_ms\"" ws ":" ws number "," ws "\"ranking\"" ws ":" ws rankings ws "}" ws
+modo_motor ::= "\"tipado\"" | "\"topologia\"" | "\"\""
+rankings ::= "[" ws "]" | "[" ws rank (ws "," ws rank)* ws "]"
+rank ::= "{" ws "\"id\"" ws ":" ws string "," ws "\"ativacao\"" ws ":" ws number "," ws "\"semente\"" ws ":" ws boolean ws "}" ws
+refutacao ::= "{" ws "\"n_probes\"" ws ":" ws number "," ws "\"recall_lexical\"" ws ":" ws number "," ws "\"recall_topologia\"" ws ":" ws number "," ws "\"recall_tipado\"" ws ":" ws number "," ws "\"spread_pp\"" ws ":" ws number "," ws "\"limiar_pp\"" ws ":" ws number "," ws "\"erros_baseline\"" ws ":" ws number "," ws "\"veredito_tese\"" ws ":" ws veredito "," ws "\"por_probe\"" ws ":" ws probes ws "}" ws
+veredito ::= "\"TESE_SUPORTADA\"" | "\"TESE_REFUTADA\"" | "\"INCONCLUSIVO_BASELINE_INSTAVEL\"" | "\"na\""
+probes ::= "[" ws "]" | "[" ws probe (ws "," ws probe)* ws "]"
+probe ::= "{" ws "\"probe\"" ws ":" ws string "," ws "\"alvos\"" ws ":" ws number "," ws "\"r_lexical\"" ws ":" ws number "," ws "\"r_topologia\"" ws ":" ws number "," ws "\"r_tipado\"" ws ":" ws number ws "}" ws
+telemetria ::= "{" ws "\"evento\"" ws ":" ws string "," ws "\"rota\"" ws ":" ws string "," ws "\"aviso\"" ws ":" ws string ws "}" ws
+strings ::= "[" ws "]" | "[" ws string (ws "," ws string)* ws "]"
+string ::= "\"" chars "\""
+chars ::= ( [^"\\\x00-\x1F] | "\\" esc )*
+esc ::= ["\\/bfnrt] | "u" hex hex hex hex
+hex ::= [0-9a-fA-F]
+number ::= "-"? [0-9]+ ("." [0-9]+)? ("e" "-"? [0-9]+)?
+boolean ::= "true" | "false"
+ws ::= [ \t\n]*

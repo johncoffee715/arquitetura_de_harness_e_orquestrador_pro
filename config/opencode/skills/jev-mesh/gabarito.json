@@ -1,0 +1,35 @@
+{
+  "projeto": "jev-mesh",
+  "versao": "1.0.0",
+  "data": "2026-09-23",
+  "pipeline": "hefesto-mix",
+  "permissoes": {
+    "allow": [
+      "python3 stdlib (json, urllib, argparse, datetime, os, sys)",
+      "POST http://127.0.0.1:9198/v1/decisions",
+      "leitura de templates.json (esta skill)",
+      "append em benchmarks/mesh-shadow.jsonl",
+      "leitura de aprendizados/deltas e decisoes (varredura)"
+    ],
+    "deny": [
+      "decidir em template sombra (decisao:null obrigatório)",
+      "rede externa (só localhost)",
+      "GPU/torch (JEV é CPU-only por construção)",
+      "escrita no vault fora de benchmarks/ e sessions/sense.jsonl",
+      "template sem status explícito",
+      "promoção sombra->validado sem 50 amostras + acurácia + humano",
+      "substituir LLM em raciocínio longo, escrita final, refatoração, auditoria de segurança profunda ou decisão humana"
+    ]
+  },
+  "outputs": {
+    "mesh": {
+      "template": "string componente.nome",
+      "status": "validado|sombra",
+      "results": "Choice/Score/Noul com confidence",
+      "latency_ms": "float",
+      "backend": "edgejev-neural|heuristico*|offline",
+      "decisao": "results|None",
+      "exit_status": "ok|failed"
+    }
+  }
+}

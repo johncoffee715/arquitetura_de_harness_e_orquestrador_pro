@@ -1,0 +1,3 @@
+integrated_multimodal_description: [Shot 1] A quiet beach at dawn with waves rolling over wet sand.
+overall_soundscape: Gentle waves and distant seagull calls.
+non_diegetic_music: N/A

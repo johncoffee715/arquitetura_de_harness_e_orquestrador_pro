@@ -1,0 +1,13 @@
+# cad-parametrico-freecad — envelope da mecanica (dialeto GBNF do llama.cpp)
+# Quarteto R85: toda saida de mecanica.py DEVE casar 100% com `root`
+# (violacao => exit 3, nada de JSON solto).
+# exit_status sem loop: completo | incompleto | falha.
+# Strings sao ASCII puro (sem escapes \uXXXX): chars exclui \x00-\x1F, " e \.
+root ::= "{" ws "\"exit_status\"" ws ":" ws exit_status "," ws "\"freecad_path\"" ws ":" ws (string | null) "," ws "\"freecadcmd_path\"" ws ":" ws (string | null) "," ws "\"motivo\"" ws ":" ws string "," ws "\"screenshot\"" ws ":" ws string "," ws "\"screenshot_motivo\"" ws ":" ws string "," ws "\"skill\"" ws ":" ws string "," ws "\"skill_dir\"" ws ":" ws string "," ws "\"version\"" ws ":" ws string ws "}" ws
+exit_status ::= "\"completo\"" | "\"incompleto\"" | "\"falha\""
+boolean ::= "true" | "false"
+null ::= "null"
+string ::= "\"" chars "\""
+chars ::= ( [^"\\\x00-\x1F] | "\\" esc )*
+esc ::= ["\\/bfnrt]
+ws ::= [ \t\n]*

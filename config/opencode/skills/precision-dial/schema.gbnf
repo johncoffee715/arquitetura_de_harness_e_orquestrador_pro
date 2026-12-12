@@ -1,0 +1,25 @@
+# precision-dial — dial de precisão (órgão D, mente-coletiva-vault)
+# Quarteto R85: toda saida de mecanica.py DEVE casar 100% com `root`
+# (self-check fail-closed no CLI; saida fora da gramatica => exit 3, nada de JSON solto).
+# Strings UTF-8 real (ensure_ascii=False); escapes \uXXXX aceitos por robustez.
+root ::= "{" ws "\"exit_status\"" ws ":" ws "\"ok\"" "," ws "\"skill\"" ws ":" ws string "," ws "\"semana\"" ws ":" ws week "," ws "\"semana_anterior\"" ws ":" ws week "," ws "\"fontes_descobertas\"" ws ":" ws fontes "," ws "\"eixos\"" ws ":" ws eixos "," ws "\"veredito_global\"" ws ":" ws veredito "," ws "\"resposta\"" ws ":" ws resposta "," ws "\"relatorio_md\"" ws ":" ws string "," ws "\"relatorio_json\"" ws ":" ws string "," ws "\"motivo\"" ws ":" ws string ws "}" ws
+fontes ::= "[" ws "]" | "[" ws fonte (ws "," ws fonte)* ws "]"
+fonte ::= "{" ws "\"nome\"" ws ":" ws string "," ws "\"path\"" ws ":" ws string "," ws "\"existe\"" ws ":" ws boolean "," ws "\"n\"" ws ":" ws number ws "}"
+eixos ::= "[" ws "]" | "[" ws eixo (ws "," ws eixo)* ws "]"
+eixo ::= "{" ws "\"eixo\"" ws ":" ws string "," ws "\"unidade\"" ws ":" ws string "," ws "\"melhor_quando\"" ws ":" ws direcao "," ws "\"modo\"" ws ":" ws modo "," ws "\"fonte\"" ws ":" ws string "," ws "\"sem_dados\"" ws ":" ws boolean "," ws "\"motivo_sem_dados\"" ws ":" ws string "," ws "\"semanas\"" ws ":" ws semanas "," ws "\"tendencia\"" ws ":" ws tendencia "," ws "\"detalhe\"" ws ":" ws string ws "}"
+direcao ::= "\"maior\"" | "\"menor\"" | "\"nenhum\""
+modo ::= "\"semanal\"" | "\"snapshot\""
+semanas ::= "[" ws "]" | "[" ws semana_item (ws "," ws semana_item)* ws "]"
+semana_item ::= "{" ws "\"semana\"" ws ":" ws week "," ws "\"n\"" ws ":" ws number "," ws "\"valor\"" ws ":" ws number ws "}"
+tendencia ::= "\"alta\"" | "\"baixa\"" | "\"estavel\"" | "\"sem_dados\""
+veredito ::= "\"mais_preciso\"" | "\"menos_preciso\"" | "\"estavel\"" | "\"sem_dados\"" | "\"pergunta_nao_suportada\""
+resposta ::= "{" ws "\"pergunta\"" ws ":" ws string "," ws "\"eixos_fundados\"" ws ":" ws strings "," ws "\"veredito\"" ws ":" ws veredito "," ws "\"texto\"" ws ":" ws string ws "}"
+strings ::= "[" ws "]" | "[" ws string (ws "," ws string)* ws "]"
+week ::= "\"" [0-9] [0-9] [0-9] [0-9] "-W" [0-9] [0-9] "\""
+string ::= "\"" chars "\""
+chars ::= ( [^"\\\x00-\x1F] | "\\" esc )*
+esc ::= ["\\/bfnrt] | "u" hex hex hex hex
+hex ::= [0-9a-fA-F]
+number ::= "-"? [0-9]+ ("." [0-9]+)?
+boolean ::= "true" | "false"
+ws ::= [ \t\n]*

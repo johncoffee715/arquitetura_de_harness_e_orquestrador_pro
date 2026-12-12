@@ -1,0 +1,17 @@
+{
+  "skill": "inpaint-outpaint",
+  "versao": "1.0",
+  "data": "2026-09-22",
+  "origem": ["NMWWOhxjTr0"],
+  "jeitos_editar": ["regenerar-prompt", "edicao-flux2-kontext", "inpaint-mascara"],
+  "extensoes": ["ComfyUI-Inpaint-Crop-and-Stitch (780k downloads, 25/mai/2026)"],
+  "nodes_comfyui": ["LoadImage", "InpaintCrop", "InpaintStitch", "PadImageForOutPainting", "EmptyLatent", "GetImageSize", "KSampler"],
+  "resolucao_segura_edicao_mp": [1, 2],
+  "outpainting_preservacao_100": false,
+  "claims_unverified": ["RG3 extensão de compare images (instrutor citou; ComfyUI tem padrão)"],
+  "gfor": {
+    "frontmatter_parseavel": true,
+    "tríade_r77": ["SKILL.md", "conceito.md", "gabarito.json", "mecanica.md"],
+    "idioma": "pt-BR"
+  }
+}

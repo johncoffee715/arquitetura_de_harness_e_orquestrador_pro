@@ -1,0 +1,30 @@
+# aprimoro-video — envelope de decisão (barreira física R85/R81/R82)
+# Trava a ENTRADA DE DECISÃO do render de vídeo. O VAE int8 (rota MORTA
+# medida: 'input_act_weight') NÃO existe nesta gramática — impossível sair.
+# Os mods FL2VA também não: recusados no gabarito (modo ausente no nó).
+# 2026-09-27 — TRÊS GATES NOVOS (classes de falha medidas no dia):
+#   argv      (obrigatório): o boot do servidor (fonte: /system_stats,
+#             server.py:739) — o gate recusa sem as 5 flags canônicas;
+#   no_latent (obrigatório): class_type do nó que alimenta latent_image —
+#             o gate recusa rank incompatível com a arch do unet;
+#   lora      (OPCIONAL, por último): nome do safetensors do LoRA — quando
+#             presente, o gate lê SÓ o header e recusa 0 casadas.
+# Fail-closed do motor: envelope incompleto => veredito nao_cabe, nunca exceção.
+root        ::= "{" ws "\"veredito\"" ws ":" ws veredito ws "," ws "\"unet\"" ws ":" ws unet ws "," ws "\"vae_video\"" ws ":" ws vaevideo ws "," ws "\"sampler\"" ws ":" ws sampler ws "," ws "\"scheduler\"" ws ":" ws scheduler ws "," ws "\"steps\"" ws ":" ws steps ws "," ws "\"frames\"" ws ":" ws frames ws "," ws "\"fps\"" ws ":" ws fps ws "," ws "\"isolados\"" ws ":" ws isolados ws "," ws "\"motivo\"" ws ":" ws str ws "," ws "\"argv\"" ws ":" ws argv ws "," ws "\"no_latent\"" ws ":" ws nolatent lora? ws "}" ws
+lora        ::= ws "," ws "\"lora\"" ws ":" ws str
+veredito    ::= "\"cabe\"" | "\"cabe_com_offload\"" | "\"nao_cabe\""
+unet        ::= "\"minimax_h3_ref2va_pruned-Q2_K.gguf\"" | "\"minimax_h3_ref2va_pruned-Q3_K.gguf\"" | "\"MiniMax-H3-Ref2VA-Pruned-Q4_K_M.gguf\"" | "\"wan2.2_ti2v_5B_fp16.safetensors\"" | "\"Wan2.2-TI2V-5B-Q4_K_M.gguf\""
+vaevideo    ::= "\"minimax_h3_video_vae_fp16.safetensors\"" | "\"wan2.2_vae.safetensors\""
+sampler     ::= "\"res_multistep\"" | "\"uni_pc\"" | "\"uni_pc_bh2\"" | "\"euler\"" | "\"euler_ancestral\"" | "\"dpmpp_2m\"" | "\"dpmpp_2m_sde\"" | "\"dpmpp_3m_sde\"" | "\"ddim\"" | "\"ddpm\""
+scheduler   ::= "\"simple\"" | "\"sgm_uniform\"" | "\"karras\"" | "\"exponential\"" | "\"ddim_uniform\"" | "\"beta\"" | "\"normal\"" | "\"linear_quadratic\"" | "\"kl_optimal\""
+steps       ::= digit+
+frames      ::= digit+
+fps         ::= digit+
+digit       ::= [0-9]
+isolados    ::= "[" ws (str (ws "," ws str)*)? ws "]"
+argv        ::= "[" ws (str (ws "," ws str)*)? ws "]"
+nolatent    ::= "\"Wan22ImageToVideoLatent\"" | "\"WanImageToVideo\"" | "\"WanFunControlToVideo\"" | "\"Wan22FunControlToVideo\"" | "\"WanFirstLastFrameToVideo\"" | "\"WanVaceToVideo\"" | "\"WanCameraImageToVideo\"" | "\"EmptyLatentImage\"" | "\"EmptySD3LatentImage\"" | "\"EmptyLatentAudio\"" | "\"MiniMaxH3EasyOutput\""
+str         ::= "\"" strchar* "\""
+strchar     ::= [^"\\] | "\\" esc
+esc         ::= [\\"nrt]
+ws          ::= [ \t\n\r]*

@@ -1,0 +1,17 @@
+# schema-cadeia.gbnf — envelope do QUINTETO COGNITIVO (R111). Dialeto GBNF da casa:
+# nao-recursivo, sem {n,m}, sem "."; classes e repeticoes por regra. Compilado pelo
+# mini-compilador Thompson-NFA IMPORTADO de h3-cost-gate (R2). Ordem dos campos FIXA.
+root ::= "{" ws "\"exit_status\"" ws ":" ws status ws "," ws "\"lado\"" ws ":" ws lado ws "," ws "\"chars\"" ws ":" ws number ws "," ws "\"teto\"" ws ":" ws number ws "," ws "\"estourou\"" ws ":" ws bool ws "," ws "\"ms_total\"" ws ":" ws number ws "," ws "\"redundancia_chars\"" ws ":" ws number ws "," ws "\"decisao\"" ws ":" ws decisao ws "," ws "\"elos\"" ws ":" ws "[" ws elo ws (ws "," ws elo)* ws "]" ws "," ws "\"elos_ausentes\"" ws ":" ws "[" ws nome (ws "," ws nome)* ws "]" ws "," ws "\"garantia\"" ws ":" ws string ws "}"
+status ::= "\"ok\"" | "\"partial\"" | "\"erro\""
+lado ::= "\"entrada\"" | "\"saida\""
+decisao ::= "\"otimizar\"" | "\"prosseguir\""
+nome ::= "\"rwkv7\"" | "\"jev\"" | "\"embedding\"" | "\"needle\""
+elo ::= "{" ws "\"nome\"" ws ":" ws nome ws "," ws "\"papel\"" ws ":" ws string ws "," ws "\"ok\"" ws ":" ws bool ws "," ws "\"ms\"" ws ":" ws number ws "," ws "\"ausente\"" ws ":" ws str-null ws "," ws "\"detalhe\"" ws ":" ws string ws "}"
+str-null ::= string | null
+bool ::= "true" | "false"
+null ::= "null"
+string ::= "\"" chars "\""
+chars ::= ( [^"\\\x00-\x1F] | "\\" esc )*
+esc ::= ["\\/bfnrt]
+number ::= "-"? [0-9]+
+ws ::= [ \t\n]*

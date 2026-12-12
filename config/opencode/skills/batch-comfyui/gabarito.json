@@ -1,0 +1,16 @@
+{
+  "skill": "batch-comfyui",
+  "versao": "1.0",
+  "data": "2026-09-22",
+  "origem": ["7_rD7U-Pftg"],
+  "mecanismos": ["batch-count", "load-image-batch", "save-nome-original", "sam3-mascara-automatica", "grow-mask", "prompts-arquivo-texto", "sam3-video"],
+  "extensoes": ["WAS Node Suite (Load Image Batch)", "Yet Another (Save com nome)"],
+  "nodes_comfyui": ["LoadImage", "LoadImageBatch", "GrowMask", "PreviewMask", "SAM3", "InpaintCrop", "InpaintStitch", "KSampler"],
+  "grow_mask_pixels": [10, 30, 100, 200],
+  "claims_unverified": ["YAYC nome exato da extensão Yet Another (ASR incerto)", "Bernini/Scale = modelos de vídeo (ASR — provavelmente Sora 2)"],
+  "gfor": {
+    "frontmatter_parseavel": true,
+    "tríade_r77": ["SKILL.md", "conceito.md", "gabarito.json", "mecanica.md"],
+    "idioma": "pt-BR"
+  }
+}

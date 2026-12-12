@@ -1,0 +1,40 @@
+{
+  "projeto": "conectoma-vault",
+  "versao": "1.0.0",
+  "data": "2026-10-01",
+  "papel": "Orgao F do pipeline mente-coletiva-vault (SPEC-CEREBRO.md): cerebro sintetico do proprio comportamento — extrai o conectoma do vault (nos = notas, arestas tipadas), roda espalhamento de ativacao deterministico (zero LLM) e DEFLAGRA E REFUTA a tese do dono com recall@5 em 3 bracos (grep vivo x topologia x tipado). O veredito da tese e o CORACAO da skill: SPREAD (c-a) > +10pp => suportada; senao => REFUTADA e registrada (honestidade radical — ambos os resultados sao publicados no SKILL.md).",
+  "spec": "cerebro com IA/pipeline/2026-09-30-mente-coletiva-vault/SPEC-CEREBRO.md (inteiro: construcao + motor + refutacao falsificavel) + SPEC.md (mente) + gap-map.md; orgao E (sono-cognitivo) fornece os pares CONTRADIZ via pending_review/sonho-*.md; consultar.py do bibliotecario e o braco (a) baseline vivo (R8/R2 — reuso, nunca duplicar).",
+  "tese": "Se a topologia proveniente do historico nao melhora o raciocinio medido vs atalhos triviais (grep/lexical), a tese morre NOS NUMEROS (SPEC-CEREBRO.md L10-13).",
+  "invariantes": [
+    "extrator stdlib deterministico: rebuild 2x = byte-identico (listas ordenadas, ordem de dict fixa, zero relogio no corpo do snapshot)",
+    "anti-invencao de arestas: wikilink/citacao resolve SO por path exato OU nome-unico; ambiguo/ausente => nenhuma aresta",
+    "pesos da SPEC: REFERENCIA 1.0 | SUPERSEDES 1.5 | CONTRADIZ -0.8 (inibitoria real) | COEVIDENCIA 0.6 | VALIDA 0.7",
+    "CONTRADIZ: fontes prontas = sonho estruturado do orgao E (pending_review/sonho-*.md) + frontmatter contradiz: — o extrator NUNCA decide contradicao sozinho",
+    "COEVIDENCIA: mesmo (data, marcador _gm-/_b3-/_b4-/doc-) OU mesmo subdiretorio de pipeline/; grupo > 32 membros = absorcao em massa, NAO sessao => grupos_capados (metrica), ZERO clique explosivo (1,2M arestas)",
+    "motor zero LLM: sementes por match lexical SUBSTRING (len>2, identico ao braco grep — isola o que o GRAFO adiciona); nome de arquivo = 2 pontos, conteudo = 1",
+    "normalizacao por fan (efeito fan de Anderson): contribuicao = ativacao_fonte * decaimento^nivel * peso / grau_total(fonte) — clusters densos distribuem, nao amplificam",
+    "inibicao: CONTRADIZ negativa SUBTRAI ativacao; no com ativacao <= 0 NAO propaga (fail-closed do motor)",
+    "reducao por par: vale a aresta de MAIOR |peso| (empate => tipo alfabeticamente menor); braco topologia usa pesos=1 (CONTRADIZ deixa de inibir — e o contraste b x c)",
+    "refutacao pre-registrada: 20 probes x 3 alvos rotulados por evidencia de conteudo (data/probes.json commitado p/ re-auditoria); recall@5; SPREAD (c-a) em pp; limiar +10pp; baseline instavel (>2 timeouts) => INCONCLUSIVO, nunca veredito furado",
+    "bracos: (a) consultar.py via subprocess — o baseline VIVO (grep -ril + payloads Qdrant, exatamente o que as sessoes usam); (b) topologia; (c) tipado",
+    "telemetria duck-typed: 1 evento CONECTOMA_SNAPSHOT por extracao + 1 CONECTOMA_REFUTACAO por experimento (event-spine -> vault-io-lock -> append direto com aviso)",
+    "self-gate R85: a propria saida e validada contra schema.gbnf (compilador IMPORTADO de h3-cost-gate via importlib, R2); violacao => exit 3, nada de JSON solto",
+    "proibido: configs compartilhadas, GPU, LLM no caminho quente, inventar arestas, ajustar o motor APOS ver o placar (p-hacking e refutacao fraudulenta)"
+  ],
+  "cli": {
+    "extrair": "python3 mecanica.py extrair [--vault DIR] [--data YYYY-MM-DD] [--saida PATH] — snapshot cerebro-conectoma/YYYY-MM-DD.json {nodes, edges, sha_por_no, metricas} + prova rebuild byte-identico",
+    "query": "python3 mecanica.py query \"QUERY\" [--modo tipado|topologia] [--top N] — espalhamento <10s no corpus real (2091 nos: ~3,6s extracao + ~0,2s motor)",
+    "refutar": "python3 mecanica.py refutar [--vault DIR] [--probes PATH] [--paralelo N] [--timeout S] — o experimento falsificavel inteiro (~81s com baseline vivo)",
+    "selftest": "python3 mecanica.py selftest — fixture minima (3 nos) provando REFERENCIA+VALIDA+SUPERSEDES+COEVIDENCIA + GBNF"
+  },
+  "parametros_motor": {"top": 5, "fanout": 8, "profundidade": 2, "decaimento": 0.5, "pontos_nome_arquivo": 2, "pontos_conteudo": 1, "termos_min_len": 2, "cap_grupo_coevidencia": 32, "teto_query_s": 10},
+  "resultado_2026_10_01": {
+    "grafo_real": {"n_nos": 2091, "n_arestas": 2149, "por_tipo": {"REFERENCIA": 1821, "SUPERSEDES": 1, "CONTRADIZ": 4, "COEVIDENCIA": 268, "VALIDA": 55}, "n_pares_unicos": 2006, "componentes": 1145, "densidade": 0.000918, "nos_isolados": 1079, "grupos_coevidencia": 5, "grupos_capados": 1},
+    "recall_at5": {"a_grep_vivo": 0.5, "b_topologia": 0.4833, "c_tipado": 0.4667},
+    "spread_pp": -3.33,
+    "limiar_pp": 10,
+    "veredito_tese": "TESE_REFUTADA",
+    "evidencia": "data/refutacao-2026-10-01.json"
+  },
+  "paths": {"vault": "{{WORKSPACE}}/cerebro com IA", "snapshot": "{{WORKSPACE}}/cerebro com IA/cerebro-conectoma/2026-10-01.json", "probes": "data/probes.json", "tests": "tests/test_conectoma.py"}
+}

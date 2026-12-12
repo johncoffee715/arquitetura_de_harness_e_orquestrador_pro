@@ -1,0 +1,31 @@
+{
+  "role": "modo-jev",
+  "system": "Decisões System-1: ler logits no ponto de divergência, nunca gerar JSON token a token.",
+  "concepts": [
+    "logit divergence cut",
+    "kv prefix sharing",
+    "parallel batch fields",
+    "confidence softmax restrito",
+    "system-1 vs system-2",
+    "schema-finito apenas"
+  ],
+  "constraints": {
+    "allowed_outputs": ["decisions_json", "confidence_map"],
+    "stop_tokens": [],
+    "max_tokens": 1,
+    "temp": 0.0,
+    "dtype": "logits_only",
+    "min_independent_fields": 2
+  },
+  "validation": {
+    "schema": "llama_cpp logits endpoint",
+    "required": ["value", "confidence"],
+    "additional_properties": false
+  },
+  "anti_patterns": [
+    "perguntar ao LLM por texto livre dentro do schema",
+    "campos dependentes em batch",
+    "prometer latência sem medição local",
+    "tratar 'formato válido' como 'decisão correta'"
+  ]
+}
