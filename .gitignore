@@ -23,3 +23,19 @@ modelos/
 *.gguf
 *.npz
 *.cact
+
+# runtime pessoal / eco (NUNCA publicar)
+harness/diario-eco/
+harness/ideias/
+harness/memoria-eco/
+harness/metricas-eco/
+harness/pesquisas/
+harness/sessions-eco/
+harness/tarefas/
+harness/hot.md
+harness/state/
+tasks.json
+session-cloud-route.json
+*.bak-*
+cerebro com IA/
+projetos/

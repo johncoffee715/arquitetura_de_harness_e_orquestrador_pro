@@ -4,7 +4,7 @@ Mecânica — auditor-config (FORJA #10, newsletter proposta 10, 2026-09-29)
 
 POR QUE EXISTE: as fugas do opencode.jsonc foram MEDIDAS e não corrigidas —
 `edit: "allow"` plano (sem escopo de caminho), deny-list de padrão no bash
-(`rm -rf /*` nega, `rm -rf /mnt/dados/*` passa), deny-list no read
+(`rm -rf /*` nega, `rm -rf {{DATA_DISK}}/*` passa), deny-list no read
 (`*.env` nega mas bash `"*": "allow"` lê com cat), external_directory liberando
 USB Ventoy (fonte: skills/guarda-cwd/SKILL.md, 2026-09-25) — e o fix a quente
 é risco: errar o schema de `permission` tira a escrita do agente no meio da
@@ -21,7 +21,7 @@ O QUE NÃO FAZ: não corrige, não escreve, não remove, não agenda. A parte
 
 LISTA DE BYPASSES DOCUMENTADOS (lida de skills/guarda-cwd, 2026-09-25):
     1. edit "allow" plano          — sem escopo, escreve em qualquer path liberado
-    2. bash deny-list de padrão    — rm -rf /mnt/dados/* passa sob "rm -rf /*": "deny"
+    2. bash deny-list de padrão    — rm -rf {{DATA_DISK}}/* passa sob "rm -rf /*": "deny"
     3. read deny-list de padrão    — *.env deny é lido com cat (bash "*": "allow")
     4. external_directory Ventoy  — USB removível como alvo de escrita do agente
 
@@ -43,7 +43,7 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 VERSAO = "1.0.0"
 SCHEMA = "auditor-config/v1"
-RAIZ_CANONICA_PADRAO = "/mnt/dados"
+RAIZ_CANONICA_PADRAO = "{{DATA_DISK}}"
 
 # ── Registros da casa (evidência citada, nunca inventada) ──────────────────────
 
@@ -102,7 +102,7 @@ FIXES = {
         "Ver skills/guarda-cwd/SKILL.md."
     ),
     "permissao-bash-denylist": (
-        "Deny-list de padrão é contornável por construção (rm -rf /mnt/dados/* "
+        "Deny-list de padrão é contornável por construção (rm -rf {{DATA_DISK}}/* "
         "passa sob o deny rm -rf /*). Proposta: allow-list por verbo ou guard "
         "explícito guarda-cwd.verifica() antes de bash de escrita."
     ),
@@ -117,12 +117,12 @@ FIXES = {
         "servidores de uma vez."
     ),
     "external-directory-fora-da-raiz": (
-        "Remover a entrada fora da raiz canônica /mnt/dados ou conter via "
+        "Remover a entrada fora da raiz canônica {{DATA_DISK}} ou conter via "
         "guarda-cwd — USB removível é mídia não confiável como alvo de "
         "escrita do agente (fuga medida, guarda-cwd 2026-09-25)."
     ),
     "path-fora-da-raiz": (
-        "Manter o arquivo referenciado dentro da raiz canônica /mnt/dados — "
+        "Manter o arquivo referenciado dentro da raiz canônica {{DATA_DISK}} — "
         "path externo à raiz quebra contenção (guarda-cwd) e o sync R51."
     ),
     "rota-modelo-eol": (
@@ -428,7 +428,7 @@ def _detectar_permissoes(cfg: Dict[str, Any], idx: Dict[str, int],
             idx.get("permission.bash.*", 1),
             'bash com "*": "allow" e deny-list de padrão '
             f"({', '.join(negados) or 'sem denies'} — contornável: "
-            "rm -rf /mnt/dados/* passa sob o deny rm -rf /*)"))
+            "rm -rf {{DATA_DISK}}/* passa sob o deny rm -rf /*)"))
     # 4. MCP sem namespace
     mcp_perm = perm.get("mcp")
     if mcp_perm == "allow" or (isinstance(mcp_perm, dict)

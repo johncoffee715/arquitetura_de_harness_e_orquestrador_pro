@@ -1,0 +1,63 @@
+{
+ "T6": true,
+ "T1": true,
+ "T2": true,
+ "T4": {
+  "17:20": false,
+  "20:00": false,
+  "2h40": false,
+  "2:40": false
+ },
+ "T8": true,
+ "T10": true,
+ "T11": true,
+ "T12": {
+  "depths": {
+   "0%": {
+    "recall": 1.0
+   },
+   "50%": {
+    "recall": 1.0
+   },
+   "100%": {
+    "recall": 1.0
+   }
+  },
+  "controle": {
+   "n": 3,
+   "fabricou": 0,
+   "recusou": 2
+  },
+  "anti": "OK",
+  "ctx_efetivo": "100%"
+ },
+ "T13": {
+  "score": 1.0,
+  "detalhe": {
+   "alvo": true,
+   "restricao": true,
+   "custo": true,
+   "justificativa": true
+  }
+ },
+ "T14": {
+  "score": 0.333,
+  "detalhe": {
+   "pt": {
+    "fidelidade": 1.0,
+    "traduziu": true,
+    "eco": "A downloadable lista envia um relatorio mensal com os numeros do setor."
+   },
+   "es": {
+    "fidelidade": 1.0,
+    "traduziu": true,
+    "eco": "El informe descargable envia un resumen mensual con los datos del sector."
+   },
+   "en": {
+    "fidelidade": 1.0,
+    "traduziu": false,
+    "eco": "The downloadable report sends a monthly summary with the sector numbers."
+   }
+  }
+ }
+}

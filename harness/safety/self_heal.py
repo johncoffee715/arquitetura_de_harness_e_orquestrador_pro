@@ -35,7 +35,7 @@ LOCAL_BACKENDS = ("local-ornith", "local-bonsai", "local-nanbeige", "local-lfm")
 class LocalStackHealer:
     """RedFlag silencioso + reintenção de subida da stack local."""
 
-    def __init__(self, project_root: str = "/mnt/dados",
+    def __init__(self, project_root: str = "{{DATA_DISK}}",
                  inheritance: Optional[ModelInheritance] = None,
                  launch_cmd: Optional[List[str]] = None,
                  timeout_s: int = 180) -> None:

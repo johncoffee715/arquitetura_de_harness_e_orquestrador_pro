@@ -23,7 +23,7 @@ from typing import Optional
 class SafetyProtocol:
     """Safety protocol manager for the harness pipeline."""
 
-    def __init__(self, project_root: str = "/mnt/dados"):
+    def __init__(self, project_root: str = "{{DATA_DISK}}"):
         self.project_root = Path(project_root)
         self.context_file = self.project_root / ".planning" / "CONTEXT.md"
         self.sha_file = self.project_root / ".git_harness_sha"

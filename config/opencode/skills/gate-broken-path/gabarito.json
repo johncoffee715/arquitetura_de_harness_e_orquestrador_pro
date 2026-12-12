@@ -19,7 +19,7 @@
       "2026-10-17 BUG: bool do schema tinha aspas (\"\\\"true\\\"\") — bool JSON e nu. Smoke reprovava.",
       "2026-10-17 BUG: _auto_gate serializava ensure_ascii=True e a impressao usava False — o gate validava string diferente da saida (teatro).",
       "2026-10-17 BUG: cmd_scan emitia BLOCKER/WARN/INFO e cmd_smoke blocker/warn/info — duas formas do mesmo campo; um dos dois comandos era reprovado. Unificado em _resumo().",
-      "2026-10-17 BUG: glob (/mnt/dados/**) era tratado como path literal e virava BLOCKER quebrado. Medido: 5/57 (8,8% do ruido). Agora orfao/INFO declarado.",
+      "2026-10-17 BUG: glob ({{DATA_DISK}}/**) era tratado como path literal e virava BLOCKER quebrado. Medido: 5/57 (8,8% do ruido). Agora orfao/INFO declarado.",
       "2026-10-17 schema reescrito no dialeto canonico da casa (harness-doctor): ':' fora do literal, separador ',' ws, boolean nu, esc sem \\u."
     ]
   },

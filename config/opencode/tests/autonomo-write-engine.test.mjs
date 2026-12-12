@@ -10,7 +10,7 @@ import { test } from "node:test"
 import assert from "node:assert/strict"
 
 const FORA = "/tmp/opencode/qualquer.sh"
-const GOVERNANCA = "/mnt/dados/Assistente Pessoal/cerebro com IA/regras/x.md"
+const GOVERNANCA = "{{WORKSPACE}}/cerebro com IA/regras/x.md"
 
 test("flag canonico e unico e existe", () => {
   assert.equal(flagPath(), DEFAULT_FLAG_PATH)

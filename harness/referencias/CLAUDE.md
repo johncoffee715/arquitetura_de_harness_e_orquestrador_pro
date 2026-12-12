@@ -30,4 +30,4 @@ GRAN-MESTRE (primário) — ponto de entrada único
 
 ## Projeto atual relevante
 - Modding de BIOS UEFI (AMI Aptio) para placa Jingsha X99-D8 (LGA2011-3, C612), chip W25Q128BV (16 MB), programador EZP2019 (`{{HOME}}/.local/bin/scriba`).
-- Worktree principal: `/mnt/dados/projetos/bios e vbios modding/motherboard/mods/jingsha x99-d8/03_grafical_bios_refactor/`
+- Worktree principal: `{{DATA_DISK}}/projetos/bios e vbios modding/motherboard/mods/jingsha x99-d8/03_grafical_bios_refactor/`

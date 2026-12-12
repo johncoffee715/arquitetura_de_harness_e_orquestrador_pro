@@ -10,7 +10,7 @@
 ## Observabilidade
 - [Phase] ts=2026-10-02T08:51:30-03:00 dur_ms=~120000 recon | Route=explorador-tool | Status=done | evidência: digest A-F (tooling/portas/vídeos/HF)
 - [Phase] ts=2026-10-02T08:51:30-03:00 upgrade-opencode | Route=explorador-tool+executor-f4 | Status=done (2.0.20->2.0.22 + watchdog v3 canal corrigido)
-- disco: /mnt/dados 22G · /home 129G (fitragem OK p/ quant piso)
+- disco: {{DATA_DISK}} 22G · /home 129G (fitragem OK p/ quant piso)
 
 ## BAGAGEM (9 insumos; dedupe obrigatório vs vault antes de transcrever)
 | # | id | dur_s | tema (hipótese p/ JEV) |

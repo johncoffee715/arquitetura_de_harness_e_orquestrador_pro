@@ -39,8 +39,8 @@ Regra global para gestão de ciclo de vida de LLMs novos no ecossistema.
 
 ```bash
 # Listar LLMs em fitragem
-ls /mnt/dados/Assistente\ Pessoal/modelos\ LLM/filtragem/
+ls {{DATA_DISK}}/Assistente\ Pessoal/modelos\ LLM/filtragem/
 
 # Verificar se LLM está canonizado
-ls /mnt/dados/Assistente\ Pessoal/modelos\ LLM/*.gguf
+ls {{DATA_DISK}}/Assistente\ Pessoal/modelos\ LLM/*.gguf
 ```

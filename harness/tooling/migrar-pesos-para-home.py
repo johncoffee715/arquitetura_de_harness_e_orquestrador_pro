@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Conserta o problema RECORRENTE de disco: os downloads do ComfyUI caem no
-models_dir PADRAO (que vive no /mnt/dados, 120 GB, 98% cheio) enquanto o
+models_dir PADRAO (que vive no {{DATA_DISK}}, 120 GB, 98% cheio) enquanto o
 extra_model_paths.yaml aponta para {{HOME}}/pesos confyui (371 GB,
 com folga). Resultado: cada modelo novo enche o disco pequeno.
 
@@ -42,7 +42,7 @@ def livre(p: Path) -> str:
 
 
 def main() -> int:
-    log(f"/mnt/dados livre: {livre(VEGA)}   |   /home livre: {livre(HOME)}")
+    log(f"{{DATA_DISK}} livre: {livre(VEGA)}   |   /home livre: {livre(HOME)}")
 
     # 1 ── a duplicata: prova antes de apagar qualquer das duas
     a, b = VEGA / "diffusion_models" / DUPL, HOME / "diffusion_models" / DUPL
@@ -95,7 +95,7 @@ def main() -> int:
         src.symlink_to(dst)
         log(f"  {sub}: agora symlink -> {dst}")
 
-    log(f"/mnt/dados livre: {livre(VEGA)}   |   /home livre: {livre(HOME)}")
+    log(f"{{DATA_DISK}} livre: {livre(VEGA)}   |   /home livre: {livre(HOME)}")
     return 0
 
 

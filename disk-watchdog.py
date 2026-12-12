@@ -127,7 +127,7 @@ class DiskSpaceMonitor:
             'timestamp': datetime.now().isoformat(),
             'level': level,
             'message': message,
-            'disk_info': self.get_disk_usage('/mnt/dados')
+            'disk_info': self.get_disk_usage('{{DATA_DISK}}')
         }
         self.alerts.append(alert)
         logger.log(
@@ -216,7 +216,7 @@ class DiskSpaceMonitor:
     def cleanup_temp_files(self):
         logger.info("Cleaning temporary files")
         try:
-            pack_dir = Path("/mnt/dados/.git/objects/pack")
+            pack_dir = Path("{{DATA_DISK}}/.git/objects/pack")
             if pack_dir.exists():
                 import time as _time
                 now = _time.time()
@@ -252,7 +252,7 @@ class DiskSpaceMonitor:
             return
         git_dirs = self.config.get('git_policies', {}).get(
             'git_dirs',
-            ['/mnt/dados/.git', '{{WORKSPACE}}/opencode']
+            ['{{DATA_DISK}}/.git', '{{WORKSPACE}}/opencode']
         )
         prune_now = self.config.get('git_policies', {}).get('prune_now', True)
 
@@ -321,7 +321,7 @@ class DiskSpaceMonitor:
         logger.info("=" * 50)
         logger.info("FULL DISK CHECK INITIATED")
         logger.info("=" * 50)
-        disk_info = self.get_disk_usage('/mnt/dados')
+        disk_info = self.get_disk_usage('{{DATA_DISK}}')
         if disk_info:
             logger.info(f"Disk usage: {disk_info['percent']}% ({disk_info['used_gb']}GB used of {disk_info['total_gb']}GB)")
             self.check_disk_thresholds(disk_info)

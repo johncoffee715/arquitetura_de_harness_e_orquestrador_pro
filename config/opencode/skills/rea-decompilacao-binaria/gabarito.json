@@ -4,7 +4,7 @@
   "descricao": "Wrapper deterministico (stdlib, zero LLM) do CLI REA 6.4.0 staged para decompilacao/analise LOCAL de binarios com evidencia — Fase 1 do Hefesto. Gates fail-closed: alvo-local-apenas, capabilities check ANTES, saida auto-gateada contra schema.gbnf (exit 3 nada solto). MCP 'rea' registrado no opencode.jsonc via stdio (rea --mcp).",
   "allow": {
     "tools": ["bash", "read", "grep"],
-    "paths": ["/mnt/dados/**", "/tmp/opencode/**"],
+    "paths": ["{{DATA_DISK}}/**", "/tmp/opencode/**"],
     "apis": [],
     "formats": ["json", "texto"],
     "sampling": ["deterministico (stdlib pura, zero LLM no veredito)"],
@@ -27,7 +27,7 @@
   },
   "casos": [
     {"id": "c1-alvo-remoto-recusado", "descricao": "CASO FALSIFICAVEL 1: URL => recusa fail-closed, nada analisado", "entrada": {"comando": "analisar", "alvo": "https://exemplo.com/app.exe"}, "esperado": {"exit_status": 1, "acao": "recusado_alvo_remoto"}},
-    {"id": "c2-alvo-ausente-recusado", "descricao": "CASO FALSIFICAVEL 2: path inexistente => recusa nomeando o gate", "entrada": {"comando": "analisar", "alvo": "/mnt/dados/nao-existe.bin"}, "esperado": {"exit_status": 1, "acao": "recusado_alvo_ausente"}},
+    {"id": "c2-alvo-ausente-recusado", "descricao": "CASO FALSIFICAVEL 2: path inexistente => recusa nomeando o gate", "entrada": {"comando": "analisar", "alvo": "{{DATA_DISK}}/nao-existe.bin"}, "esperado": {"exit_status": 1, "acao": "recusado_alvo_ausente"}},
     {"id": "c3-smoke-ok", "descricao": "CASO FALSIFICAVEL 3: smoke fecha gbnf_compilado + gabarito_parseavel + bin_presente + capabilities_reais", "entrada": {"comando": "smoke"}, "esperado": {"exit_status": 0, "acao": "smoke_ok"}}
   ]
 }

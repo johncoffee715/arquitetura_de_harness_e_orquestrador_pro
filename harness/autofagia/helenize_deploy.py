@@ -35,7 +35,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Set
 
 HOME = Path.home()
-HARNESS_ROOT = Path(os.environ.get("ECC_HARNESS_ROOT", "/mnt/dados"))
+HARNESS_ROOT = Path(os.environ.get("ECC_HARNESS_ROOT", "{{DATA_DISK}}"))
 OCODE_CONFIG = HOME / ".config" / "opencode"
 OCODE_SKILLS = HOME / ".opencode" / "skills"
 AGENTS_DIR = OCODE_CONFIG / "agents"

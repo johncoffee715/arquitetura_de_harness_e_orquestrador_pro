@@ -414,12 +414,12 @@
 
 | Symlink | Target | Status |
 |---------|--------|--------|
-| ~/.opencode | /mnt/dados/opencode | ✅ |
-| ~/.config/opencode | /mnt/dados/opencode/config | ✅ |
-| ~/.claude | /mnt/dados/opencode/claude | ✅ |
-| ~/.omo | /mnt/dados/opencode/omo | ✅ |
-| ~/.bun | /mnt/dados/opencode/bun | ✅ |
-| ~/.local/share/opencode | /mnt/dados/opencode/share-data | ✅ |
+| ~/.opencode | {{DATA_DISK}}/opencode | ✅ |
+| ~/.config/opencode | {{DATA_DISK}}/opencode/config | ✅ |
+| ~/.claude | {{DATA_DISK}}/opencode/claude | ✅ |
+| ~/.omo | {{DATA_DISK}}/opencode/omo | ✅ |
+| ~/.bun | {{DATA_DISK}}/opencode/bun | ✅ |
+| ~/.local/share/opencode | {{DATA_DISK}}/opencode/share-data | ✅ |
 | ~/.npm | {{HOME}}/.npm | ✅ |
 
 ---
@@ -432,9 +432,9 @@
 | Branch | master |
 | Commits | 3 |
 | Último | 1fca257 — Autofagia OpenClaude |
-| Binário | /mnt/dados/opencode/bin/opencode.bin (171MB) |
-| Configs | /mnt/dados/opencode/user-configs/ |
-| fstab | /mnt/dados/opencode/system-backup/fstab |
+| Binário | {{DATA_DISK}}/opencode/bin/opencode.bin (171MB) |
+| Configs | {{DATA_DISK}}/opencode/user-configs/ |
+| fstab | {{DATA_DISK}}/opencode/system-backup/fstab |
 
 ---
 

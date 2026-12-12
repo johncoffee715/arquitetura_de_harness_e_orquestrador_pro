@@ -33,7 +33,7 @@ WATCHDOG_LOG = "stall-watchdog.jsonl"
 class StallWatchdog:
     """Periodic anti-stall supervisor over the inherited model backends."""
 
-    def __init__(self, project_root: str = "/mnt/dados",
+    def __init__(self, project_root: str = "{{DATA_DISK}}",
                  inheritance: Optional[ModelInheritance] = None,
                  healer: Any = None,
                  interval_s: float = 60.0) -> None:

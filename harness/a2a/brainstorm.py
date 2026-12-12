@@ -35,7 +35,7 @@ def _utcnow() -> str:
 class BrainstormBoard:
     """Append-only conversation board shared by multiple agents."""
 
-    def __init__(self, project_root: str = "/mnt/dados", board_dir: Optional[str] = None) -> None:
+    def __init__(self, project_root: str = "{{DATA_DISK}}", board_dir: Optional[str] = None) -> None:
         self.project_root = Path(project_root)
         self.lock = threading.RLock()
         base = self.project_root / "harness" / (board_dir or BOARD_DIR)

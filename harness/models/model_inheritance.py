@@ -71,7 +71,7 @@ class ModelInheritance:
       overrides: {resource: backend_name or {backend, model}}
     """
 
-    def __init__(self, project_root: str = "/mnt/dados", config_path: Optional[str] = None,
+    def __init__(self, project_root: str = "{{DATA_DISK}}", config_path: Optional[str] = None,
                  health_timeout: float = DEFAULT_TIMEOUT_S) -> None:
         self.project_root = Path(project_root)
         self.lock = threading.RLock()

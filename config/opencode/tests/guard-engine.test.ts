@@ -10,35 +10,35 @@ test("isGovPath ancore e nao casa repo alheio", () => {
   assert.ok(!isGovPath("/proj/scripts/app.py"))
   assert.ok(isGovPath("/proj/CONTEXT.md"))
   assert.ok(isGovPath("/x/CONTEXT.md"))
-  assert.ok(isGovPath("/mnt/dados/Assistente Pessoal/cerebro com IA/a.md"))
-  assert.ok(isGovPath("/mnt/dados/Assistente Pessoal/programas de apoio/opencode/config/opencode/skills/gran-mestre/SKILL.md"))
+  assert.ok(isGovPath("{{WORKSPACE}}/cerebro com IA/a.md"))
+  assert.ok(isGovPath("{{WORKSPACE}}/programas de apoio/opencode/config/opencode/skills/gran-mestre/SKILL.md"))
   assert.ok(!isGovPath("/proj/src/app.py"))
 })
 
 test("unescapePath resolve backslash-espaco e escapes simples", () => {
-  assert.equal(unescapePath("/mnt/dados/Assistente\\ Pessoal/programas\\ de\\ apoio/opencode/scripts/x.sh"), "/mnt/dados/Assistente Pessoal/programas de apoio/opencode/scripts/x.sh")
+  assert.equal(unescapePath("{{DATA_DISK}}/Assistente\\ Pessoal/programas\\ de\\ apoio/opencode/scripts/x.sh"), "{{WORKSPACE}}/programas de apoio/opencode/scripts/x.sh")
   assert.equal(unescapePath("a\\ b\\ c"), "a b c")
 })
 
 test("isAllowedWritePath: harness operacional + globais + sandbox; terceiros/produtivo negado", () => {
-  assert.ok(isAllowedWritePath("/mnt/dados/Assistente Pessoal/programas de apoio/opencode/scripts/start-stack.sh"), "scripts/ do harness")
-  assert.ok(isAllowedWritePath("/mnt/dados/Assistente Pessoal/programas de apoio/opencode/scripts/watchers/x.sh"), "subárvore scripts/")
-  assert.ok(isAllowedWritePath("/mnt/dados/Assistente Pessoal/programas de apoio/opencode/tools/needle2/forja-tools.json"), "tools/ do harness")
-  assert.ok(isAllowedWritePath("/mnt/dados/Assistente Pessoal/programas de apoio/opencode/tests/test_x.py"), "tests/ do harness")
-  assert.ok(isAllowedWritePath("/mnt/dados/Assistente Pessoal/programas de apoio/opencode/state/watcher/guard.jsonl"), "state/ do harness")
-  assert.ok(isAllowedWritePath("/mnt/dados/Assistente Pessoal/programas de apoio/opencode/bin/app"), "bin/ do harness")
-  assert.ok(isAllowedWritePath("/mnt/dados/Assistente Pessoal/programas de apoio/opencode/templates/x.json"), "templates/ do harness")
-  assert.ok(isAllowedWritePath("/home/johncoffee/.opencode/tests/test_y.py"), "config global ~/.opencode")
-  assert.ok(isAllowedWritePath("/home/johncoffee/.config/opencode/opencode.jsonc"), "config global ~/.config/opencode")
-  assert.ok(isAllowedWritePath("/mnt/dados/Assistente Pessoal/cerebro com IA/a.md"), "vault")
+  assert.ok(isAllowedWritePath("{{WORKSPACE}}/programas de apoio/opencode/scripts/start-stack.sh"), "scripts/ do harness")
+  assert.ok(isAllowedWritePath("{{WORKSPACE}}/programas de apoio/opencode/scripts/watchers/x.sh"), "subárvore scripts/")
+  assert.ok(isAllowedWritePath("{{WORKSPACE}}/programas de apoio/opencode/tools/needle2/forja-tools.json"), "tools/ do harness")
+  assert.ok(isAllowedWritePath("{{WORKSPACE}}/programas de apoio/opencode/tests/test_x.py"), "tests/ do harness")
+  assert.ok(isAllowedWritePath("{{WORKSPACE}}/programas de apoio/opencode/state/watcher/guard.jsonl"), "state/ do harness")
+  assert.ok(isAllowedWritePath("{{WORKSPACE}}/programas de apoio/opencode/bin/app"), "bin/ do harness")
+  assert.ok(isAllowedWritePath("{{WORKSPACE}}/programas de apoio/opencode/templates/x.json"), "templates/ do harness")
+  assert.ok(isAllowedWritePath("{{HOME}}/.opencode/tests/test_y.py"), "config global ~/.opencode")
+  assert.ok(isAllowedWritePath("{{HOME}}/.config/opencode/opencode.jsonc"), "config global ~/.config/opencode")
+  assert.ok(isAllowedWritePath("{{WORKSPACE}}/cerebro com IA/a.md"), "vault")
   assert.ok(isAllowedWritePath("/tmp/opencode/bench.py"), "sandbox /tmp/opencode")
-  assert.ok(isAllowedWritePath("/mnt/dados/Assistente\\ Pessoal/programas\\ de\\ apoio/opencode/scripts/start-stack.sh"), "path escapado")
-  assert.ok(!isAllowedWritePath("/mnt/dados/Assistente Pessoal/programas de apoio/opencode/repos/vendor/src/app.py"), "repos/ = código de terceiros")
-  assert.ok(!isAllowedWritePath("/mnt/dados/Assistente Pessoal/programas de apoio/opencode/cactus-build/cactus/CMakeLists.txt"), "cactus-build/ = build de terceiros")
-  assert.ok(!isAllowedWritePath("/mnt/dados/Assistente Pessoal/programas de apoio/opencode/llama.cpp/src/ggml.c"), "llama.cpp/ = upstream")
-  assert.ok(!isAllowedWritePath("/mnt/dados/Assistente Pessoal/projetos/app/src/main.ts"), "projetos/ = workspace do usuário")
+  assert.ok(isAllowedWritePath("{{DATA_DISK}}/Assistente\\ Pessoal/programas\\ de\\ apoio/opencode/scripts/start-stack.sh"), "path escapado")
+  assert.ok(!isAllowedWritePath("{{WORKSPACE}}/programas de apoio/opencode/repos/vendor/src/app.py"), "repos/ = código de terceiros")
+  assert.ok(!isAllowedWritePath("{{WORKSPACE}}/programas de apoio/opencode/cactus-build/cactus/CMakeLists.txt"), "cactus-build/ = build de terceiros")
+  assert.ok(!isAllowedWritePath("{{WORKSPACE}}/programas de apoio/opencode/llama.cpp/src/ggml.c"), "llama.cpp/ = upstream")
+  assert.ok(!isAllowedWritePath("{{WORKSPACE}}/projetos/app/src/main.ts"), "projetos/ = workspace do usuário")
   assert.ok(!isAllowedWritePath("/etc/hosts"), "fora do ecossistema")
-  assert.ok(!isAllowedWritePath("/home/johncoffee/prj/src.ts"), "código produtivo alheio")
+  assert.ok(!isAllowedWritePath("{{HOME}}/prj/src.ts"), "código produtivo alheio")
 })
 
 const CASES: Array<[string, string]> = [
@@ -51,16 +51,16 @@ const CASES: Array<[string, string]> = [
   ["sed -i s/a/b/ src.py", "deny"],
   ["python3 -i script.py", "deny"],
   ["tee x > /tmp/out.py", "deny"],
-  ["tee x >> /mnt/dados/Assistente Pessoal/programas de apoio/opencode/config/opencode/skills/gran-mestre/reference/a.md", "allow-gov"],
+  ["tee x >> {{WORKSPACE}}/programas de apoio/opencode/config/opencode/skills/gran-mestre/reference/a.md", "allow-gov"],
   ["cat >> CONTEXT.md", "allow-gov"],
-  ["cat >> \"/mnt/dados/Assistente Pessoal/cerebro com IA/aprendizados/x.md\"", "allow-gov"],
-  ["cat > \"/mnt/dados/Assistente Pessoal/programas de apoio/opencode/scripts/start-stack.sh\"", "allow-gov"],
-  ["cat > \"/mnt/dados/Assistente Pessoal/programas de apoio/opencode/tools/needle2/forja-tools.json\"", "allow-gov"],
-  ["cat > /mnt/dados/Assistente\\ Pessoal/programas\\ de\\ apoio/opencode/scripts/stack-guard.sh", "allow-gov"],
-  ["sed -i 's/x/y/' \"/mnt/dados/Assistente Pessoal/programas de apoio/opencode/scripts/start-stack.sh\"", "allow-gov"],
-  ["sed -i 's/x/y/' /mnt/dados/Assistente\\ Pessoal/programas\\ de\\ apoio/opencode/scripts/start-stack.sh", "allow-gov"],
-  ["echo x > /home/johncoffee/.opencode/tests/test_y.py", "allow-gov"],
-  ["echo x > /home/johncoffee/.config/opencode/opencode.jsonc", "allow-gov"],
+  ["cat >> \"{{WORKSPACE}}/cerebro com IA/aprendizados/x.md\"", "allow-gov"],
+  ["cat > \"{{WORKSPACE}}/programas de apoio/opencode/scripts/start-stack.sh\"", "allow-gov"],
+  ["cat > \"{{WORKSPACE}}/programas de apoio/opencode/tools/needle2/forja-tools.json\"", "allow-gov"],
+  ["cat > {{DATA_DISK}}/Assistente\\ Pessoal/programas\\ de\\ apoio/opencode/scripts/stack-guard.sh", "allow-gov"],
+  ["sed -i 's/x/y/' \"{{WORKSPACE}}/programas de apoio/opencode/scripts/start-stack.sh\"", "allow-gov"],
+  ["sed -i 's/x/y/' {{DATA_DISK}}/Assistente\\ Pessoal/programas\\ de\\ apoio/opencode/scripts/start-stack.sh", "allow-gov"],
+  ["echo x > {{HOME}}/.opencode/tests/test_y.py", "allow-gov"],
+  ["echo x > {{HOME}}/.config/opencode/opencode.jsonc", "allow-gov"],
   ["echo x > src/app.py", "deny"],
   ["printf x > b.ts", "deny"],
   ["tee x > /tmp/opencode/bench.py", "allow-gov"],
@@ -89,7 +89,7 @@ test("hard flag: perda de dados = true; escrita fora do escopo = false", () => {
   assert.equal(verdict("sed -i s/a/b/ src.py").hard, false, "edição in-place fora da governança")
   assert.equal(verdict("tee x > /tmp/out.py").hard, false, "tee fora de caminho permitido")
   assert.equal(verdict("echo x > src/app.py").hard, false, "redirect fora da governança")
-  assert.equal(verdict("cat >> /mnt/dados/.gitignore").hard, false, "redirect p/ dotfile do repo")
+  assert.equal(verdict("cat >> {{DATA_DISK}}/.gitignore").hard, false, "redirect p/ dotfile do repo")
   assert.equal(verdict("cp a.py src/lib/").hard, false, "cp sobre árvore de código")
   assert.equal(verdict("git status").hard, undefined, "allow não carrega hard")
 })

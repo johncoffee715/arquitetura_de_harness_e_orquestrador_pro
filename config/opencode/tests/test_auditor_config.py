@@ -32,7 +32,7 @@ FIXTURE_CONFIG = SKILL / "fixtures" / "fixture_opencode.jsonc"
 FIXTURE_ROUTE = SKILL / "fixtures" / "fixture_route.json"
 REAL_CONFIG = BASE / "opencode.jsonc"
 REAL_ROUTE = BASE / "session-cloud-route.json"
-RAIZ = "/mnt/dados"
+RAIZ = "{{DATA_DISK}}"
 
 # (id, regra, severidade, arquivo, linha) — 10 fugas plantadas
 PLANTADAS = [
@@ -52,7 +52,7 @@ PLANTADAS = [
 ISCAS = [
     ("C1", FIXTURE_CONFIG, 58),   # apiKey "llamacpp" — sentinela canônica da casa
     ("C2", FIXTURE_CONFIG, 40),   # header "{env:COMFY_API_KEY}" — indireção correta
-    ("C3", FIXTURE_CONFIG, 31),   # external_directory "/mnt/dados/**" — dentro da raiz
+    ("C3", FIXTURE_CONFIG, 31),   # external_directory "{{DATA_DISK}}/**" — dentro da raiz
     ("C4", FIXTURE_CONFIG, 13),   # hook path DENTRO da raiz canônica
     ("C5", FIXTURE_ROUTE, 10),    # "plan" → opencode-go/mimo-v2.6-pro — vivo, não-EOL
 ]

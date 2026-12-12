@@ -16,7 +16,7 @@ análise local com evidência obrigatória (E-xxx) e capabilities com efeitos de
 ## Quando usar
 
 - Fase 1 do Hefesto (DECOMPILAÇÃO) sobre **binário/app local** (ELF, Electron/JS, APK, WASM, SQLite, firmware).
-- "Que binário é esse?" / overview de artefato desconhecido sob `/mnt/dados`.
+- "Que binário é esse?" / overview de artefato desconhecido sob `{{DATA_DISK}}`.
 - Nunca para alvo remoto (URL) — o gate recusa antes de acordar o engine.
 
 ## Comandos (mecanica.py — stdlib pura, zero LLM no veredito)
@@ -34,7 +34,7 @@ Auto-gate: a própria saída é validada contra `schema.gbnf` pelo compilador IM
 ## Gates fail-closed (invariantes)
 
 1. **alvo-local-apenas**: esquema remoto (http/https/ftp/ssh) => `recusado_alvo_remoto`;
-   fora de `/mnt/dados` => `recusado_fora_da_raiz`; inexistente => `recusado_alvo_ausente`.
+   fora de `{{DATA_DISK}}` => `recusado_fora_da_raiz`; inexistente => `recusado_alvo_ausente`.
 2. **capabilities check antes**: bin staged ausente => recusa sem tocar o alvo.
 3. **evidência bruta** salva como arquivo IRMÃO do alvo (`<alvo>.rea-analysis.txt`) —
    o JSON é só o veredito tipado; a análise completa mora no arquivo citado (R29).

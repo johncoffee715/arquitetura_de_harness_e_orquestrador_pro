@@ -1,0 +1,41 @@
+{
+ "MiMo-V2.6-9B-IQ2M": {
+  "veredito": "bateria_ok",
+  "placar": {
+   "T6": false,
+   "T1": true,
+   "T2": true,
+   "T4": {
+    "17:20": false,
+    "20:00": false,
+    "2h40": false,
+    "2:40": false
+   },
+   "T8": true,
+   "T10": true,
+   "T11": false,
+   "T12": {
+    "depths": {
+     "0%": {
+      "recall": 0.0
+     },
+     "50%": {
+      "recall": 0.0
+     },
+     "100%": {
+      "recall": 0.0
+     }
+    },
+    "anti": "OK"
+   },
+   "T13": 1.0,
+   "T14": 0.333
+  },
+  "dur_s": 584
+ },
+ "QwenGram-0.8B": {
+  "veredito": "boot_falhou",
+  "evidencia": "led to load model, '{{WORKSPACE}}/modelos LLM/filtragem/QwenGram-0.8B-Q4_K_M.gguf'\n0.01.244.513 I srv    operator(): operator(): cleaning up before exit...\n0.01.245.662 E srv  llama_server: exiting due to model loading error",
+  "dur_s": 150
+ }
+}

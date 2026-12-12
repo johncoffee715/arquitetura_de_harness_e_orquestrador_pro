@@ -4,7 +4,7 @@
   "descricao": "Firewall do Arqueólogo — leitura profunda com evidência; proibido escrever, modificar original ou inventar fato.",
   "allow": {
     "tools": ["read", "grep", "glob", "bash(read-only)"],
-    "paths": ["/mnt/dados/**", "/tmp/opencode/**"],
+    "paths": ["{{DATA_DISK}}/**", "/tmp/opencode/**"],
     "formats": ["md", "json", "py", "ts", "go", "rs", "c", "cpp", "bin", "zip"],
     "sampling": {
       "temp": 0.2,

@@ -60,7 +60,7 @@ class CircuitBreaker:
 
     def __init__(
         self,
-        project_root: str = "/mnt/dados",
+        project_root: str = "{{DATA_DISK}}",
         max_failures: int = 3,
         progress_timeout_s: float = 300.0,
         cooldown_s: float = 60.0,

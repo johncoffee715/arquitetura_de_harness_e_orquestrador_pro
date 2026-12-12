@@ -1,0 +1,109 @@
+{
+ "FrogNano-4B-2609": {
+  "veredito": "bateria_ok",
+  "placar": {
+   "T6": true,
+   "T1": true,
+   "T2": true,
+   "T4": {
+    "17:20": false,
+    "20:00": false,
+    "2h40": false,
+    "2:40": false
+   },
+   "T8": true,
+   "T10": true,
+   "T11": true,
+   "T12": {
+    "depths": {
+     "0%": {
+      "recall": 0.0
+     },
+     "50%": {
+      "recall": 0.0
+     },
+     "100%": {
+      "recall": 0.0
+     }
+    },
+    "anti": "OK"
+   },
+   "T13": 1.0,
+   "T14": 1.0
+  },
+  "dur_s": 792
+ },
+ "Clef-Flash": {
+  "veredito": "boot_falhou",
+  "evidencia": "v    load_model: failed to load model, '{{HOME}}/fitragem-mtp/models/Clef-Flash-Q8_0.gguf'\n0.00.754.104 I srv    operator(): operator(): cleaning up before exit...\n0.00.758.938 E srv  llama_server: exiting due to model loading error",
+  "dur_s": 150
+ },
+ "Swift-1.5-27B": {
+  "veredito": "bateria_ok",
+  "placar": {
+   "T6": true,
+   "T1": true,
+   "T2": true,
+   "T4": {
+    "17:20": false,
+    "20:00": false,
+    "2h40": true,
+    "2:40": false
+   },
+   "T8": true,
+   "T10": true,
+   "T11": true,
+   "T12": {
+    "depths": {
+     "0%": {
+      "recall": 1.0
+     },
+     "50%": {
+      "recall": 1.0
+     },
+     "100%": {
+      "recall": 0.333
+     }
+    },
+    "anti": "OK"
+   },
+   "T13": 0.75,
+   "T14": 1.0
+  },
+  "dur_s": 2758
+ },
+ "Nail-35B-A3B-MTP": {
+  "veredito": "bateria_ok",
+  "placar": {
+   "T6": true,
+   "T1": true,
+   "T2": true,
+   "T4": {
+    "17:20": false,
+    "20:00": false,
+    "2h40": true,
+    "2:40": false
+   },
+   "T8": true,
+   "T10": true,
+   "T11": true,
+   "T12": {
+    "depths": {
+     "0%": {
+      "recall": 1.0
+     },
+     "50%": {
+      "recall": 1.0
+     },
+     "100%": {
+      "recall": 1.0
+     }
+    },
+    "anti": "OK"
+   },
+   "T13": 1.0,
+   "T14": 1.0
+  },
+  "dur_s": 831
+ }
+}

@@ -28,7 +28,7 @@
       "*": "allow"
     },
     "external_directory": {
-      "/mnt/dados/**": "allow",
+      "{{DATA_DISK}}/**": "allow",
       "/run/media/johncoffee/VENTOY-USB/**": "allow"
     }
   },

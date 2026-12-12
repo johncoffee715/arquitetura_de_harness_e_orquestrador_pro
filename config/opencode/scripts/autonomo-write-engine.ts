@@ -8,7 +8,7 @@
 import { readFile } from "node:fs/promises"
 
 export const DEFAULT_FLAG_PATH =
-  "/mnt/dados/Assistente Pessoal/programas de apoio/opencode/state/modo-autonomo.json"
+  "{{WORKSPACE}}/programas de apoio/opencode/state/modo-autonomo.json"
 
 // ENV override de auditoria/teste: aponta o flag file sem tocar o state de produção.
 export function flagPath(): string {

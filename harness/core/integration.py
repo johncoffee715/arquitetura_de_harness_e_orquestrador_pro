@@ -79,7 +79,7 @@ class IntegrationManager:
         scored.sort(key=lambda x: -x[0])
         return [item for s, item in scored if s > 0 or True][:max(len(docs), 0)]
 
-    def __init__(self, project_root: str = "/mnt/dados"):
+    def __init__(self, project_root: str = "{{DATA_DISK}}"):
         self.project_root = Path(project_root)
         self.home_config = Path.home() / ".config" / "opencode"
         self.opencode_dir = self.project_root / "opencode"

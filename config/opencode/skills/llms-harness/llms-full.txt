@@ -393,7 +393,7 @@ análise local com evidência obrigatória (E-xxx) e capabilities com efeitos de
 ## Quando usar
 
 - Fase 1 do Hefesto (DECOMPILAÇÃO) sobre **binário/app local** (ELF, Electron/JS, APK, WASM, SQLite, firmware).
-- "Que binário é esse?" / overview de artefato desconhecido sob `/mnt/dados`.
+- "Que binário é esse?" / overview de artefato desconhecido sob `{{DATA_DISK}}`.
 - Nunca para alvo remoto (URL) — o gate recusa antes de acordar o engine.
 
 ## Comandos (mecanica.py — stdlib pura, zero LLM no veredito)
@@ -411,7 +411,7 @@ Auto-gate: a própria saída é validada contra `schema.gbnf` pelo compilador IM
 ## Gates fail-closed (invariantes)
 
 1. **alvo-local-apenas**: esquema remoto (http/https/ftp/ssh) => `recusado_alvo_remoto`;
-   fora de `/mnt/dados` => `recusado_fora_da_raiz`; inexistente => `recusado_alvo_ausente`.
+   fora de `{{DATA_DISK}}` => `recusado_fora_da_raiz`; inexistente => `recusado_alvo_ausente`.
 2. **capabilities check antes**: bin staged ausente => recusa sem tocar o alvo.
 3. **evidência bruta** salva como arquivo IRMÃO do alvo (`<alvo>.rea-analysis.txt`) —
    o JSON é só o veredito tipado; a análise completa mora no arquivo citado (R29).
@@ -1200,10 +1200,10 @@ Regra global para gestão de ciclo de vida de LLMs novos no ecossistema.
 
 ```bash
 # Listar LLMs em fitragem
-ls /mnt/dados/Assistente\ Pessoal/modelos\ LLM/filtragem/
+ls {{DATA_DISK}}/Assistente\ Pessoal/modelos\ LLM/filtragem/
 
 # Verificar se LLM está canonizado
-ls /mnt/dados/Assistente\ Pessoal/modelos\ LLM/*.gguf
+ls {{DATA_DISK}}/Assistente\ Pessoal/modelos\ LLM/*.gguf
 ```
 %%llms-harness: fim%%
 
@@ -6693,7 +6693,7 @@ description: >-
   Auditoria TWO-PHASE das fugas de config do opencode (FORJA #10, newsletter
   proposta 10): FASE 1 escaneia SOMENTE-LEITURA o opencode.jsonc + session-cloud-route.json
   (segredos em texto claro, permissões deny-list contornáveis — lista real lida de
-  skills/guarda-cwd, MCPs sem namespace, paths fora da raiz canônica /mnt/dados, rotas
+  skills/guarda-cwd, MCPs sem namespace, paths fora da raiz canônica {{DATA_DISK}}, rotas
   p/ modelos EOL/deprecated ou provedores inexistentes) e emite relatório tipado GBNF
   com achados {severidade, arquivo, linha, evidência, proposta_fix}; FASE 2 = O HUMANO
   aplica (fix a quente = risco medido — a skill NUNCA muta config). Kronjob: linha de
@@ -6716,7 +6716,7 @@ Auditor de config **two-phase**: detecta → propõe → **humano aplica**.
 
 As fugas do `opencode.jsonc` foram medidas em 2026-09-25 (guarda-cwd) e **não
 forrigidas**: `edit: "allow"` plano sem escopo, deny-list contornável no bash
-(`rm -rf /*` nega mas `rm -rf /mnt/dados/*` passa), deny-list no read
+(`rm -rf /*` nega mas `rm -rf {{DATA_DISK}}/*` passa), deny-list no read
 (`*.env` negado mas lido com `cat`), `external_directory` liberando o USB
 Ventoy. E o dossier modos-plan-build (2026-09-29) mediu rotas pinando modelo
 deprecated (`muse-spark-1.3-contributor-free`). **Fix a quente = risco**: errar
@@ -6731,7 +6731,7 @@ python3 skills/auditor-config/mecanica.py
 # exit 0 = zero achados | exit 2 = tem achado | config alvo NUNCA é tocado
 
 # alvos customizados
-python3 skills/auditor-config/mecanica.py --config X.jsonc --route Y.json --raiz /mnt/dados
+python3 skills/auditor-config/mecanica.py --config X.jsonc --route Y.json --raiz {{DATA_DISK}}
 
 # FASE 2 (kronjob): linha de agendamento PRONTA — não aplica nada
 python3 skills/auditor-config/mecanica.py --kronjob
@@ -6751,7 +6751,7 @@ credencial — senão ele próprio vira fuga).
 | permissao-bash-denylist | alta | `bash {"*": "allow", "rm -rf /*": "deny"}` — contornável |
 | permissao-read-denylist | alta | `read {"*": "allow", "*.env": "deny"}` — `cat` lê o negado |
 | mcp-sem-namespace | alta | `permission.mcp {"*": "allow"}` — todos os servidores de uma vez |
-| external-directory-fora-da-raiz | media | gravação liberada fora de `/mnt/dados` (USB Ventoy medido) |
+| external-directory-fora-da-raiz | media | gravação liberada fora de `{{DATA_DISK}}` (USB Ventoy medido) |
 | path-fora-da-raiz | media | instructions/hooks/watchers fora da raiz canônica |
 | rota-modelo-eol | alta | pino em modelo do registro EOL **com dossier datado** (muse-spark-1.3 — 2026-09-29) |
 | rota-provedor-inexistente | alta | provedor não declarado em `providers` (classe fix-omo) |
@@ -7845,13 +7845,13 @@ O bloco `permission` do `~/.config/opencode/opencode.jsonc` é:
 "edit": "allow",                          // ← plano, SEM escopo de caminho
 "read": { "*": "allow", "*.env": "deny" },
 "bash": { "*": "allow", "rm -rf /*": "deny", "sudo *": "deny" },
-"external_directory": { "/mnt/dados/**": "allow", "/run/media/…/Ventoy/**": "allow" }
+"external_directory": { "{{DATA_DISK}}/**": "allow", "/run/media/…/Ventoy/**": "allow" }
 ```
 
 É **deny-list de padrão**, não fronteira. `"edit": "allow"` não tem escopo: um
 agente escreve em qualquer path das partições liberadas — incluindo o USB
 Ventoy, `.git/config` e os hooks. E a deny-list é contornável por construção:
-`rm -rf /*` é negado, `rm -rf /mnt/dados/*` passa.
+`rm -rf /*` é negado, `rm -rf {{DATA_DISK}}/*` passa.
 
 O Min Agent resolve isso desligando MCP/Skills/terminal por padrão:
 *"solo va a poder leer, escribir, editar archivos y carpetas del directorio
@@ -8907,7 +8907,7 @@ template oficial de referência multiframe não roda sem o peso que ele declara.
 ## O que este skill entrega
 
 `descobre_comfyui()` → raiz do servidor por estratégias em ordem documentada
-(comfy-cli config.ini > glob ~/ e /mnt/dados > scan R102 programas de apoio),
+(comfy-cli config.ini > glob ~/ e {{DATA_DISK}} > scan R102 programas de apoio),
 sempre validando o marker `folder_paths.py`. Glob é **case-insensitive** — é o
 que pega o "ConfyUI" da casa.
 
@@ -14189,7 +14189,7 @@ envelope canônico acima (ou confiar no normalizador liberal).
 
 ## Limites (dizer antes de medir)
 
-- Path com espaço no TEXTO é tokenizado até o espaço (`/mnt/dados/Assistente`
+- Path com espaço no TEXTO é tokenizado até o espaço (`{{DATA_DISK}}/Assistente`
   conta como existente) — use o campo `artifacts` para paths exatos; limitação
   documentada, direção de falha = sobe para JEV/juiz (nunca aceita).
 - Worst case ladder: servidor JEV que aceita TCP e hanga = 2×(0.8s timeout +

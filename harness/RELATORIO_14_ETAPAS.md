@@ -294,17 +294,17 @@ v7.3 — Observabilidade Total
 ### Plug-and-Play
 ```bash
 # Self-healing
-bash /mnt/dados/opencode/config/gran-mestre/SELF_HEALING.sh --fix
+bash {{DATA_DISK}}/opencode/config/gran-mestre/SELF_HEALING.sh --fix
 
 # Dashboard
-python3 /mnt/dados/opencode/config/gran-mestre/METRICS_DASHBOARD.py
+python3 {{DATA_DISK}}/opencode/config/gran-mestre/METRICS_DASHBOARD.py
 
 # Graph gap
-python3 /mnt/dados/opencode/config/gran-mestre/GRAPH_GAP.py --suggest
+python3 {{DATA_DISK}}/opencode/config/gran-mestre/GRAPH_GAP.py --suggest
 
 # Session diff
 cp "{{WORKSPACE}}/cerebro com IA/.manifest.json" "{{WORKSPACE}}/cerebro com IA/.manifest.json.bak"
-python3 /mnt/dados/opencode/config/gran-mestre/SESSION_DIFF.py
+python3 {{DATA_DISK}}/opencode/config/gran-mestre/SESSION_DIFF.py
 ```
 
 ### Arquivos Criados/Modificados

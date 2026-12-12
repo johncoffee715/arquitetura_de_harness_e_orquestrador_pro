@@ -2,7 +2,7 @@
 # respawn.sh — relançamento canônico por-slot (FIX 2026-09-17, watchdog-STALE).
 # ESCOLHA DOCUMENTADA (variante mais simples que respeita a fonte canônica única):
 # full-stack via start-all-models.sh foi DESCARTADO porque (a) SERVER=
-# /mnt/dados/llama.cpp-master/... inexistente (erro em logs/all-qwen.log), (b) a
+# {{DATA_DISK}}/llama.cpp-master/... inexistente (erro em logs/all-qwen.log), (b) a
 # tabela MODELS referencia .gguf deletados (Qwen3.5-0.8B, LLMJudge, Qwen3.8-2B/9B,
 # Qwen3-1.7B, LFM2.5-230M), e (c) start-stack.sh / stack-final-flags.json /
 # llm-inventory.json citados no diagnóstico NÃO existem no disco. Fonte canônica

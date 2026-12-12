@@ -3,7 +3,7 @@
 # Causa-raiz dos vcore-cuts: rampa 859→1700 + 350→1000 sob load = transiente de tensão.
 # Trava = zero transientes. Re-assert a cada 15s (resiste a GPU-reset e sleep do DPM).
 D=/sys/class/drm/card1/device
-LOG=/mnt/dados/Assistente\ Pessoal/harness/logs/vega20-enforcer.log
+LOG={{DATA_DISK}}/Assistente\ Pessoal/harness/logs/vega20-enforcer.log
 mkdir -p "$(dirname "$LOG")"
 while true; do
   if [ -d "$D" ]; then

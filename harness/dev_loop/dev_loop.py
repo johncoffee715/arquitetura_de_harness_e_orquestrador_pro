@@ -69,7 +69,7 @@ class LoopState:
 class DevLoop:
     """Dev Loop implementation for the harness."""
 
-    def __init__(self, project_root: str = "/mnt/dados", compactor: Any = None):
+    def __init__(self, project_root: str = "{{DATA_DISK}}", compactor: Any = None):
         self.project_root = Path(project_root)
         self.compactor = compactor
         self.context_file = self.project_root / ".planning" / "CONTEXT.md"

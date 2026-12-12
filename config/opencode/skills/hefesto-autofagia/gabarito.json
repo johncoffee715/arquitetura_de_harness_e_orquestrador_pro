@@ -4,7 +4,7 @@
   "descricao": "Firewall do Estômago — digere e expurga; intermediários só em /tmp/opencode; proibido tocar original ou copiar literal.",
   "allow": {
     "tools": ["read", "grep", "glob", "write", "bash"],
-    "paths": ["/mnt/dados/**", "/tmp/opencode/**"],
+    "paths": ["{{DATA_DISK}}/**", "/tmp/opencode/**"],
     "formats": ["md", "json"],
     "sampling": {
       "temp": 0.3,

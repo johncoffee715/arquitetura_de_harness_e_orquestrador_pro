@@ -103,7 +103,7 @@ const PRUNE_MIN_CHARS = 200
 // Janela de scan do JSONL p/ recuperar cursor/cooldown (fonte de verdade = log).
 const SCAN_BYTES = 131072
 
-const AUDIT_DIR = "/mnt/dados/Assistente Pessoal/programas de apoio/opencode/state/watcher"
+const AUDIT_DIR = "{{WORKSPACE}}/programas de apoio/opencode/state/watcher"
 const AUDIT_LOG = path.join(AUDIT_DIR, "pre-compact-gate.jsonl")
 // seam de teste/isolamento: arquivo de auditoria sobregravavel por env.
 const auditLogPath = () => process.env.PRE_COMPACT_GATE_AUDIT || AUDIT_LOG

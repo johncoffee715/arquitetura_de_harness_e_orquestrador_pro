@@ -24,7 +24,7 @@ import { Plugin } from "@opencode/plugin"
 import { segment } from "../scripts/guard-engine.ts"
 import { appendFile, mkdir } from "node:fs/promises"
 
-const AUDIT_LOG = "/mnt/dados/Assistente Pessoal/programas de apoio/opencode/state/watcher/segredo-runtime-guard.jsonl"
+const AUDIT_LOG = "{{WORKSPACE}}/programas de apoio/opencode/state/watcher/segredo-runtime-guard.jsonl"
 const DENY_PREFIX = "[segredo-runtime-guard]"
 const KEYCHAIN_HINT =
   "Caminho seguro: use o keychain/Secret Service do sistema (ex.: secret-tool lookup, gnome-keyring) ou peca ao usuario para injetar via ambiente. Escape legitimo para operacao deliberada: iniciar a sessao com GUARD_SECRETS=0."
@@ -219,7 +219,7 @@ function scrubText(value, max = 180) {
 
 async function audit(entry) {
   try {
-    await mkdir("/mnt/dados/Assistente Pessoal/programas de apoio/opencode/state/watcher", { recursive: true })
+    await mkdir("{{WORKSPACE}}/programas de apoio/opencode/state/watcher", { recursive: true })
     await appendFile(AUDIT_LOG, JSON.stringify({ ts: new Date().toISOString(), ...entry }) + "\n")
   } catch {
     // telemetria nunca bloqueia a politica de seguranca

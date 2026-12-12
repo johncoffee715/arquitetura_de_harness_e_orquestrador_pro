@@ -20,7 +20,7 @@ from enum import Enum
 # Import harness components
 # Both roots are required so `harness.*` imports resolve from ANY cwd:
 #   {{WORKSPACE}}/harness   → from safety import ..., from core import ..., from memory import ...
-#   /mnt/dados           → from harness.core.scaffold import ..., from harness.memory... , from harness.a2a...
+#   {{DATA_DISK}}           → from harness.core.scaffold import ..., from harness.memory... , from harness.a2a...
 _HARNESS_ROOT = str(Path(__file__).parent.parent)
 _PROJECT_ROOT = str(Path(__file__).parent.parent.parent)
 for _p in (_HARNESS_ROOT, _PROJECT_ROOT):
@@ -107,7 +107,7 @@ class GranMestreHarness:
                                 "Veredito de conformidade"],
     }
 
-    def __init__(self, project_root: str = "/mnt/dados"):
+    def __init__(self, project_root: str = "{{DATA_DISK}}"):
         self.project_root = Path(project_root)
         self.safety = SafetyProtocol(project_root)
         self.observability = ObservabilityLayer(project_root)

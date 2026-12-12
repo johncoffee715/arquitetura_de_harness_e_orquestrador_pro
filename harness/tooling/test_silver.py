@@ -24,7 +24,7 @@ import silver  # noqa: E402
 @pytest.fixture
 def vault(tmp_path):
     """Repo fake: raiz git = tmp_path, vault = 'cerebro com IA' dentro (fidelidade
-    com produção, onde o vault é aninhado no repo /mnt/dados)."""
+    com produção, onde o vault é aninhado no repo {{DATA_DISK}})."""
     v = tmp_path / "cerebro com IA"
     v.mkdir()
     for cmd in (

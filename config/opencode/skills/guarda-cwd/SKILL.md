@@ -19,13 +19,13 @@ O bloco `permission` do `~/.config/opencode/opencode.jsonc` é:
 "edit": "allow",                          // ← plano, SEM escopo de caminho
 "read": { "*": "allow", "*.env": "deny" },
 "bash": { "*": "allow", "rm -rf /*": "deny", "sudo *": "deny" },
-"external_directory": { "/mnt/dados/**": "allow", "/run/media/…/Ventoy/**": "allow" }
+"external_directory": { "{{DATA_DISK}}/**": "allow", "/run/media/…/Ventoy/**": "allow" }
 ```
 
 É **deny-list de padrão**, não fronteira. `"edit": "allow"` não tem escopo: um
 agente escreve em qualquer path das partições liberadas — incluindo o USB
 Ventoy, `.git/config` e os hooks. E a deny-list é contornável por construção:
-`rm -rf /*` é negado, `rm -rf /mnt/dados/*` passa.
+`rm -rf /*` é negado, `rm -rf {{DATA_DISK}}/*` passa.
 
 O Min Agent resolve isso desligando MCP/Skills/terminal por padrão:
 *"solo va a poder leer, escribir, editar archivos y carpetas del directorio

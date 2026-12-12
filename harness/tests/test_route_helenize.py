@@ -12,7 +12,7 @@ from pathlib import Path
 
 import pytest
 
-HARNESS_ROOT = Path("/mnt/dados")
+HARNESS_ROOT = Path("{{DATA_DISK}}")
 sys.path.insert(0, str(HARNESS_ROOT))
 
 

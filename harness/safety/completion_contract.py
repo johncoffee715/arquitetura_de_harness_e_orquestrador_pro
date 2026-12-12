@@ -43,7 +43,7 @@ CONTRACTS: Dict[str, Dict[str, object]] = {
     },
 }
 
-_PLANNING = Path("/mnt/dados/.planning")
+_PLANNING = Path("{{DATA_DISK}}/.planning")
 
 
 def required_evidence(phase: str) -> List[str]:

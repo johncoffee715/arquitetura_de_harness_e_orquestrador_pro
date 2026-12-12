@@ -167,7 +167,7 @@
 ## Estado do terreno (o que JÁ existe e o que foi corrigido 03/09)
 
 * **Já existe (base sólida)**: `hefesto_llama_bridge.py:PydanticToGbnf:69` (transpilação runtime correta), `ConstrainedGenerate:151` (retry 3 + re-injeção), `validate_byte_level:389` (fence/json), `ForjaMotor:520` (sampling estrito), `.gbnf` legados, `llama_cpp_config.json` (temp threads).
-* **Corrigido 03/09**: `harness/watchdog/actions/respawn.sh:4` e `common.sh:2` quotagem `"{{WORKSPACE}}/..."` (antes `>> /mnt/dados/Assistente` sem aspas criava `/mnt/dados/Assistente:726` stray); `harness`/`ecossistema`/`cerebro` movidos para `Assistente Pessoal` + symlinks compat; `ctx-catalog.json` e `manifesto_llm.json` canonizados para `AD-IQ3`.
+* **Corrigido 03/09**: `harness/watchdog/actions/respawn.sh:4` e `common.sh:2` quotagem `"{{WORKSPACE}}/..."` (antes `>> {{DATA_DISK}}/Assistente` sem aspas criava `{{DATA_DISK}}/Assistente:726` stray); `harness`/`ecossistema`/`cerebro` movidos para `Assistente Pessoal` + symlinks compat; `ctx-catalog.json` e `manifesto_llm.json` canonizados para `AD-IQ3`.
 * **GAPs fechados**: `tooling/kv_guard.py` (1.5), `tooling/generation_watchdog.py` (2.5), `tooling/execution_gate.py` (4), `tooling/result_validator.py` (5), `tooling/meta_orchestrator.py` (Meta) — todos com testes TDD e GBNF runtime.
 
 ---

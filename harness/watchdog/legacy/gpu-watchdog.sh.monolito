@@ -19,8 +19,8 @@ set -euo pipefail
 
 LOOP="${1:-}"
 INTERVAL="${2:-30}"
-START_DIR="/mnt/dados/harness"
-LOG_DIR="/mnt/dados/logs"
+START_DIR="{{DATA_DISK}}/harness"
+LOG_DIR="{{DATA_DISK}}/logs"
 PORTS="${ECC_WATCH_PORTS:-8083 8081 8082 8084}"
 STATE="/tmp/gpu-watchdog.state"
 MAX_TRIES="${ECC_MAX_TRIES:-3}"

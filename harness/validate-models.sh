@@ -12,7 +12,7 @@
 set -uo pipefail
 
 MODELS_DIR="{{WORKSPACE}}/modelos LLM"
-SERVER="/mnt/dados/llama.cpp-master/build/bin/llama-server"
+SERVER="{{DATA_DISK}}/llama.cpp-master/build/bin/llama-server"
 LOG_DIR="{{WORKSPACE}}/harness/logs"
 mkdir -p "$LOG_DIR"
 PASS=0; FAIL=0

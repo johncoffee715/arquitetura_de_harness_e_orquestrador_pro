@@ -147,7 +147,7 @@ python harness/core/integration.py integrate --all
 
 > **Helenizado 2026-08-02**: o Gran-Mestre é global. Instalei o wrapper
 > `gran-mestre` em `~/.local/bin` (no PATH) — funciona de qualquer cwd,
-> pois delega para os scripts com caminhos absolutos `/mnt/dados/...`.
+> pois delega para os scripts com caminhos absolutos `{{DATA_DISK}}/...`.
 
 ```bash
 gran-mestre start --task "..." --mode MIX    # pipeline completo

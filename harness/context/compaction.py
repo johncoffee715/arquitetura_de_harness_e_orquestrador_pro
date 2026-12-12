@@ -110,7 +110,7 @@ class ContextCompactor:
 
     def __init__(
         self,
-        project_root: str = "/mnt/dados",
+        project_root: str = "{{DATA_DISK}}",
         config_path: Optional[str] = None,
         offload_dir: Optional[str] = None,
     ) -> None:

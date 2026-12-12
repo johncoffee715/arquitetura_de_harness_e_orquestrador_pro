@@ -56,7 +56,7 @@
       "git push --force*": "deny"
     },
     "external_directory": {
-      "/mnt/dados/**": "allow",
+      "{{DATA_DISK}}/**": "allow",
       "/run/media/johncoffee/Ventoy/**": "allow"
     }
   },

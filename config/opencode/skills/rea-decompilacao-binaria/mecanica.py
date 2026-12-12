@@ -17,7 +17,7 @@ GABARITO = BASE / "gabarito.json"
 GBNF_COMPILADOR = BASE.parent / "h3-cost-gate" / "mecanica.py"  # R2
 
 REA_BIN = Path("{{WORKSPACE}}/modelos LLM/rea-agents/node_modules/.bin/rea")
-RAIZ_LOCAL = Path("/mnt/dados")          # gate alvo-local-apenas (REA-absorcao.md F2)
+RAIZ_LOCAL = Path("{{DATA_DISK}}")          # gate alvo-local-apenas (REA-absorcao.md F2)
 ESQUEMAS_REMOTOS = ("http://", "https://", "ftp://", "ssh://")
 TIMEOUT_CAPABILITIES = 120
 TIMEOUT_ANALYZE = 600

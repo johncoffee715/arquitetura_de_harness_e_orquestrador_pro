@@ -12,7 +12,7 @@
 - **[Phase] F0 | harness-doctor | FAIL-registrado-estado-previo | ~600ms | pass-condicional**
   - FAIL: 145/178 skills "não ignita" — causa: limitações do mini-compilador GBNF da casa (escape `\-` e recursão — AMBAS válidas em llama.cpp, declaradas no próprio doctor como limite do compilador R2). Estado pré-existente do tree inteiro, não mutável nesta run.
   - GREEN: paths R102 5/5 ✓ · portas essenciais VIVAS (:9198 JEV mesh · :9084 RWKV7 · :9091 Needle · :9094 Qwen3-Emb · :9098/:9099) · ComfyUI 0.37.0 ≥ piso H3 0.30.0 ✓ · problemas_globais: [].
-  - Decisão do orquestrador (autônoma, auditável): PROSSEGUIR — ingestão não muta skills; risco de continuar baixo; parar esperaria conserto de 145 skills fora de escopo. Disco /mnt/dados: 6,5G livres (95%); bruto em /tmp/opencode/absorcao-2026-10-13 (tmpfs 16G).
+  - Decisão do orquestrador (autônoma, auditável): PROSSEGUIR — ingestão não muta skills; risco de continuar baixo; parar esperaria conserto de 145 skills fora de escopo. Disco {{DATA_DISK}}: 6,5G livres (95%); bruto em /tmp/opencode/absorcao-2026-10-13 (tmpfs 16G).
 - **[Derivation]** padrão mix-universal lote1/lote2 (2026-10-02, 2026-10-06) + universal-levatura (2026-10-13) → waves W1→W6; naming `<ID>-transcricao-*.md`, deltas `aprendizados/`, raws `raw/<data>-mix-universal/`, arquivamento `pipeline/SESSAO.md`.
 
 ## Waves

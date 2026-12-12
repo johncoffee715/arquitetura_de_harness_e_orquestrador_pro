@@ -4,7 +4,7 @@ import path from "node:path"
 import { verdict, isAllowedWritePath } from "../scripts/guard-engine.ts"
 import { composeDecision } from "../scripts/decision-policy.ts"
 
-const AUDIT_DIR = "/mnt/dados/Assistente Pessoal/programas de apoio/opencode/state/watcher"
+const AUDIT_DIR = "{{WORKSPACE}}/programas de apoio/opencode/state/watcher"
 const AUDIT_LOG = path.join(AUDIT_DIR, "guard-gap-p5.jsonl")
 const JEV_TIMEOUT_MS = 150
 const JEV_BREAKER_MS = 5 * 60_000

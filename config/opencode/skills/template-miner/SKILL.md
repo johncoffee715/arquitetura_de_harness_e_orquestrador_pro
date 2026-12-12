@@ -32,7 +32,7 @@ template oficial de referência multiframe não roda sem o peso que ele declara.
 ## O que este skill entrega
 
 `descobre_comfyui()` → raiz do servidor por estratégias em ordem documentada
-(comfy-cli config.ini > glob ~/ e /mnt/dados > scan R102 programas de apoio),
+(comfy-cli config.ini > glob ~/ e {{DATA_DISK}} > scan R102 programas de apoio),
 sempre validando o marker `folder_paths.py`. Glob é **case-insensitive** — é o
 que pega o "ConfyUI" da casa.
 

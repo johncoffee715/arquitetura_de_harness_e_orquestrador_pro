@@ -128,7 +128,7 @@ envelope canônico acima (ou confiar no normalizador liberal).
 
 ## Limites (dizer antes de medir)
 
-- Path com espaço no TEXTO é tokenizado até o espaço (`/mnt/dados/Assistente`
+- Path com espaço no TEXTO é tokenizado até o espaço (`{{DATA_DISK}}/Assistente`
   conta como existente) — use o campo `artifacts` para paths exatos; limitação
   documentada, direção de falha = sobe para JEV/juiz (nunca aceita).
 - Worst case ladder: servidor JEV que aceita TCP e hanga = 2×(0.8s timeout +

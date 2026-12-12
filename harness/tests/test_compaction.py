@@ -56,7 +56,7 @@ class TriggerTests(unittest.TestCase):
 class ModelContextTests(unittest.TestCase):
     def test_model_max_context_from_config(self):
         # configured via harness-config.json loaded from project root
-        c = ContextCompactor(project_root="/mnt/dados")
+        c = ContextCompactor(project_root="{{DATA_DISK}}")
         self.assertEqual(c.model_max_context("filter_medium"), 32768)
 
     def test_model_max_context_default(self):
@@ -124,7 +124,7 @@ class CompactTests(unittest.TestCase):
 
     def test_compact_fallback_dir(self):
         # primary /proc is unwritable on real systems -> fallback to project
-        c = ContextCompactor(project_root="/mnt/dados",
+        c = ContextCompactor(project_root="{{DATA_DISK}}",
                              offload_dir="/proc/definitive/unwritable/x")
         self.assertTrue(str(c.offload_dir_effective).endswith("conversation_history"))
 

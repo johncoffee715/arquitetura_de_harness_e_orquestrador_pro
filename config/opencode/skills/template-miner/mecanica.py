@@ -134,7 +134,7 @@ def descobre_comfyui(raiz_busca: Optional[Path] = None,
     Estratégias em ordem (a primeira válida com templates vira `escolhido`):
       1. raiz_busca (teste/override hermético — só ela é consultada)
       2. comfy-cli config.ini default_workspace
-      3. glob ~/ComfyUI* e /mnt/dados/ComfyUI* (case-insensitive)
+      3. glob ~/ComfyUI* e {{DATA_DISK}}/ComfyUI* (case-insensitive)
       4. scan R102: programas de apoio/ConfyUI*
     """
     formas: list[tuple[str, list[Path]]] = []
@@ -144,8 +144,8 @@ def descobre_comfyui(raiz_busca: Optional[Path] = None,
         ini = Path(config_ini) if config_ini else Path.home() / ".config/comfy-cli/config.ini"
         p = _do_config_ini(ini)
         formas.append(("comfy-cli config.ini", [p] if p else []))
-        formas.append(("glob ~ e /mnt/dados",
-                       _glob_ci(Path.home(), "ComfyUI*") + _glob_ci(Path("/mnt/dados"), "ComfyUI*")))
+        formas.append(("glob ~ e {{DATA_DISK}}",
+                       _glob_ci(Path.home(), "ComfyUI*") + _glob_ci(Path("{{DATA_DISK}}"), "ComfyUI*")))
         formas.append(("scan R102 programas de apoio", _glob_ci(R102_APOIO, "ConfyUI*")))
 
     candidatos: list[dict] = []
@@ -157,7 +157,7 @@ def descobre_comfyui(raiz_busca: Optional[Path] = None,
     if not candidatos:
         return {"ok": False, "schema": SCHEMA, "candidatos": [], "escolhido": None,
                 "erro": (f"nenhum ComfyUI valido (marker {MARKER_RAIZ}) em: "
-                         f"{raiz_busca if raiz_busca else '~/ComfyUI*, /mnt/dados/ComfyUI*, programas de apoio/'}")}
+                         f"{raiz_busca if raiz_busca else '~/ComfyUI*, {{DATA_DISK}}/ComfyUI*, programas de apoio/'}")}
 
     # preferir candidato que já resolve templates (venv com o pacote oficial)
     escolhido = None

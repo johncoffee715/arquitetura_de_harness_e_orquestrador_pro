@@ -33,7 +33,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Dict, List, Optional
 
-HARNESS_ROOT = Path("/mnt/dados")
+HARNESS_ROOT = Path("{{DATA_DISK}}")
 CEREBRO = HARNESS_ROOT / "cerebro com IA"
 PIPELINE_DIR = CEREBRO / "pipeline"
 DECISOES_DIR = CEREBRO / "decisoes"

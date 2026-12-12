@@ -60,16 +60,16 @@ FORA_CEREBRO = ("/state/", "/events/", "/pending_review/", "/textos, pdf e esque
 # ---------------------------------------------------------------------------
 # Extracao de referencias
 # ---------------------------------------------------------------------------
-RE_ABS = re.compile(r'"(/mnt/dados/[^"\\\n]+)"')
+RE_ABS = re.compile(r'"({{DATA_DISK}}/[^"\\\n]+)"')
 RE_VAR = re.compile(r'"?\$(\w+)/([^"\\\s]+\.(?:sh|py|json|jsonc|gguf|onnx|cact|service|toml))"?')
-RE_LS = re.compile(r"^ls\s+(?P<path>/mnt/dados/[^\n]+)$", re.M)
+RE_LS = re.compile(r"^ls\s+(?P<path>{{DATA_DISK}}/[^\n]+)$", re.M)
 
 # sinais de que a ausencia e INTENCIONAL (FP medidos)
 RE_GUARD = re.compile(r"FileNotFoundError|except\b|\|\|\s*true|skip declarado|2>/dev/null", re.I)
 RE_WRITE_TARGET = re.compile(r">\s*\"?\$|tee\b|>\s*\$[A-Z_]+/[a-z]", re.I)
 RE_TEMPLATE_VAR = re.compile(r"\$\{[A-Z_]+\}|\$\{[A-Z_]+:\d")
 # BUG CORRIGIDO 17/10: glob era tratado como path literal e virava "BLOCKER quebrado".
-# /mnt/dados/** (external_directory do opencode.jsonc) NAO e path quebrado — e padrao.
+# {{DATA_DISK}}/** (external_directory do opencode.jsonc) NAO e path quebrado — e padrao.
 RE_GLOB = re.compile(r"[*?\[\]{}]")
 RE_FIXTURE_NEG = re.compile(r"nao[_-]?existe|nonexistent|missing_|absent_", re.I)
 
@@ -104,7 +104,7 @@ def _extrair(texto: str):
             out.append((alvo, i, ln.strip()))
         for m in RE_LS.finditer(ln + "\n"):
             alvo = m.group("path").rstrip("/")
-            if alvo.startswith("/mnt/dados/"):
+            if alvo.startswith("{{DATA_DISK}}/"):
                 out.append((alvo, i, ln.strip()))
     return out
 
@@ -305,7 +305,7 @@ def cmd_smoke(args) -> dict:
         ok, _ = _auto_gate(_fake(ctrl=ctrl, refs=4, pend=[]))
         checks.append("auto_gate_vazio=" + ("ok" if ok else "FALHOU"))
         # self-test: tri-estado nao e booleano
-        e1, s1, _m = _classificar(root / "a.sh", Path("/mnt/dados/x-inexistente"), 'X="{p}"')
+        e1, s1, _m = _classificar(root / "a.sh", Path("{{DATA_DISK}}/x-inexistente"), 'X="{p}"')
         checks.append("tri_estado=" + ("ok" if e1 == "órfão" else f"FALHOU {e1}"))
         # self-test: nao muta nada (read-only por construcao: so Path.exists + read_text)
         checks.append("read_only=ok")

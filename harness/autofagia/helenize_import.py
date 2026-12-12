@@ -41,7 +41,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
-HARNESS_ROOT = Path(os.environ.get("ECC_HARNESS_ROOT", "/mnt/dados"))
+HARNESS_ROOT = Path(os.environ.get("ECC_HARNESS_ROOT", "{{DATA_DISK}}"))
 AUTOFAGIA_DIR = HARNESS_ROOT / "harness" / "autofagia"
 LOG_DIR = HARNESS_ROOT / "harness" / "logs"
 SCAN_DIR_DEFAULT = Path.home() / "Downloads"
@@ -211,7 +211,7 @@ def refactor_plan(path: Path, rep: QualityReport) -> List[str]:
     plan: List[str] = []
     src = path.read_text(encoding="utf-8", errors="replace")
     if "ECC_HARNESS_ROOT" not in src:
-        plan.append("gn HARNESS_ROOT: trocar path hardcoded por Path(os.environ.get('ECC_HARNESS_ROOT','/mnt/dados'))")
+        plan.append("gn HARNESS_ROOT: trocar path hardcoded por Path(os.environ.get('ECC_HARNESS_ROOT','{{DATA_DISK}}'))")
     if "ensure_ascii=False" not in src and "json.dumps" in src:
         plan.append("gn json: adicionar ensure_ascii=False (Unicode legível)")
     if "return 1" not in src or "return 2" not in src:

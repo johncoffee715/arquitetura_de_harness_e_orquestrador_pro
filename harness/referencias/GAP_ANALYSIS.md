@@ -101,11 +101,11 @@ Nenhum gap crítico encontrado.
 
 ### Gap 4: ~/.npm symlink não portável
 
-**Problema:** `~/.npm` aponta para `{{HOME}}/.npm`, não para `/mnt/dados/opencode/npm`.
+**Problema:** `~/.npm` aponta para `{{HOME}}/.npm`, não para `{{DATA_DISK}}/opencode/npm`.
 
 **Impacto:** Se o disco do sistema for formatado, o cache npm é perdido.
 
-**Correção:** Mover para `/mnt/dados/opencode/npm` e criar symlink.
+**Correção:** Mover para `{{DATA_DISK}}/opencode/npm` e criar symlink.
 
 **Prioridade:** MÉDIA
 
@@ -145,7 +145,7 @@ Nenhum gap crítico encontrado.
 
 ### Curto prazo (próxima sessão)
 
-4. **Mover ~/.npm para /mnt/dados** para portabilidade
+4. **Mover ~/.npm para {{DATA_DISK}}** para portabilidade
 5. **Verificar oh-my-openagents skills** localmente
 
 ### Médio prazo

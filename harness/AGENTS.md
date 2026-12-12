@@ -4,8 +4,8 @@
 
 Este cofre é um **LLM Wiki** — um cérebro persistente gerenciado por agentes de IA.
 
-- **Raw sources** (`/mnt/dados/cerebro com IA/raw/`) = entrada imutável
-- **Wiki** (`/mnt/dados/cerebro com IA/wiki/`) = síntese mantida por IA
+- **Raw sources** (`{{DATA_DISK}}/cerebro com IA/raw/`) = entrada imutável
+- **Wiki** (`{{DATA_DISK}}/cerebro com IA/wiki/`) = síntese mantida por IA
 - **Schema** (este arquivo) = convenções e workflows
 
 ## Workflows Obrigatórios

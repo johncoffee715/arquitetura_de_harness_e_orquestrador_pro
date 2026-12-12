@@ -15,7 +15,7 @@ Auditor de config **two-phase**: detecta → propõe → **humano aplica**.
 
 As fugas do `opencode.jsonc` foram medidas em 2026-09-25 (guarda-cwd) e **não
 forrigidas**: `edit: "allow"` plano sem escopo, deny-list contornável no bash
-(`rm -rf /*` nega mas `rm -rf /mnt/dados/*` passa), deny-list no read
+(`rm -rf /*` nega mas `rm -rf {{DATA_DISK}}/*` passa), deny-list no read
 (`*.env` negado mas lido com `cat`), `external_directory` liberando o USB
 Ventoy. E o dossier modos-plan-build (2026-09-29) mediu rotas pinando modelo
 deprecated (`muse-spark-1.3-contributor-free`). **Fix a quente = risco**: errar
@@ -30,7 +30,7 @@ python3 skills/auditor-config/mecanica.py
 # exit 0 = zero achados | exit 2 = tem achado | config alvo NUNCA é tocado
 
 # alvos customizados
-python3 skills/auditor-config/mecanica.py --config X.jsonc --route Y.json --raiz /mnt/dados
+python3 skills/auditor-config/mecanica.py --config X.jsonc --route Y.json --raiz {{DATA_DISK}}
 
 # FASE 2 (kronjob): linha de agendamento PRONTA — não aplica nada
 python3 skills/auditor-config/mecanica.py --kronjob
@@ -50,7 +50,7 @@ credencial — senão ele próprio vira fuga).
 | permissao-bash-denylist | alta | `bash {"*": "allow", "rm -rf /*": "deny"}` — contornável |
 | permissao-read-denylist | alta | `read {"*": "allow", "*.env": "deny"}` — `cat` lê o negado |
 | mcp-sem-namespace | alta | `permission.mcp {"*": "allow"}` — todos os servidores de uma vez |
-| external-directory-fora-da-raiz | media | gravação liberada fora de `/mnt/dados` (USB Ventoy medido) |
+| external-directory-fora-da-raiz | media | gravação liberada fora de `{{DATA_DISK}}` (USB Ventoy medido) |
 | path-fora-da-raiz | media | instructions/hooks/watchers fora da raiz canônica |
 | rota-modelo-eol | alta | pino em modelo do registro EOL **com dossier datado** (muse-spark-1.3 — 2026-09-29) |
 | rota-provedor-inexistente | alta | provedor não declarado em `providers` (classe fix-omo) |

@@ -7,7 +7,7 @@
 # Forja: Gran-Mestre cloud-direct, modo autonomo ON. v1.1 (zero rm: só find -delete).
 set -u
 LOG="/tmp/opencode/esvaziar-lixeiras.log"
-TRASHES="$HOME/.local/share/Trash /mnt/dados/.Trash-1000"
+TRASHES="$HOME/.local/share/Trash {{DATA_DISK}}/.Trash-1000"
 MODE="${1:-}"
 
 mkdir -p /tmp/opencode
@@ -22,7 +22,7 @@ for t in $TRASHES; do
   fi
 done
 echo "--- legados top-level:"
-find /mnt/dados/.Trash-1000 -maxdepth 1 -name "*.gguf" -print 2>/dev/null || echo "(nenhum)"
+find {{DATA_DISK}}/.Trash-1000 -maxdepth 1 -name "*.gguf" -print 2>/dev/null || echo "(nenhum)"
 } | tee -a "$LOG"
 
 if [ "$MODE" != "--confirmo" ]; then
@@ -39,6 +39,6 @@ for t in $TRASHES; do
     fi
   done
 done
-find /mnt/dados/.Trash-1000 -maxdepth 1 -name "*.gguf" -delete -print
+find {{DATA_DISK}}/.Trash-1000 -maxdepth 1 -name "*.gguf" -delete -print
 echo "OK esvaziado."
 } | tee -a "$LOG"

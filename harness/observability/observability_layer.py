@@ -69,7 +69,7 @@ class PhaseMetrics:
 class ObservabilityLayer:
     """Observability layer for the harness pipeline."""
 
-    def __init__(self, project_root: str = "/mnt/dados"):
+    def __init__(self, project_root: str = "{{DATA_DISK}}"):
         self.project_root = Path(project_root)
         self.context_file = self.project_root / ".planning" / "CONTEXT.md"
         self.metrics_file = self.project_root / "harness" / "metrics" / "pipeline-metrics.jsonl"

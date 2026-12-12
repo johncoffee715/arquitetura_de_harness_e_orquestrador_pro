@@ -4,7 +4,7 @@ Mecânica — guarda-cwd
 
 POR QUE EXISTE: o harness declara `permission.edit = "allow"` (plano, sem escopo
 de caminho) e `read/bash = {"*": "allow"}` com deny-list de padrões. Isso é
-deny-list, não contenção: `rm -rf /*` é negado, `rm -rf /mnt/dados/*` passa. Um
+deny-list, não contenção: `rm -rf /*` é negado, `rm -rf {{DATA_DISK}}/*` passa. Um
 agente pode tocar em qualquer path das partições liberadas — inclusive o USB
 Ventoy (`external_directory`) e `.git/config`.
 

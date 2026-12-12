@@ -20,7 +20,7 @@ type Msg = { info?: { role?: string }; parts?: Array<{ type?: string; text?: str
 type Text = { role?: string; parts?: Array<{ type: string; text?: string }> }
 
 const LOG_DEFAULT_DIR =
-  (process.env.XDG_STATE_HOME || "/mnt/dados/Assistente Pessoal/programas de apoio/opencode/state") + "/watcher"
+  (process.env.XDG_STATE_HOME || "{{WORKSPACE}}/programas de apoio/opencode/state") + "/watcher"
 
 const logFile = (): string =>
   process.env.TALAMUS_PREFLIGHT_LOG || `${LOG_DEFAULT_DIR}/talamus-preflight.jsonl`
@@ -99,7 +99,7 @@ export const classifyIntent = (prompt: string): string => {
 
 export const estimateTokens = (text: string): number => Math.max(1, Math.ceil(text.length / 4))
 
-const JEV_MESH_DIR = "/home/johncoffee/.config/opencode/skills/jev-mesh/tooling"
+const JEV_MESH_DIR = "{{HOME}}/.config/opencode/skills/jev-mesh/tooling"
 const JEV_URL = process.env.JEV_MESH_URL || "http://127.0.0.1:9198/v1/decisions"
 const JEV_SHADOW_TIMEOUT_MS = 120
 let templatesPromise: Promise<Record<string, { questions: unknown }>> | null = null

@@ -10,7 +10,7 @@
     "critical_threshold_percent": 85,
     "emergency_threshold_percent": 95,
     "mount_points": [
-      "/mnt/dados"
+      "{{DATA_DISK}}"
     ]
   },
   "snapshot_policies": {
@@ -40,7 +40,7 @@
   "git_policies": {
     "auto_gc_days": 7,
     "git_dirs": [
-      "/mnt/dados"
+      "{{DATA_DISK}}"
     ],
     "gc_aggressive": false,
     "prune_now": true,

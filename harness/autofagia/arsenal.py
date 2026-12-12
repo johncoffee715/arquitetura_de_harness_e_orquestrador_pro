@@ -62,7 +62,7 @@ def _resolve_harness_root() -> Path:
         candidates.append(Path(env))
     candidates += [
         Path("{{WORKSPACE}}"),
-        Path("/mnt/dados"),
+        Path("{{DATA_DISK}}"),
     ]
     for cand in candidates:
         try:
@@ -70,7 +70,7 @@ def _resolve_harness_root() -> Path:
                 return cand
         except OSError:
             continue
-    return Path(env) if env else Path("/mnt/dados")
+    return Path(env) if env else Path("{{DATA_DISK}}")
 
 
 HARNESS_ROOT = _resolve_harness_root()

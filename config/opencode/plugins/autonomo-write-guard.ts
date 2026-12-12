@@ -11,7 +11,7 @@ import { appendFile, mkdir } from "node:fs/promises"
 import path from "node:path"
 import { decide } from "../scripts/autonomo-write-engine.ts"
 
-const AUDIT_DIR = "/mnt/dados/Assistente Pessoal/programas de apoio/opencode/state/watcher"
+const AUDIT_DIR = "{{WORKSPACE}}/programas de apoio/opencode/state/watcher"
 const AUDIT_LOG = path.join(AUDIT_DIR, "autonomo-write-guard.jsonl")
 
 function scrubPath(value: unknown, max = 400): string {

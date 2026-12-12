@@ -25,7 +25,7 @@ import tempfile
 import numpy as np
 
 VENV_PY = "{{WORKSPACE}}/programas de apoio/ConfyUI/venv-rocm57/bin/python"
-SCRIPT = "/mnt/dados/harness/tooling/merge-lora-gguf.py"
+SCRIPT = "{{DATA_DISK}}/harness/tooling/merge-lora-gguf.py"
 UNET_REAL = "{{HOME}}/pesos confyui/diffusion_models/minimax_h3_ref2va_pruned-Q2_K.gguf"
 LORA_REAL = "{{HOME}}/pesos confyui/loras/minimax_h3_taomate_3step_lora_avg_rank_19_bf16.safetensors"
 

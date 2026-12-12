@@ -18,7 +18,7 @@
       "estrategias_em_ordem": [
         "raiz_busca explícita (teste/override)",
         "comfy-cli config.ini default_workspace",
-        "glob case-insensitive ~/ComfyUI* e /mnt/dados/ComfyUI*",
+        "glob case-insensitive ~/ComfyUI* e {{DATA_DISK}}/ComfyUI*",
         "scan R102: programas de apoio/ConfyUI*"
       ]
     },

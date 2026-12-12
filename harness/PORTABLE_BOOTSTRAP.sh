@@ -3,7 +3,7 @@
 # OPENCODE PORTABLE BOOTSTRAP
 # Torna o OpenCode independente do disco do sistema (/dev/sda2).
 # Resiste a formatação do disco mestre — toda a configuração e estado
-# vivem em /mnt/dados (disco separado /dev/sdb).
+# vivem em {{DATA_DISK}} (disco separado /dev/sdb).
 #
 # Uso:
 #   ./PORTABLE_BOOTSTRAP.sh              # Modo normal (após format)
@@ -14,7 +14,7 @@
 set -euo pipefail
 
 # ─── Configurações ────────────────────────────────────────────────────────────
-DATA_MOUNT="/mnt/dados"
+DATA_MOUNT="{{DATA_DISK}}"
 DATA_DIR="${DATA_MOUNT}/opencode"
 BINARY_URL="https://github.com/opencode-ai/opencode/releases/latest/download/opencode-linux-x86_64"
 BINARY_PATH="/usr/bin/opencode"
@@ -305,7 +305,7 @@ save_all() {
   echo "  Sistema:    ${DATA_DIR}/system-backup/"
   echo ""
   echo "Para restaurar após format:"
-  echo "  sudo mount /mnt/dados"
+  echo "  sudo mount {{DATA_DISK}}"
   echo "  sudo ./PORTABLE_BOOTSTRAP.sh --restore"
 }
 

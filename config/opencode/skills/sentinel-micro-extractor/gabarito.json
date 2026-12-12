@@ -1,6 +1,6 @@
 {
   "feature": "sentinel-micro-extractor",
   "version": "1.0.0",
-  "allow": {"tools": ["read","bash"], "paths": ["/mnt/dados/**"], "formats": ["json"]},
+  "allow": {"tools": ["read","bash"], "paths": ["{{DATA_DISK}}/**"], "formats": ["json"]},
   "deny": {"tools": ["write"], "paths": ["/etc/**"], "behaviors": ["alucinar codigo"]}
 }
